@@ -6,7 +6,8 @@ import {
    pintarComandas,
    pintarMenuPlatos,
    abrirFichaPlato,
-   mostrarAyuda
+   mostrarAyuda,
+   pintarOpcionesTipo
 } from "./ui.js";
 
 const botonAnadirPlato = document.getElementById("btn-anadir-plato");
@@ -15,6 +16,9 @@ const contenedorComandas = document.getElementById("listado-comandas");
 const estado = document.getElementById("estado-pedido");
 const botonAyuda = document.getElementById("btn-ayuda");
 const panelAyuda = document.getElementById("panel-ayuda");
+const buscador = document.getElementById("buscador-platos");
+const filtroTipo = document.getElementById("filtro-tipo");
+const orden = document.getElementById("orden-platos");
 
 let comandas = [];
 
@@ -51,17 +55,29 @@ async function anadirAlPedido(plato) {
    }
 }
 
-async function alternarMenuPlatos() {
-   if (selectorPlatos.firstChild) {
-      vaciar(selectorPlatos);
-      return;
+async function cargarPlatos() {
+   const parametros = new URLSearchParams();
+   const texto = buscador.value.trim();
+
+   if (texto) {
+      parametros.set("q", texto);
+   }
+
+   if (filtroTipo.value) {
+      parametros.set("tipo", filtroTipo.value);
+   }
+
+   if (orden.value) {
+      const [campo, sentido] = orden.value.split("|");
+      parametros.set("_sort", campo);
+      parametros.set("_order", sentido);
    }
 
    mostrarEstado(estado, "Cargando platos...");
 
    let platos;
    try {
-      platos = await obtenerTodos("platos");
+      platos = await obtenerTodos("platos", parametros);
    } catch (error) {
       mostrarEstado(estado, "No se pudieron cargar los platos. Comprueba que el servidor está en marcha.");
       return;
@@ -69,6 +85,24 @@ async function alternarMenuPlatos() {
 
    mostrarEstado(estado, "");
    pintarMenuPlatos(selectorPlatos, platos, anadirAlPedido);
+}
+
+async function cargarTipos() {
+   try {
+      const todos = await obtenerTodos("platos");
+      pintarOpcionesTipo(filtroTipo, todos);
+   } catch (error) {
+      mostrarEstado(estado, "No se pudieron cargar los tipos de plato.");
+   }
+}
+
+async function alternarMenuPlatos() {
+   if (selectorPlatos.firstChild) {
+      vaciar(selectorPlatos);
+      return;
+   }
+
+   await cargarPlatos();
 }
 
 // Fichero de texto: se lee con response.text(), no con response.json().
@@ -95,5 +129,9 @@ async function alternarAyuda() {
 
 botonAnadirPlato.addEventListener("click", alternarMenuPlatos);
 botonAyuda.addEventListener("click", alternarAyuda);
+buscador.addEventListener("input", cargarPlatos);
+filtroTipo.addEventListener("change", cargarPlatos);
+orden.addEventListener("change", cargarPlatos);
 
+cargarTipos();
 cargarComandas();

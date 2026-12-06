@@ -166,7 +166,7 @@ export function pintarMenuPlatos(selector, platos, alAnadir) {
    vaciar(selector);
 
    if (platos.length === 0) {
-      selector.textContent = "No hay platos disponibles.";
+      selector.textContent = "No se ha encontrado ningún plato con esos criterios.";
       return;
    }
 
@@ -191,6 +191,17 @@ export function pintarMenuPlatos(selector, platos, alAnadir) {
    });
 
    selector.appendChild(lista);
+}
+
+export function pintarOpcionesTipo(select, platos) {
+   const tipos = [...new Set(platos.map((plato) => plato.tipo))].sort();
+
+   tipos.forEach((tipo) => {
+      const opcion = document.createElement("option");
+      opcion.value = tipo;
+      opcion.textContent = tipo;
+      select.appendChild(opcion);
+   });
 }
 
 export function abrirFichaPlato(comanda) {
@@ -264,6 +275,11 @@ export function abrirFichaPlato(comanda) {
 
    overlay.appendChild(ficha);
    document.body.appendChild(overlay);
+}
+
+export function alternarMenu(boton, menu) {
+   menu.hidden = !menu.hidden;
+   boton.setAttribute("aria-expanded", !menu.hidden);
 }
 
 // ---------- Ayuda ----------
