@@ -1,6 +1,8 @@
 import { obtenerTodos, borrar } from "./almacen.js";
+import { vaciar, mostrarEstado, pintarMensajes } from "./ui.js";
 
 const lista = document.getElementById("lista-mensajes");
+const estado = document.getElementById("estado-lista");
 
 const MOTIVOS = {
    "error-precio-info": "Reportar error en precio o info",
@@ -8,42 +10,23 @@ const MOTIVOS = {
    "otro": "Otro"
 };
 
-function mostrarMensajes() {
-   lista.textContent = "";
+async function cargarMensajes() {
+   vaciar(lista);
+   mostrarEstado(estado, "Cargando mensajes...");
 
-   const mensajes = obtenerTodos("mensajes");
-
-   if (mensajes.length === 0) {
-      const vacio = document.createElement("li");
-      vacio.textContent = "Todavía no has enviado ningún mensaje.";
-      lista.appendChild(vacio);
+   let mensajes;
+   try {
+      mensajes = await obtenerTodos("mensajes");
+   } catch (error) {
+      mostrarEstado(estado, "No se pudieron cargar los mensajes. Comprueba que el servidor está en marcha.");
       return;
    }
 
-   mensajes.forEach((mensaje) => {
-      const fila = document.createElement("li");
-
-      const cabecera = document.createElement("p");
-      cabecera.textContent = mensaje.nombre + " (" + mensaje.email + ") · "
-         + MOTIVOS[mensaje.motivo] + " · " + mensaje.fechaEnvio;
-
-      const texto = document.createElement("p");
-      texto.textContent = mensaje.mensaje;
-
-      const botonBorrar = document.createElement("button");
-      botonBorrar.type = "button";
-      botonBorrar.textContent = "Borrar";
-      botonBorrar.dataset.accion = "borrar";
-      botonBorrar.dataset.id = mensaje.id;
-
-      fila.appendChild(cabecera);
-      fila.appendChild(texto);
-      fila.appendChild(botonBorrar);
-      lista.appendChild(fila);
-   });
+   mostrarEstado(estado, "");
+   pintarMensajes(lista, mensajes, MOTIVOS);
 }
 
-lista.addEventListener("click", (evento) => {
+lista.addEventListener("click", async (evento) => {
    const boton = evento.target.closest("button");
 
    if (boton === null || boton.dataset.accion !== "borrar") {
@@ -53,9 +36,13 @@ lista.addEventListener("click", (evento) => {
    const confirmado = confirm("¿Estás seguro de que quieres borrar este mensaje?");
 
    if (confirmado) {
-      borrar("mensajes", boton.dataset.id);
-      mostrarMensajes();
+      try {
+         await borrar("mensajes", boton.dataset.id);
+         await cargarMensajes();
+      } catch (error) {
+         mostrarEstado(estado, "No se pudo borrar el mensaje. Inténtalo de nuevo.");
+      }
    }
 });
 
-mostrarMensajes();
+cargarMensajes();

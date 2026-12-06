@@ -1,0 +1,7 @@
+AYUDA DE FOODDIE
+
+1. Pulsa "+" en Organizar pedido para ver los platos disponibles.
+2. Pulsa "Añadir" en un plato para meterlo en el pedido.
+3. Pulsa "Mostrar más" en una tarjeta para ver la ficha completa del plato.
+
+Si ves un mensaje de error, comprueba que el servidor está en marcha (npm run api).

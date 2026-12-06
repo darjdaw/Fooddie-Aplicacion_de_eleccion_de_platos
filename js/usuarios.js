@@ -1,65 +1,49 @@
 import { obtenerTodos, borrar } from "./almacen.js";
+import { vaciar, mostrarEstado, pintarUsuarios } from "./ui.js";
 
 const lista = document.getElementById("lista-usuarios");
+const estado = document.getElementById("estado-lista");
 
-function mostrarUsuarios() {
-   lista.textContent = "";
+async function cargarUsuarios() {
+   vaciar(lista);
+   mostrarEstado(estado, "Cargando usuarios...");
 
-   const usuarios = obtenerTodos("usuarios");
-   
-   if (usuarios.length === 0) {
-      const vacio = document.createElement("li");
-      vacio.textContent = "Todavía no hay usuarios registrados.";
-      lista.appendChild(vacio);
+   let usuarios;
+   try {
+      usuarios = await obtenerTodos("usuarios");
+   } catch (error) {
+      mostrarEstado(estado, "No se pudieron cargar los usuarios. Comprueba que el servidor está en marcha.");
       return;
    }
 
-   usuarios.forEach((usuario) => {
-      const fila = document.createElement("li");
-
-      const datos = document.createElement("span");
-      datos.textContent = usuario.usuario + " · " + usuario.email + " · " + usuario.fechaNacimiento;
-
-      const botonEditar = document.createElement("button");
-      botonEditar.type = "button";
-      botonEditar.textContent = "Editar";
-      botonEditar.dataset.accion = "editar";
-      botonEditar.dataset.id = usuario.id;
-
-      const botonBorrar = document.createElement("button");
-      botonBorrar.type = "button";
-      botonBorrar.textContent = "Borrar";
-      botonBorrar.dataset.accion = "borrar";
-      botonBorrar.dataset.id = usuario.id;
-
-      fila.appendChild(datos);
-      fila.appendChild(botonEditar);
-      fila.appendChild(botonBorrar);
-      lista.appendChild(fila);
-   });
+   mostrarEstado(estado, "");
+   pintarUsuarios(lista, usuarios);
 }
 
-lista.addEventListener("click", (evento) => {
+lista.addEventListener("click", async (evento) => {
    const boton = evento.target.closest("button");
-   
-      if (boton === null || !lista.contains(boton)) {
+
+   if (boton === null || !lista.contains(boton)) {
       return;
    }
 
    const id = boton.dataset.id;
    const accion = boton.dataset.accion;
-   
+
    if (accion === "editar") {
       window.location.href = "registro.html?id=" + id;
-   } 
-   else if (accion === "borrar") {
+   } else if (accion === "borrar") {
       const confirmado = confirm("¿Estás seguro de que quieres borrar este usuario?");
 
       if (confirmado) {
-         borrar("usuarios", id);
-         mostrarUsuarios();
+         try {
+            await borrar("usuarios", id);
+            await cargarUsuarios();
+         } catch (error) {
+            mostrarEstado(estado, "No se pudo borrar el usuario. Inténtalo de nuevo.");
+         }
       }
    }
 });
 
-mostrarUsuarios();
+cargarUsuarios();

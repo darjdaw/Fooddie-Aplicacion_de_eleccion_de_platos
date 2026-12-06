@@ -66,11 +66,16 @@
     <section class="section-order">
       <h1 class="section-title">PLATOS</h1>
 
+      <button id="btn-ayuda" type="button">Ayuda</button>
+      <pre id="panel-ayuda" hidden></pre>
+
       <button id="btn-anadir-plato" type="button" class="btn-anadir-plato" aria-label="Añadir plato">
         <img src="src/img/btn-add.svg" alt="" class="icono-btn-add">
       </button>
 
       <div id="selector-platos" class="selector"></div>
+
+      <p id="estado-pedido" role="status" aria-live="polite"></p>
 
       <div id="listado-comandas" class="comanda-card-grid"></div>
     </section>
@@ -179,9 +184,10 @@
   </div>
 </footer>
 
-<script type="module" src="./js/features/dibujar-pedido.js"></script>
-<script type="module" src="./js/features/mostrar-mas.js"></script>
-<script src="js/menu.js" defer></script>
+<script type="module" src="./js/pedido.js"></script>
+<script type="module" src="js/usuarios.js"></script>
+<script src="js/main.js" defer></script>
+
 
 </body>
 </html>

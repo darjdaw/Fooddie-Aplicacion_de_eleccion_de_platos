@@ -1,0 +1,11 @@
+{
+  "name": "fooddie",
+  "version": "1.0.0",
+  "description": "Fooddie - Aplicación de elección de platos y reparto de costes",
+  "scripts": {
+    "api": "json-server --watch db.json"
+  },
+  "devDependencies": {
+    "json-server": "0.17.4"
+  }
+}

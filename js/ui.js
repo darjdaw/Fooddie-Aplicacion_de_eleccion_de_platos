@@ -1,0 +1,274 @@
+// ui.js: todo lo que se pinta en pantalla. Los demás módulos piden los datos
+// y deciden qué mostrar; aquí se construye el DOM.
+
+// ---------- Utilidades generales ----------
+
+export function vaciar(elemento) {
+   while (elemento.firstChild) {
+      elemento.removeChild(elemento.firstChild);
+   }
+}
+
+export function mostrarEstado(elemento, texto) {
+   elemento.textContent = texto;
+}
+
+export function ocultar(elemento) {
+   elemento.hidden = true;
+}
+
+// ---------- Formularios ----------
+
+export function mostrarError(campo, mensaje) {
+   const spanError = document.getElementById("error-" + campo.id);
+
+   if (mensaje === null) {
+      spanError.textContent = "";
+      campo.setAttribute("aria-invalid", "false");
+   } else {
+      spanError.textContent = mensaje;
+      campo.setAttribute("aria-invalid", "true");
+   }
+}
+
+export function mostrarContador(elemento, escritos, minimo, maximo) {
+   elemento.textContent = escritos + " / " + maximo + " caracteres (mínimo " + minimo + ")";
+}
+
+export function mostrarCampoAlergias(campoAlergias, alergias, marcado) {
+   campoAlergias.hidden = !marcado;
+   alergias.required = marcado;
+
+   if (!marcado) {
+      alergias.value = "";
+      mostrarError(alergias, null);
+   }
+}
+
+export function rellenarFormularioUsuario(elementos, usuarioGuardado) {
+   elementos.usuario.value = usuarioGuardado.usuario;
+   elementos.email.value = usuarioGuardado.email;
+   elementos.fechaNacimiento.value = usuarioGuardado.fechaNacimiento;
+   elementos.condiciones.checked = usuarioGuardado.condiciones;
+   elementos.tieneAlergias.checked = usuarioGuardado.tieneAlergias === true;
+   elementos.alergias.value = usuarioGuardado.alergias || "";
+}
+
+export function activarModoEdicion(titulo, botonGuardar) {
+   titulo.textContent = "Editar usuario";
+   botonGuardar.textContent = "Guardar cambios";
+}
+
+// ---------- Usuarios ----------
+
+function crearBoton(texto, accion, id) {
+   const boton = document.createElement("button");
+   boton.type = "button";
+   boton.textContent = texto;
+   boton.dataset.accion = accion;
+   boton.dataset.id = id;
+   return boton;
+}
+
+export function pintarUsuarios(lista, usuarios) {
+   vaciar(lista);
+
+   if (usuarios.length === 0) {
+      const vacio = document.createElement("li");
+      vacio.textContent = "Todavía no hay usuarios registrados.";
+      lista.appendChild(vacio);
+      return;
+   }
+
+   usuarios.forEach((usuario) => {
+      const fila = document.createElement("li");
+
+      const datos = document.createElement("span");
+      datos.textContent = usuario.usuario + " · " + usuario.email + " · " + usuario.fechaNacimiento;
+
+      fila.appendChild(datos);
+      fila.appendChild(crearBoton("Editar", "editar", usuario.id));
+      fila.appendChild(crearBoton("Borrar", "borrar", usuario.id));
+      lista.appendChild(fila);
+   });
+}
+
+// ---------- Mensajes ----------
+
+export function pintarMensajes(lista, mensajes, motivos) {
+   vaciar(lista);
+
+   if (mensajes.length === 0) {
+      const vacio = document.createElement("li");
+      vacio.textContent = "Todavía no has enviado ningún mensaje.";
+      lista.appendChild(vacio);
+      return;
+   }
+
+   mensajes.forEach((mensaje) => {
+      const fila = document.createElement("li");
+
+      const cabecera = document.createElement("p");
+      cabecera.textContent = mensaje.nombre + " (" + mensaje.email + ") · "
+         + motivos[mensaje.motivo] + " · " + mensaje.fechaEnvio;
+
+      const texto = document.createElement("p");
+      texto.textContent = mensaje.mensaje;
+
+      fila.appendChild(cabecera);
+      fila.appendChild(texto);
+      fila.appendChild(crearBoton("Borrar", "borrar", mensaje.id));
+      lista.appendChild(fila);
+   });
+}
+
+// ---------- Pedido ----------
+
+export function pintarComandas(contenedor, comandas, alMostrarMas) {
+   vaciar(contenedor);
+
+   if (comandas.length === 0) {
+      const vacio = document.createElement("p");
+      vacio.textContent = "Todavía no hay platos en el pedido.";
+      contenedor.appendChild(vacio);
+      return;
+   }
+
+   comandas.forEach((comanda) => {
+      const tarjeta = document.createElement("article");
+      tarjeta.className = "comanda-card";
+
+      const titulo = document.createElement("h2");
+      titulo.textContent = comanda.plato.nombre;
+
+      const usuario = document.createElement("p");
+      const destino = comanda.esCompartido ? "Grupo" : comanda.usuarioId;
+      usuario.textContent = "Usuario: " + destino;
+
+      const cantidad = document.createElement("p");
+      cantidad.textContent = "Cantidad: " + comanda.cantidad;
+
+      const botonMas = document.createElement("button");
+      botonMas.type = "button";
+      botonMas.className = "btn-mostrar-mas";
+      botonMas.textContent = "Mostrar más";
+      botonMas.addEventListener("click", () => alMostrarMas(comanda));
+
+      tarjeta.appendChild(titulo);
+      tarjeta.appendChild(usuario);
+      tarjeta.appendChild(cantidad);
+      tarjeta.appendChild(botonMas);
+      contenedor.appendChild(tarjeta);
+   });
+}
+
+export function pintarMenuPlatos(selector, platos, alAnadir) {
+   vaciar(selector);
+
+   if (platos.length === 0) {
+      selector.textContent = "No hay platos disponibles.";
+      return;
+   }
+
+   const lista = document.createElement("ul");
+   lista.className = "lista-platos-desplegable";
+
+   platos.forEach((plato) => {
+      const item = document.createElement("li");
+      item.className = "item-plato-desplegable";
+
+      const nombre = document.createElement("span");
+      nombre.textContent = plato.nombre;
+
+      const botonSeleccionar = document.createElement("button");
+      botonSeleccionar.type = "button";
+      botonSeleccionar.textContent = "Añadir";
+      botonSeleccionar.addEventListener("click", () => alAnadir(plato));
+
+      item.appendChild(nombre);
+      item.appendChild(botonSeleccionar);
+      lista.appendChild(item);
+   });
+
+   selector.appendChild(lista);
+}
+
+export function abrirFichaPlato(comanda) {
+   const fichaAnterior = document.getElementById("ficha-plato-overlay");
+   if (fichaAnterior) {
+      fichaAnterior.remove();
+   }
+
+   const { plato } = comanda;
+
+   const overlay = document.createElement("div");
+   overlay.id = "ficha-plato-overlay";
+   overlay.className = "ficha-overlay";
+
+   const ficha = document.createElement("article");
+   ficha.className = "ficha-plato";
+
+   const botonCerrar = document.createElement("button");
+   botonCerrar.type = "button";
+   botonCerrar.className = "ficha-cerrar";
+   botonCerrar.textContent = "×";
+   botonCerrar.setAttribute("aria-label", "Cerrar ficha del plato");
+   botonCerrar.addEventListener("click", () => overlay.remove());
+
+   ficha.appendChild(botonCerrar);
+
+   if (plato.imagenUrl) {
+      const imagen = document.createElement("img");
+      imagen.className = "ficha-imagen";
+      imagen.src = plato.imagenUrl;
+      imagen.alt = plato.nombre;
+      ficha.appendChild(imagen);
+   }
+
+   const nombre = document.createElement("h2");
+   nombre.className = "ficha-titulo";
+   nombre.textContent = plato.nombre;
+
+   const sitioYTipo = document.createElement("p");
+   sitioYTipo.className = "ficha-meta";
+   sitioYTipo.textContent = plato.sitio + " · " + plato.tipo;
+
+   const precio = document.createElement("p");
+   precio.className = "ficha-precio";
+   precio.textContent = "Precio: " + Number(plato.precio).toFixed(2) + " €";
+
+   const descripcion = document.createElement("p");
+   descripcion.className = "ficha-descripcion";
+   descripcion.textContent = plato.descripcion;
+
+   ficha.appendChild(nombre);
+   ficha.appendChild(sitioYTipo);
+   ficha.appendChild(precio);
+   ficha.appendChild(descripcion);
+
+   if (Array.isArray(plato.etiquetas) && plato.etiquetas.some((etiqueta) => etiqueta)) {
+      const contenedorEtiquetas = document.createElement("div");
+      contenedorEtiquetas.className = "ficha-etiquetas";
+
+      plato.etiquetas.forEach((etiqueta) => {
+         if (etiqueta) {
+            const chip = document.createElement("span");
+            chip.className = "ficha-etiqueta";
+            chip.textContent = "#" + etiqueta;
+            contenedorEtiquetas.appendChild(chip);
+         }
+      });
+
+      ficha.appendChild(contenedorEtiquetas);
+   }
+
+   overlay.appendChild(ficha);
+   document.body.appendChild(overlay);
+}
+
+// ---------- Ayuda ----------
+
+export function mostrarAyuda(panel, texto) {
+   panel.hidden = false;
+   panel.textContent = texto;
+}
