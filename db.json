@@ -190,6 +190,51 @@
       "condiciones": true,
       "tieneAlergias": true,
       "alergias": "Frutos secos"
+    },
+    {
+      "usuario": "Ana",
+      "email": "ana@ejemplo.es",
+      "fechaNacimiento": "1966-08-16",
+      "condiciones": true,
+      "tieneAlergias": false,
+      "alergias": "",
+      "id": 3
+    },
+    {
+      "usuario": "Ana",
+      "email": "ana@ejemplo.es",
+      "fechaNacimiento": "1999-02-12",
+      "condiciones": true,
+      "tieneAlergias": false,
+      "alergias": "",
+      "id": 4
+    },
+    {
+      "usuario": "Ana",
+      "email": "ana@ejemplo.es",
+      "fechaNacimiento": "1999-12-12",
+      "condiciones": true,
+      "tieneAlergias": false,
+      "alergias": "",
+      "id": 5
+    },
+    {
+      "usuario": "Ana",
+      "email": "ana@ejemplo.es",
+      "fechaNacimiento": "1999-12-12",
+      "condiciones": true,
+      "tieneAlergias": false,
+      "alergias": "",
+      "id": 6
+    },
+    {
+      "usuario": "Ana",
+      "email": "ana@ejemplo.es",
+      "fechaNacimiento": "1999-12-12",
+      "condiciones": true,
+      "tieneAlergias": false,
+      "alergias": "",
+      "id": 7
     }
   ],
   "mensajes": [
