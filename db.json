@@ -151,90 +151,19 @@
   ],
   "comandas": [
     {
-      "plato": {
-        "id": "plato_001",
-        "nombre": "Ramen Tonkotsu Especial",
-        "descripcion": "Caldo de cerdo cocinado a fuego lento con fideos artesanales, huevo marinado y chashu.",
-        "imagenUrl": "src/img/plato-ejemplo.jpg",
-        "precio": 13.5,
-        "tipo": "Japonesa",
-        "sitio": "Ramen Ramon",
-        "etiquetas": [
-          "ramen",
-          "noodles",
-          "caliente",
-          "novedad"
-        ]
-      },
       "cantidad": 1,
-      "usuarioId": "user_1",
-      "esCompartido": false,
       "id": 1
     }
   ],
   "usuarios": [
     {
-      "id": 1,
-      "usuario": "ana",
-      "email": "ana@ejemplo.com",
-      "fechaNacimiento": "2004-03-12",
-      "condiciones": true,
-      "tieneAlergias": false,
-      "alergias": ""
-    },
-    {
-      "id": 2,
-      "usuario": "luis",
-      "email": "luis@ejemplo.com",
-      "fechaNacimiento": "1998-07-25",
-      "condiciones": true,
-      "tieneAlergias": true,
-      "alergias": "Frutos secos"
-    },
-    {
-      "usuario": "Ana",
-      "email": "ana@ejemplo.es",
-      "fechaNacimiento": "1966-08-16",
-      "condiciones": true,
-      "tieneAlergias": false,
-      "alergias": "",
-      "id": 3
-    },
-    {
-      "usuario": "Ana",
-      "email": "ana@ejemplo.es",
-      "fechaNacimiento": "1999-02-12",
-      "condiciones": true,
-      "tieneAlergias": false,
-      "alergias": "",
-      "id": 4
-    },
-    {
       "usuario": "Ana",
       "email": "ana@ejemplo.es",
       "fechaNacimiento": "1999-12-12",
       "condiciones": true,
       "tieneAlergias": false,
       "alergias": "",
-      "id": 5
-    },
-    {
-      "usuario": "Ana",
-      "email": "ana@ejemplo.es",
-      "fechaNacimiento": "1999-12-12",
-      "condiciones": true,
-      "tieneAlergias": false,
-      "alergias": "",
-      "id": 6
-    },
-    {
-      "usuario": "Ana",
-      "email": "ana@ejemplo.es",
-      "fechaNacimiento": "1999-12-12",
-      "condiciones": true,
-      "tieneAlergias": false,
-      "alergias": "",
-      "id": 7
+      "id": 1
     }
   ],
   "mensajes": [

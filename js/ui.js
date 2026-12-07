@@ -142,7 +142,7 @@ export function pintarComandas(contenedor, comandas, alMostrarMas) {
       titulo.textContent = comanda.plato.nombre;
 
       const usuario = document.createElement("p");
-      const destino = comanda.esCompartido ? "Grupo" : comanda.usuarioId;
+      const destino = comanda.esCompartido ? "Grupo" : (comanda.nombreUsuario || comanda.usuarioId);
       usuario.textContent = "Usuario: " + destino;
 
       const cantidad = document.createElement("p");
@@ -162,7 +162,7 @@ export function pintarComandas(contenedor, comandas, alMostrarMas) {
    });
 }
 
-export function pintarMenuPlatos(selector, platos, alAnadir) {
+export function pintarMenuPlatos(selector, platos, alAnadir, puedeAnadir) {
    vaciar(selector);
 
    if (platos.length === 0) {
@@ -183,6 +183,8 @@ export function pintarMenuPlatos(selector, platos, alAnadir) {
       const botonSeleccionar = document.createElement("button");
       botonSeleccionar.type = "button";
       botonSeleccionar.textContent = "Añadir";
+      botonSeleccionar.disabled = !puedeAnadir;
+      botonSeleccionar.title = puedeAnadir ? "" : "Inicia sesión para añadir platos";
       botonSeleccionar.addEventListener("click", () => alAnadir(plato));
 
       item.appendChild(nombre);
@@ -287,4 +289,46 @@ export function alternarMenu(boton, menu) {
 export function mostrarAyuda(panel, texto) {
    panel.hidden = false;
    panel.textContent = texto;
+}
+
+export function pintarSesion(sesion) {
+   const texto = document.querySelector(".welcome-text");
+
+   if (texto === null) {
+      return;
+   }
+
+   let botonSalir = document.getElementById("btn-cerrar-sesion");
+   let enlaceEntrar = document.getElementById("enlace-iniciar-sesion");
+
+   if (sesion === null) {
+      texto.textContent = "No has iniciado sesión";
+
+      if (botonSalir !== null) {
+         botonSalir.remove();
+      }
+
+      if (enlaceEntrar === null) {
+         enlaceEntrar = document.createElement("a");
+         enlaceEntrar.id = "enlace-iniciar-sesion";
+         enlaceEntrar.href = "login-screen.html";
+         enlaceEntrar.textContent = "Iniciar sesión";
+         texto.after(enlaceEntrar);
+      }
+      return;
+   }
+
+   texto.textContent = "Bienvenido, " + sesion.usuario;
+
+   if (enlaceEntrar !== null) {
+      enlaceEntrar.remove();
+   }
+
+   if (botonSalir === null) {
+      botonSalir = document.createElement("button");
+      botonSalir.type = "button";
+      botonSalir.id = "btn-cerrar-sesion";
+      botonSalir.textContent = "Cerrar sesión";
+      texto.after(botonSalir);
+   }
 }

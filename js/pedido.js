@@ -9,6 +9,7 @@ import {
    mostrarAyuda,
    pintarOpcionesTipo
 } from "./ui.js";
+import { leerSesion } from "./sesion.js";
 
 const botonAnadirPlato = document.getElementById("btn-anadir-plato");
 const selectorPlatos = document.getElementById("selector-platos");
@@ -37,12 +38,20 @@ async function cargarComandas() {
 }
 
 async function anadirAlPedido(plato) {
+   const sesion = leerSesion();
+
+   if (sesion === null) {
+      mostrarEstado(estado, "Inicia sesión para añadir platos al pedido.");
+      return;
+   }
+
    try {
       // No se envía id: lo genera json-server.
       const nuevaComanda = await crear("comandas", {
          plato,
          cantidad: 1,
-         usuarioId: "user_1",
+         usuarioId: sesion.id,
+         nombreUsuario: sesion.usuario,
          esCompartido: false
       });
 
@@ -71,6 +80,8 @@ async function cargarPlatos() {
       const [campo, sentido] = orden.value.split("|");
       parametros.set("_sort", campo);
       parametros.set("_order", sentido);
+
+      pintarMenuPlatos(selectorPlatos, platos, anadirAlPedido, leerSesion() !== null);
    }
 
    mostrarEstado(estado, "Cargando platos...");
@@ -105,7 +116,6 @@ async function alternarMenuPlatos() {
    await cargarPlatos();
 }
 
-// Fichero de texto: se lee con response.text(), no con response.json().
 async function alternarAyuda() {
    if (!panelAyuda.hidden) {
       ocultar(panelAyuda);
@@ -132,6 +142,12 @@ botonAyuda.addEventListener("click", alternarAyuda);
 buscador.addEventListener("input", cargarPlatos);
 filtroTipo.addEventListener("change", cargarPlatos);
 orden.addEventListener("change", cargarPlatos);
+
+document.addEventListener("sesion-cambiada", () => {
+   if (selectorPlatos.firstChild) {
+      cargarPlatos();
+   }
+});
 
 cargarTipos();
 cargarComandas();
