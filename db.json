@@ -149,12 +149,7 @@
       ]
     }
   ],
-  "comandas": [
-    {
-      "cantidad": 1,
-      "id": 1
-    }
-  ],
+
   "usuarios": [
     {
       "usuario": "Ana",
