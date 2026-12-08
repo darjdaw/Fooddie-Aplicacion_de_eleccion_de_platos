@@ -99,6 +99,10 @@ El proyecto está construido sobre el stack **MERN** (**M**ongoDB, **E**xpress.j
 | Como usuario, quiero poder crear mis propias colecciones de platos (listas de deseados o favoritos) para agilizar futuros pedidos. | Baja | Pendiente |
 | Como usuario, quiero poder explorar y navegar por colecciones de platos creadas por otros usuarios para descubrir nuevas opciones. | Baja | Pendiente |
 | Como usuario, poder indicar mis alergias y que queden reflejadas en mi perfil para evitar problemas al hacer pedidos | Baja | Hecho |
+| Como comensal, quiero buscar, filtrar por tipo y ordenar los platos para encontrar rápido lo que quiero pedir. | Alta | Hecho |
+| Como usuario, quiero ver mi nombre en la cabecera y poder cerrar sesión, para saber con qué cuenta estoy usando la app. | Media | Hecho |
+| Como usuario, quiero que la app me avise cuando los datos están cargando o cuando el servidor falla, para saber qué está pasando. | Alta | Hecho |
+| Como usuario, quiero consultar una ayuda dentro de la pantalla de pedido para saber cómo usarla. | Baja | Hecho |
 
 ### **Mapa de pantallas:**
 
@@ -303,3 +307,5 @@ Validación en el formulario: errores junto a cada campo, la cookie del contacto
 Borrar: delegación de eventos.
 Alergias: el bloque de HTML roto, la validación y el guardado.
 Revisiones del proyecto: varias pasadas con distintos zips para buscar y corregir errores.
+Preguntas de concepto y te explicó Promise, await, CORS, PUT y PATCH, sessionStorage y delegación de eventos.
+Diseñó pasar todo el pintado a ui.js, crear pedido.js (que sustituye a features/), mover el menú a main.js y eliminar datos.js, menu.js.
