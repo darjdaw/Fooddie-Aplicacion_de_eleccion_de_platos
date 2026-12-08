@@ -14,23 +14,29 @@
       
       <div class="login-form-side">
         <h1 class="login-title">BIENVENIDO<br>A FOODDIE</h1>
-        <p class="login-subtitle">Lorem ipsum dolor sit amet consectetur. Nulla morbi id quam vel magna elementum.</p>
+        <p class="login-subtitle">Tu web para organizar pedidos de comida. Descubre nuevos platos y compártelos con tus amigos.</p>
 
-        <form action="index.html" class="form-group">
-          <div class="input-wrapper">
-            <span class="input-icon"></span>
-            <input type="text" class="login-input" placeholder="">
-          </div>
+      <form id="form-login" class="form-group" novalidate>
+        <div class="input-wrapper">
+          <span class="input-icon"></span>
+          <input type="text" id="usuario" class="login-input" placeholder="Nombre de usuario"
+                aria-label="Nombre de usuario" autocomplete="username"
+                aria-describedby="error-usuario">
+        </div>
+        <span id="error-usuario" class="error-mensaje" aria-live="polite"></span>
 
-          <div class="input-wrapper">
-            <span class="input-icon"></span>
-            <input type="password" class="login-input" placeholder="">
-          </div>
+        <div class="input-wrapper">
+          <span class="input-icon"></span>
+          <input type="email" id="email" class="login-input" placeholder="Correo electrónico"
+                aria-label="Correo electrónico" autocomplete="email"
+                aria-describedby="error-email">
+        </div>
+        <span id="error-email" class="error-mensaje" aria-live="polite"></span>
 
-          <span class="error-message">Usuario o contraseña incorrectos</span>
+        <p id="estado-login" class="error-mensaje" role="alert"></p>
 
-          <button type="submit" class="btn-acceder">ACCEDER</button>
-        </form>
+        <button type="submit" class="btn-acceder">ACCEDER</button>
+      </form>
 
         <div class="login-social-boxes">
           <div class="social-box red"></div>
@@ -54,6 +60,9 @@
       <p class="copyright">© 2026 Cádiz</p>
     </div>
   </footer>
+
+  <script type="module" src="js/login.js"></script>
+  <script type="module" src="js/main.js"></script>
 
 </body>
 </html>

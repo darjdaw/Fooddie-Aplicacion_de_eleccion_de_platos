@@ -66,11 +66,32 @@
     <section class="section-order">
       <h1 class="section-title">PLATOS</h1>
 
+      <button id="btn-ayuda" type="button">Ayuda</button>
+      <pre id="panel-ayuda" hidden></pre>
+
       <button id="btn-anadir-plato" type="button" class="btn-anadir-plato" aria-label="Añadir plato">
         <img src="src/img/btn-add.svg" alt="" class="icono-btn-add">
       </button>
 
+      <label for="buscador-platos">Buscar plato</label>
+      <input type="search" id="buscador-platos" placeholder="Nombre, sitio, etiqueta...">
+
+      <label for="filtro-tipo">Tipo</label>
+      <select id="filtro-tipo">
+        <option value="">Todos los tipos</option>
+      </select>
+
+      <label for="orden-platos">Ordenar por</label>
+      <select id="orden-platos">
+        <option value="">Desordenar</option>
+        <option value="precio|asc">Precio: de menor a mayor</option>
+        <option value="precio|desc">Precio: de mayor a menor</option>
+        <option value="nombre|asc">Nombre: A-Z</option>
+      </select>
+
       <div id="selector-platos" class="selector"></div>
+
+      <p id="estado-pedido" role="status" aria-live="polite"></p>
 
       <div id="listado-comandas" class="comanda-card-grid"></div>
     </section>
@@ -179,9 +200,9 @@
   </div>
 </footer>
 
-<script type="module" src="./js/features/dibujar-pedido.js"></script>
-<script type="module" src="./js/features/mostrar-mas.js"></script>
-<script src="js/menu.js" defer></script>
+<script type="module" src="./js/pedido.js"></script>
+<script type="module" src="js/main.js"></script>
+
 
 </body>
 </html>

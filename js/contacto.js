@@ -5,6 +5,7 @@ import {
    validarMensaje
 } from "./validacion.js";
 import { activarValidacion, validarTodos, limpiarFormulario } from "./formularios.js";
+import { mostrarEstado, mostrarContador } from "./ui.js";
 import { crear } from "./almacen.js";
 import { escribirCookie, leerCookie } from "./cookies.js";
 
@@ -31,11 +32,8 @@ if (emailGuardado !== null) {
    email.value = emailGuardado;
 }
 
-
 function actualizarContador() {
-   const escritos = mensaje.value.length;
-
-   contador.textContent = escritos + " / " + maximo + " caracteres (mínimo " + minimo + ")";
+   mostrarContador(contador, mensaje.value.length, minimo, maximo);
 }
 
 mensaje.addEventListener("input", actualizarContador);
@@ -54,8 +52,7 @@ for (let i = 0; i < campos.length; i++) {
    activarValidacion(campos[i].campo, campos[i].validar);
 }
 
-
-formulario.addEventListener("submit", (evento) => {
+formulario.addEventListener("submit", async (evento) => {
    evento.preventDefault();
 
    const primerError = validarTodos(campos);
@@ -68,24 +65,27 @@ formulario.addEventListener("submit", (evento) => {
    // Fecha de envío en formato ISO (AAAA-MM-DD).
    const fechaEnvio = new Date().toISOString().slice(0, 10);
 
-   crear("mensajes", {
-      nombre: nombre.value,
-      email: email.value,
-      motivo: motivo.value,
-      mensaje: mensaje.value,
-      fechaEnvio: fechaEnvio
-   });
+   try {
+      await crear("mensajes", {
+         nombre: nombre.value,
+         email: email.value,
+         motivo: motivo.value,
+         mensaje: mensaje.value,
+         fechaEnvio: fechaEnvio
+      });
 
-// Recordamos nombre y correo durante 30 días.
-   escribirCookie("contacto_nombre", nombre.value, 30);
-   escribirCookie("contacto_email", email.value, 30);
+      // Recordamos nombre y correo durante 30 días.
+      escribirCookie("contacto_nombre", nombre.value, 30);
+      escribirCookie("contacto_email", email.value, 30);
 
-   limpiarFormulario(formulario, campos);
-   actualizarContador();
-   estado.textContent = "Mensaje enviado correctamente.";
+      limpiarFormulario(formulario, campos);
+      actualizarContador();
+      mostrarEstado(estado, "Mensaje enviado correctamente.");
+   } catch (error) {
+      mostrarEstado(estado, "No se pudo enviar el mensaje. Inténtalo de nuevo.");
+   }
 });
 
-
 formulario.addEventListener("input", () => {
-   estado.textContent = "";
+   mostrarEstado(estado, "");
 });

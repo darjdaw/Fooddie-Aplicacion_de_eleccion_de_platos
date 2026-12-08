@@ -1,75 +1,58 @@
-const PREFIJO = "fooddie_";
+const URL_API = "http://localhost:3000";
 
-function leer(coleccion) {
-   const texto = localStorage.getItem(PREFIJO + coleccion);
+async function peticion(ruta, opciones, descripcion) {
+   const respuesta = await fetch(URL_API + ruta, opciones);
 
-   if (texto === null) {
-      return [];
+   if (!respuesta.ok) {
+      throw new Error("Error " + respuesta.status + " al " + descripcion);
    }
 
-   return JSON.parse(texto);
+   return respuesta;
 }
 
-function guardar(coleccion, lista) {
-   localStorage.setItem(PREFIJO + coleccion, JSON.stringify(lista));
+export async function obtenerTodos(coleccion, parametros) {
+   const consulta = parametros ? "?" + parametros.toString() : "";
+   const respuesta = await peticion("/" + coleccion + consulta, { method: "GET" }, "leer " + coleccion);
+
+   return respuesta.json();
 }
 
-function generarId(coleccion) {
-   const aleatorio = Math.floor(Math.random() * 1000);
-   return coleccion + "_" + Date.now() + "_" + aleatorio;
-}
+export async function obtenerPorId(coleccion, id) {
+   const respuesta = await fetch(URL_API + "/" + coleccion + "/" + id);
 
-export function obtenerTodos(coleccion) {
-   return leer(coleccion);
-}
-
-
-export function obtenerPorId(coleccion, id) {
-   const lista = leer(coleccion);
-   const encontrado = lista.find((elemento) => elemento.id === id);
-
-   if (encontrado === undefined) {
+   if (respuesta.status === 404) {
       return null;
    }
 
-   return encontrado;
-}
-
-
-export function crear(coleccion, dato) {
-   const lista = leer(coleccion);
-   const nuevo = Object.assign({}, dato, { id: generarId(coleccion) });
-
-   lista.push(nuevo);
-   guardar(coleccion, lista);
-
-   return nuevo;
-}
-
-export function actualizar(coleccion, id, dato) {
-   const lista = leer(coleccion);
-   const posicion = lista.findIndex((elemento) => elemento.id === id);
-
-   if (posicion === -1) {
-      return null;
+   if (!respuesta.ok) {
+      throw new Error("Error " + respuesta.status + " al leer " + coleccion);
    }
 
-   const actualizado = Object.assign({}, lista[posicion], dato, { id: id });
-
-   lista[posicion] = actualizado;
-   guardar(coleccion, lista);
-
-   return actualizado;
+   return respuesta.json();
 }
 
-export function borrar(coleccion, id) {
-   const lista = leer(coleccion);
-   const restantes = lista.filter((elemento) => elemento.id !== id);
+export async function crear(coleccion, dato) {
+   const respuesta = await peticion("/" + coleccion, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dato)
+   }, "crear en " + coleccion);
 
-   if (restantes.length === lista.length) {
-      return false;
-   }
+   return respuesta.json();
+}
 
-   guardar(coleccion, restantes);
+export async function actualizar(coleccion, id, dato) {
+   const respuesta = await peticion("/" + coleccion + "/" + id, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dato)
+   }, "actualizar en " + coleccion);
+
+   return respuesta.json();
+}
+
+export async function borrar(coleccion, id) {
+   await peticion("/" + coleccion + "/" + id, { method: "DELETE" }, "borrar en " + coleccion);
+
    return true;
 }

@@ -1,6 +1,7 @@
 import { obtenerTodos, borrar } from "./almacen.js";
 
 const lista = document.getElementById("lista-mensajes");
+const estado = document.getElementById("estado-lista");
 
 const MOTIVOS = {
    "error-precio-info": "Reportar error en precio o info",
@@ -8,10 +9,19 @@ const MOTIVOS = {
    "otro": "Otro"
 };
 
-function mostrarMensajes() {
+async function mostrarMensajes() {
    lista.textContent = "";
+   estado.textContent = "Cargando mensajes...";
 
-   const mensajes = obtenerTodos("mensajes");
+   let mensajes;
+   try {
+      mensajes = await obtenerTodos("mensajes");
+   } catch (error) {
+      estado.textContent = "No se pudieron cargar los mensajes. Comprueba que el servidor está en marcha.";
+      return;
+   }
+
+   estado.textContent = "";  
 
    if (mensajes.length === 0) {
       const vacio = document.createElement("li");
@@ -43,7 +53,7 @@ function mostrarMensajes() {
    });
 }
 
-lista.addEventListener("click", (evento) => {
+lista.addEventListener("click", async (evento) => {
    const boton = evento.target.closest("button");
 
    if (boton === null || boton.dataset.accion !== "borrar") {
@@ -52,9 +62,13 @@ lista.addEventListener("click", (evento) => {
 
    const confirmado = confirm("¿Estás seguro de que quieres borrar este mensaje?");
 
-   if (confirmado) {
-      borrar("mensajes", boton.dataset.id);
-      mostrarMensajes();
+  if (confirmado) {
+      try {
+         await borrar("mensajes", boton.dataset.id);
+         await mostrarMensajes();
+      } catch (error) {
+         estado.textContent = "No se pudo borrar el mensaje. Inténtalo de nuevo.";
+      }
    }
 });
 

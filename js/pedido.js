@@ -1,0 +1,153 @@
+import { obtenerTodos, crear } from "./almacen.js";
+import {
+   vaciar,
+   mostrarEstado,
+   ocultar,
+   pintarComandas,
+   pintarMenuPlatos,
+   abrirFichaPlato,
+   mostrarAyuda,
+   pintarOpcionesTipo
+} from "./ui.js";
+import { leerSesion } from "./sesion.js";
+
+const botonAnadirPlato = document.getElementById("btn-anadir-plato");
+const selectorPlatos = document.getElementById("selector-platos");
+const contenedorComandas = document.getElementById("listado-comandas");
+const estado = document.getElementById("estado-pedido");
+const botonAyuda = document.getElementById("btn-ayuda");
+const panelAyuda = document.getElementById("panel-ayuda");
+const buscador = document.getElementById("buscador-platos");
+const filtroTipo = document.getElementById("filtro-tipo");
+const orden = document.getElementById("orden-platos");
+
+let comandas = [];
+
+async function cargarComandas() {
+   mostrarEstado(estado, "Cargando pedido...");
+
+   try {
+      comandas = await obtenerTodos("comandas");
+   } catch (error) {
+      mostrarEstado(estado, "No se pudo cargar el pedido. Comprueba que el servidor está en marcha.");
+      return;
+   }
+
+   mostrarEstado(estado, "");
+   pintarComandas(contenedorComandas, comandas, abrirFichaPlato);
+}
+
+async function anadirAlPedido(plato) {
+   const sesion = leerSesion();
+
+   if (sesion === null) {
+      mostrarEstado(estado, "Inicia sesión para añadir platos al pedido.");
+      return;
+   }
+
+   try {
+      // No se envía id: lo genera json-server.
+      const nuevaComanda = await crear("comandas", {
+         plato,
+         cantidad: 1,
+         usuarioId: sesion.id,
+         nombreUsuario: sesion.usuario,
+         esCompartido: false
+      });
+
+      comandas.push(nuevaComanda);
+      mostrarEstado(estado, "");
+      pintarComandas(contenedorComandas, comandas, abrirFichaPlato);
+      vaciar(selectorPlatos);
+   } catch (error) {
+      mostrarEstado(estado, "No se pudo añadir el plato. Inténtalo de nuevo.");
+   }
+}
+
+async function cargarPlatos() {
+   const parametros = new URLSearchParams();
+   const texto = buscador.value.trim();
+
+   if (texto) {
+      parametros.set("q", texto);
+   }
+
+   if (filtroTipo.value) {
+      parametros.set("tipo", filtroTipo.value);
+   }
+
+   if (orden.value) {
+      const [campo, sentido] = orden.value.split("|");
+      parametros.set("_sort", campo);
+      parametros.set("_order", sentido);
+
+      pintarMenuPlatos(selectorPlatos, platos, anadirAlPedido, leerSesion() !== null);
+   }
+
+   mostrarEstado(estado, "Cargando platos...");
+
+   let platos;
+   try {
+      platos = await obtenerTodos("platos", parametros);
+   } catch (error) {
+      mostrarEstado(estado, "No se pudieron cargar los platos. Comprueba que el servidor está en marcha.");
+      return;
+   }
+
+   mostrarEstado(estado, "");
+   pintarMenuPlatos(selectorPlatos, platos, anadirAlPedido);
+}
+
+async function cargarTipos() {
+   try {
+      const todos = await obtenerTodos("platos");
+      pintarOpcionesTipo(filtroTipo, todos);
+   } catch (error) {
+      mostrarEstado(estado, "No se pudieron cargar los tipos de plato.");
+   }
+}
+
+async function alternarMenuPlatos() {
+   if (selectorPlatos.firstChild) {
+      vaciar(selectorPlatos);
+      return;
+   }
+
+   await cargarPlatos();
+}
+
+async function alternarAyuda() {
+   if (!panelAyuda.hidden) {
+      ocultar(panelAyuda);
+      return;
+   }
+
+   mostrarAyuda(panelAyuda, "Cargando ayuda...");
+
+   try {
+      const respuesta = await fetch("ayuda.txt");
+
+      if (!respuesta.ok) {
+         throw new Error("Error " + respuesta.status + " al cargar ayuda.txt");
+      }
+
+      mostrarAyuda(panelAyuda, await respuesta.text());
+   } catch (error) {
+      mostrarAyuda(panelAyuda, "No se pudo cargar la ayuda.");
+   }
+}
+
+botonAnadirPlato.addEventListener("click", alternarMenuPlatos);
+botonAyuda.addEventListener("click", alternarAyuda);
+buscador.addEventListener("input", cargarPlatos);
+filtroTipo.addEventListener("change", cargarPlatos);
+orden.addEventListener("change", cargarPlatos);
+
+document.addEventListener("sesion-cambiada", () => {
+   if (selectorPlatos.firstChild) {
+      cargarPlatos();
+   }
+});
+
+cargarTipos();
+cargarComandas();

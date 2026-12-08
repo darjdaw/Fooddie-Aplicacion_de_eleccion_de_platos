@@ -1,14 +1,4 @@
-export function mostrarError(campo, mensaje) {
-   const spanError = document.getElementById("error-" + campo.id);
-
-   if (mensaje === null) {
-      spanError.textContent = "";
-      campo.setAttribute("aria-invalid", "false");
-   } else {
-      spanError.textContent = mensaje;
-      campo.setAttribute("aria-invalid", "true");
-   }
-}
+import { mostrarError } from "./ui.js";
 
 export function activarValidacion(campo, validar) {
    campo.addEventListener("blur", () => {

@@ -1,3 +1,7 @@
+body {
+  color: #F4F3F2;  
+}
+
 .header {
   margin: 40px auto 0 auto;
   width: calc(100% * 10 / 12);

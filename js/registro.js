@@ -7,7 +7,14 @@ import {
    validarCondiciones,
    validarAlergias
 } from "./validacion.js";
-import { mostrarError, activarValidacion, validarTodos, limpiarFormulario } from "./formularios.js";
+import { activarValidacion, validarTodos, limpiarFormulario } from "./formularios.js";
+import {
+   mostrarError,
+   mostrarEstado,
+   mostrarCampoAlergias,
+   rellenarFormularioUsuario,
+   activarModoEdicion
+} from "./ui.js";
 import { crear, actualizar, obtenerPorId } from "./almacen.js";
 
 const formulario = document.getElementById("form-registro");
@@ -32,20 +39,24 @@ fechaNacimiento.max = hoy.getFullYear() + "-" + mes + "-" + dia;
 const parametros = new URLSearchParams(window.location.search);
 const idEditar = parametros.get("id");
 
+function actualizarCampoAlergias() {
+   mostrarCampoAlergias(campoAlergias, alergias, tieneAlergias.checked);
+}
+
 if (idEditar !== null) {
-   const usuarioGuardado = obtenerPorId("usuarios", idEditar);
+   try {
+      const usuarioGuardado = await obtenerPorId("usuarios", idEditar);
 
-   if (usuarioGuardado !== null) {
-      usuario.value = usuarioGuardado.usuario;
-      email.value = usuarioGuardado.email;
-      fechaNacimiento.value = usuarioGuardado.fechaNacimiento;
-      condiciones.checked = usuarioGuardado.condiciones;
-      tieneAlergias.checked = usuarioGuardado.tieneAlergias === true;
-      alergias.value = usuarioGuardado.alergias || "";
-      actualizarCampoAlergias();
-
-      titulo.textContent = "Editar usuario";
-      botonGuardar.textContent = "Guardar cambios";
+      if (usuarioGuardado !== null) {
+         rellenarFormularioUsuario(
+            { usuario, email, fechaNacimiento, condiciones, tieneAlergias, alergias },
+            usuarioGuardado
+         );
+         actualizarCampoAlergias();
+         activarModoEdicion(titulo, botonGuardar);
+      }
+   } catch (error) {
+      mostrarEstado(estado, "No se pudo cargar el usuario. Comprueba que el servidor está en marcha.");
    }
 }
 
@@ -55,10 +66,9 @@ const campos = [
    { campo: fechaNacimiento, validar: () => validarFechaNacimiento(fechaNacimiento.value) },
    { campo: alergias, validar: () => validarAlergias(alergias.value, tieneAlergias.checked) },
    { campo: condiciones, validar: () => validarCondiciones(condiciones.checked) }
-   
 ];
 
-// No se pide la contraseña porque no se guarda
+// No se pide la contraseña al editar, y nunca se guarda.
 if (idEditar === null) {
    campos.push({ campo: password, validar: () => validarPassword(password.value) });
    campos.push({
@@ -66,7 +76,7 @@ if (idEditar === null) {
       validar: () => validarRepetirPassword(password.value, repetirPassword.value)
    });
 
-// Al cambiar la contraseña se vuelve a pedir repetirla
+   // Al cambiar la contraseña se vuelve a validar el campo de repetirla
    password.addEventListener("input", () => {
       if (repetirPassword.dataset.tocado === "true") {
          mostrarError(repetirPassword, validarRepetirPassword(password.value, repetirPassword.value));
@@ -78,7 +88,7 @@ for (let i = 0; i < campos.length; i++) {
    activarValidacion(campos[i].campo, campos[i].validar);
 }
 
-formulario.addEventListener("submit", (evento) => {
+formulario.addEventListener("submit", async (evento) => {
    evento.preventDefault();
 
    const primerError = validarTodos(campos);
@@ -97,32 +107,23 @@ formulario.addEventListener("submit", (evento) => {
       alergias: alergias.value
    };
 
-   if (idEditar !== null) {
-      actualizar("usuarios", idEditar, datos);
-      window.location.href = "usuarios.html";
-   } else {
-      crear("usuarios", datos);
-      limpiarFormulario(formulario, campos);
-      actualizarCampoAlergias();
-      estado.textContent = "Usuario registrado correctamente.";
+   try {
+      if (idEditar !== null) {
+         await actualizar("usuarios", idEditar, datos);
+         window.location.href = "usuarios.html";
+      } else {
+         await crear("usuarios", datos);
+         limpiarFormulario(formulario, campos);
+         actualizarCampoAlergias();
+         mostrarEstado(estado, "Usuario registrado correctamente.");
+      }
+   } catch (error) {
+      mostrarEstado(estado, "No se pudo guardar. Inténtalo de nuevo.");
    }
 });
-
-function actualizarCampoAlergias() {
-   const marcado = tieneAlergias.checked;
-
-   campoAlergias.hidden = !marcado;
-   alergias.required = marcado;
-
-   if (!marcado) {
-      alergias.value = "";
-      mostrarError(alergias, null);
-   }
-
-}
 
 tieneAlergias.addEventListener("change", actualizarCampoAlergias);
 
 formulario.addEventListener("input", () => {
-   estado.textContent = "";
+   mostrarEstado(estado, "");
 });
