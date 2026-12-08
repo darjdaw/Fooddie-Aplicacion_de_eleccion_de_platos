@@ -153,6 +153,7 @@ Fooddie
     └── [Global] Pie de Página (Footer)
         ├── Enlace "Política de cookies"
         └── Aviso de copyright ("© 2026 Cádiz")
+```
 
 ## Hito 2 - formularios, validación y guardado
 
@@ -202,6 +203,94 @@ Fooddie
 
 - **Todo lo referente a alergias:**  los `import` y `export` necesarios entre archivos, y las llamadas a las funciones con los valores correctos. Fue lo más complejo del hito.
 - **El borrado con delegación:** conseguir que los botones se pintaran y funcionaran con un único `click` en la lista me costó bastante.
+
+## Hito 3 - Servidor de datos, búsqueda y sesión
+
+### Puesta en marcha
+
+Requisitos: Node.js y la extensión Live Server de VS Code.
+
+1. Instalar las dependencias: `npm install`
+2. En una terminal, arrancar la API falsa: `npm run api` (sirve `db.json` en `http://localhost:3000`).
+3. En VS Code, abrir la web con Live Server (botón «Go Live»).
+
+La API y la web son procesos distintos y hay que tener los dos en marcha. Para que Live Server no recargue la página cada vez que json-server escribe en `db.json`, el proyecto incluye `.vscode/settings.json` con ese fichero en la lista de ignorados.
+
+Usuario de ejemplo para iniciar sesión: nombre de usuario `Ana` y correo `ana@ejemplo.es` (el filtro distingue mayúsculas).
+
+### 1. Datos asíncronos frente a datos en el código
+
+**Qué ganamos.** Los datos ya no están dentro del código. Al estar en `db.json`, para añadir o cambiar un plato no hay que tocar ningún `.js`, lo que evita errores. Además, los datos se comparten entre páginas: un usuario registrado en `registro.html` aparece después en `usuarios.html`, y una comanda añadida sigue ahí al recargar. Y delegamos parte del trabajo en el servidor: en la búsqueda de platos, `?q=pizza` devuelve solo los que coinciden, sin traerlos todos para filtrar en el navegador.
+
+**Qué perdemos.** Los datos no llegan al instante: hay que esperar a que el servidor responda y avisar al usuario con un «Cargando...». Pueden no llegar y dar errores que antes no existían (servidor apagado, un 404, un 500). Y el código es más complejo, con `async`, `await` y `try/catch` en casi todas las funciones. Un ejemplo real: json-server guardaba el usuario, pero Live Server recargaba la página al cambiar `db.json` y el mensaje de confirmación desaparecía antes de verse. Lo resolvimos ignorando `db.json` en `.vscode/settings.json`.
+
+**Qué cambió en la app.** `almacen.js` dejó de leer y escribir en `localStorage` y pasó a usar `fetch` con `await`. Las funciones que lo usan (listados, borrado y envío de formularios) pasaron a ser `async`. Cada listado tiene tres estados visibles: cargando, lista vacía y error. Los formularios solo se vacían si el guardado ha ido bien; si falla, conservan lo escrito. Y `datos.js` desapareció: los platos y las comandas se piden a `/platos` y `/comandas`.
+
+```js
+// Antes (hito 2): síncrono
+const usuarios = obtenerTodos("usuarios");
+
+// Ahora (hito 3): hay que esperar y puede fallar
+let usuarios;
+try {
+   usuarios = await obtenerTodos("usuarios");
+} catch (error) {
+   mostrarEstado(estado, "No se pudieron cargar los usuarios. Comprueba que el servidor está en marcha.");
+   return;
+}
+```
+
+### 2. Por qué `fetch` con `async/await`
+
+Con `XMLHttpRequest` hay que anidar funciones dentro de funciones, hay mucho código repetitivo y el resultado llega a una función aparte, no al sitio donde se hace la petición. Con `fetch` y `.then()` el código es más corto, pero cuesta seguir el flujo cuando hay muchos pasos, decisiones o un `return` a medias. Con `async/await` el código se lee de arriba abajo, en el orden en que ocurren las cosas, y los errores se capturan con el mismo `try/catch` de siempre.
+
+Un ejemplo es el borrado de usuarios en `usuarios.js`: hay dos pasos (borrar y volver a cargar la lista) y, si cualquiera de los dos falla, el error acaba en un único `catch`, sin repetir el control de errores en cada paso.
+
+```js
+try {
+   await borrar("usuarios", id);
+   await cargarUsuarios();
+} catch (error) {
+   mostrarEstado(estado, "No se pudo borrar el usuario. Inténtalo de nuevo.");
+}
+```
+
+También es útil en `almacen.js`: `fetch` no da error con un 404 o un 500, así que `peticion` comprueba `respuesta.ok` y lanza el error nosotros mismos, en dos líneas justo antes de usar la respuesta.
+
+### 3. Qué protege y qué no nuestro inicio de sesión simulado
+
+**Qué protege.** La sesión comprueba, preguntándoselo al servidor, que existe un usuario con ese nombre y ese correo. Cambia lo que ve el usuario: la cabecera muestra su nombre y el botón de cerrar sesión (o el enlace de iniciar sesión), y los botones «Añadir» del menú de platos solo se activan con la sesión iniciada. Con eso evita errores de uso, como añadir platos al pedido sin que queden a nombre de nadie.
+
+**Qué no protege.** Los datos: ocultar o desactivar un botón no protege nada. Lo comprobamos haciendo un `fetch` con `POST` a `/comandas` desde la consola del navegador con el botón desactivado, y json-server creó la comanda igualmente. La sesión se puede falsificar, porque `sessionStorage` se puede editar desde las herramientas del navegador y basta con escribir una clave `sesion` con otro usuario para que la web crea que hemos entrado como él. No hay contraseña, y los datos son públicos: cualquiera puede abrir `http://localhost:3000/usuarios`, leer todos los correos y entrar con un nombre y su correo.
+
+**Qué haría falta en una app real.** Que la autenticación la hiciera el servidor y no el navegador, con contraseñas guardadas cifradas. Que el servidor creara tokens o cookies de sesión imposibles de falsificar y los comprobara en cada petición. Que el servidor decidiera qué puede hacer cada usuario (por ejemplo, rechazar el borrado de algo que no es suyo). Y que la conexión fuera cifrada (HTTPS).
+
+### 4. Una petición real y el fichero de texto
+
+La búsqueda de platos es un `GET` en el que todo viaja en la URL y no hay cuerpo. Con un texto, un tipo y una ordenación, la petición es:
+
+```text
+GET http://localhost:3000/platos?q=pizza&tipo=Italiana&_sort=precio&_order=desc
+```
+
+`q` es el texto, `tipo` el filtro y `_sort` y `_order` la ordenación; los montamos con `URLSearchParams` en `pedido.js`. La respuesta llega en formato JSON, una lista de platos, y se lee con `response.json()`.
+
+```js
+const parametros = new URLSearchParams();
+parametros.set("q", texto);
+parametros.set("tipo", filtroTipo.value);
+platos = await obtenerTodos("platos", parametros);
+```
+
+Al guardar, la lógica se invierte: en un `POST` a `/usuarios` la URL solo dice a qué colección van los datos y los datos viajan en el cuerpo, como JSON (`JSON.stringify`) y con la cabecera `Content-Type: application/json`. La respuesta es el usuario creado en JSON, ya con su `id` (estado 201). Los criterios de búsqueda viajan en la URL y los datos que guardamos viajan en el cuerpo.
+
+El fichero `ayuda.txt` es distinto: no hay criterios ni datos que enviar, así que la petición es un `GET` a `ayuda.txt` sin parámetros ni cuerpo. Lo que llega es texto plano, sin estructura que consultar, y por eso se lee con `response.text()` en lugar de `response.json()`, y se muestra tal cual en la página.
+
+```js
+const respuesta = await fetch("ayuda.txt");
+mostrarAyuda(panelAyuda, await respuesta.text());
+```
+
 
 ### Uso de IA.
 
