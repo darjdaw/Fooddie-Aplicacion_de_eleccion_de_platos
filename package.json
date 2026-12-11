@@ -3,9 +3,12 @@
   "version": "1.0.0",
   "description": "Fooddie - Aplicación de elección de platos y reparto de costes",
   "scripts": {
-    "api": "json-server --watch db.json"
+    "api": "json-server --watch db.json",
+    "sass": "sass scss/main.scss css/main.css --no-source-map",
+    "sass:watch": "sass --watch scss/main.scss css/main.css --no-source-map"
   },
   "devDependencies": {
-    "json-server": "0.17.4"
+    "json-server": "0.17.4",
+    "sass": "^1.109.0"
   }
 }

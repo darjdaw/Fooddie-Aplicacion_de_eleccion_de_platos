@@ -1,0 +1,39 @@
+// ==========================================================================
+//   COMPONENTS — _food-card.scss
+//   Tarjeta de plato o colección: miniatura, nombre y descripción.
+//   Toma el color de texto del panel que la contiene.
+// ==========================================================================
+
+.food-card {
+  // Tokens de componente
+  --food-card-media-bg: var(--color-placeholder);
+  --food-card-gap: var(--space-control-gap);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--food-card-gap);
+}
+
+.food-card__media {
+  aspect-ratio: 4 / 3;
+  background-color: var(--food-card-media-bg);
+  object-fit: cover;
+  inline-size: 100%;
+}
+
+.food-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-inline);
+}
+
+.food-card__title {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-body);
+}
+
+.food-card__text {
+  font-size: var(--font-size-notification);
+  line-height: var(--line-height-notification);
+}

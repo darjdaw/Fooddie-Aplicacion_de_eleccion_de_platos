@@ -1,0 +1,85 @@
+// ==========================================================================
+//   COMPONENTS — _action-card.scss
+//   Tarjeta-enlace con fotografía, capa roja y título encima.
+//   Estados: reposo, hover, foco y pulsado, todos con tokens de componente.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.action-card {
+  // Tokens de componente
+  --action-card-shadow: var(--elevation-card);
+  --action-card-shadow-hover: var(--elevation-none);
+  --action-card-shift: 0;
+  --action-card-shift-hover: var(--shadow-offset-8);
+  --action-card-overlay: var(--color-image-overlay);
+  --action-card-media-bg: var(--color-primary);
+  --action-card-title-fg: var(--color-on-image);
+  --action-card-caption-fg: var(--color-on-surface-accent);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-inline);
+  text-decoration: none;
+
+  &:hover {
+    --action-card-shadow: var(--action-card-shadow-hover);
+    --action-card-shift: var(--action-card-shift-hover);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active {
+    --action-card-overlay: var(--action-card-media-bg);
+  }
+}
+
+.action-card__media {
+  position: relative;
+  display: grid;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background-color: var(--action-card-media-bg);
+  box-shadow: var(--action-card-shadow);
+  // Al pasar el ratón la tarjeta «baja» hasta su sombra (el token lo cambia .action-card:hover)
+  transform: translate(var(--action-card-shift), var(--action-card-shift));
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+
+  // Capa roja encima de la foto
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--action-card-overlay);
+  }
+}
+
+.action-card__img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.action-card__title {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  padding: var(--space-card-inset);
+  color: var(--action-card-title-fg);
+  font-size: var(--font-size-over-image-title);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-over-image-title);
+  text-transform: uppercase;
+  text-shadow: var(--border-width-2) var(--border-width-2) 0 var(--color-shadow);
+}
+
+.action-card__caption {
+  color: var(--action-card-caption-fg);
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-menu);
+}

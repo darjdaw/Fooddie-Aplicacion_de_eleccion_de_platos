@@ -1,0 +1,9 @@
+// ==========================================================================
+//   COMPONENTS — _page.scss
+//   Zona principal de cada pantalla. El ancho lo da .container y la
+//   separación entre secciones .stack--loose: aquí solo el aire de arriba.
+// ==========================================================================
+
+.page-main {
+  padding-block-start: var(--space-group-gap);
+}

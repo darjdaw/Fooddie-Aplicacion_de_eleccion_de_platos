@@ -1,0 +1,59 @@
+// ==========================================================================
+//   COMPONENTS — _add-button.scss
+//   Botón redondo de «añadir» (plato, comensal, colección).
+//   El tamaño del icono sale de un token de componente, para que el SVG
+//   (que viene con width="100%") no ocupe todo el ancho disponible.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.add-button {
+  // Tokens de componente
+  --add-button-size: var(--size-icon);
+  --add-button-bg: transparent;
+  --add-button-bg-hover: var(--color-surface-raised);
+  --add-button-bg-active: var(--color-secondary);
+  --add-button-radius: var(--radius-full);
+  --add-button-opacity-disabled: 0.5;
+
+  display: inline-grid;
+  place-items: center;
+  align-self: center;
+  min-inline-size: var(--size-target);
+  min-block-size: var(--size-target);
+  border-radius: var(--add-button-radius);
+  background-color: var(--add-button-bg);
+  color: var(--color-primary);
+
+  &:hover {
+    background-color: var(--add-button-bg-hover);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active {
+    background-color: var(--add-button-bg-active);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: var(--add-button-opacity-disabled);
+  }
+}
+
+.add-button__icon {
+  inline-size: var(--add-button-size);
+  block-size: var(--add-button-size);
+}
+
+// Variante grande: el «+» que va debajo del listado de platos
+.add-button--large {
+  --add-button-size: var(--size-12);
+}
+
+// Variante pequeña: el «+» de añadir comensal
+.add-button--small {
+  --add-button-size: var(--size-6);
+}

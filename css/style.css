@@ -1,14 +1,5 @@
 /* Estilos pendientes de pasar a componentes de Sass */
 
-.add-button--large {
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  min-width: 44px;
-  min-height: 44px;
-}
-
 .modal {
   position: fixed;
   inset: 0;

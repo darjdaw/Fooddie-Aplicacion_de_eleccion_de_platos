@@ -1,0 +1,15 @@
+// ==========================================================================
+//   COMPONENTS — _panel.scss
+//   Marco de color que agrupa un listado de tarjetas (superficie elevada).
+// ==========================================================================
+
+.panel {
+  // Tokens de componente
+  --panel-bg: var(--color-surface-raised);
+  --panel-fg: var(--color-on-surface-raised);
+  --panel-inset: var(--space-card-inset);
+
+  padding: var(--panel-inset);
+  background-color: var(--panel-bg);
+  color: var(--panel-fg);
+}

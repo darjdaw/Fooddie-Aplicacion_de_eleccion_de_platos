@@ -61,12 +61,14 @@
   </div>
 </header>
 
-<main class="page-main"> 
+<main class="page-main container stack stack--loose">
+
+  <h1 class="visually-hidden">Fooddie: decidid qué comer en grupo</h1>
 
   <section class="section section--discovery">
     <h2 class="section__title">Descubre lo nuevo en comida <span class="section__tag">(tag)</span></h2>
       
-      <div class="carousel">
+      <div class="panel">
         <div class="card-grid">
           <article class="food-card">
             <div class="food-card__media"></div>
@@ -103,11 +105,13 @@
       </div>
   </section>
    
-  <section class="section section--actions">
+  <section class="section section--actions" aria-labelledby="titulo-acciones">
+    <h2 id="titulo-acciones" class="visually-hidden">¿Qué queréis hacer?</h2>
     <div class="action-grid">
       <!-- Tarjeta 1 -->
       <a href="organizar-pedido.html" class="action-card">
-        <div class="action-card__media" style="background-image: url('src/img/organizar-pedido.jpg');">
+        <div class="action-card__media">
+          <img class="action-card__img" src="src/img/organizar-pedido.jpg" alt="">
           <h3 class="action-card__title">ORGANIZAR<br>PEDIDO</h3>
         </div>
         <span class="action-card__caption">Lorem ipsum dolor sit</span>
@@ -115,7 +119,8 @@
 
       <!-- Tarjeta 2 -->
       <a href="decidir-comida.html" class="action-card">
-        <div class="action-card__media" style="background-image: url('src/img/decidir-comida.jpg');">
+        <div class="action-card__media">
+          <img class="action-card__img" src="src/img/decidir-comida.jpg" alt="">
           <h3 class="action-card__title">DECIDIR<br>COMIDA</h3>
         </div>
         <span class="action-card__caption">Lorem ipsum dolor sit</span>
@@ -123,7 +128,8 @@
 
       <!-- Tarjeta 3 -->
       <a href="mis-colecciones.html" class="action-card">
-        <div class="action-card__media" style="background-image: url('src/img/mis-colecciones.jpg');">
+        <div class="action-card__media">
+          <img class="action-card__img" src="src/img/mis-colecciones.jpg" alt="">
           <h3 class="action-card__title">MIS<br>COLECCIONES</h3>
         </div>
         <span class="action-card__caption">Lorem ipsum dolor sit</span>
@@ -134,7 +140,8 @@
   <section class="section section--collections">
       <h2 class="section__title">Colecciones destacadas de la comunidad <span class="section__tag">(tag)</span></h2>
       
-      <div class="card-grid">
+      <div class="panel">
+        <div class="card-grid">
         <article class="food-card">
           <div class="food-card__media"></div>
           <div class="food-card__body">
@@ -166,6 +173,7 @@
             <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
           </div>
         </article>
+      </div>
       </div>
   </section>
 

@@ -94,6 +94,9 @@
   --size-56: 14rem; // 224px
   --size-72: 18rem; // 288px
 
+  // --- Duraciones -------------------------------------------------------
+  --duration-200: 200ms;
+
   // --- Desplazamiento de sombra y grosores -------------------------------
   --shadow-offset-8: 0.5rem;
   --border-width-1: 0.0625rem; // 1px
@@ -123,7 +126,11 @@
   // Texto rojo pequeño (pies de tarjeta, «Código grupo»): AA en los dos modos
   // 11.85:1 sobre cream-50 / 6.97:1 sobre navy-800
   --color-on-surface-accent: light-dark(var(--red-900), var(--red-200));
-  --color-placeholder: light-dark(var(--gray-300), var(--cream-50));
+  // Hueco de imagen mientras no carga (miniaturas de las tarjetas)
+  --color-placeholder: light-dark(var(--turquoise-900), var(--turquoise-200));
+  // Texto sobre fotografía con capa roja: blanco en los dos modos
+  --color-on-image: light-dark(var(--white), var(--white));
+  --color-image-overlay: color-mix(in srgb, var(--red-500) 60%, transparent);
 
   // Estados
   --color-error: light-dark(var(--red-900), var(--red-200));
@@ -217,6 +224,9 @@
   --size-avatar: var(--size-12);
   --size-search: var(--size-72); // ancho preferido del buscador
   --size-dropdown: var(--size-56); // ancho del menú desplegable
+
+  // Movimiento (se anula con prefers-reduced-motion en Generic)
+  --transition-fast: var(--duration-200) ease;
 
   // Foco visible
   --focus-ring-width: var(--border-width-2);
