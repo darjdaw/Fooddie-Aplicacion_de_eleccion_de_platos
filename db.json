@@ -201,6 +201,71 @@
       "nombreUsuario": "Pepe",
       "esCompartido": false,
       "id": 1
+    },
+    {
+      "plato": {
+        "id": "plato_001",
+        "nombre": "Ramen Tonkotsu Especial",
+        "descripcion": "Caldo de cerdo cocinado a fuego lento con fideos artesanales, huevo marinado y chashu.",
+        "imagenUrl": "src/img/plato-ejemplo.jpg",
+        "precio": 13.5,
+        "tipo": "Japonesa",
+        "sitio": "Ramen Ramon",
+        "etiquetas": [
+          "ramen",
+          "noodles",
+          "caliente",
+          "novedad"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 2
+    },
+    {
+      "plato": {
+        "id": "plato_002",
+        "nombre": "Gyozas a la Plancha (6 uds)",
+        "descripcion": "Empanadillas japonesas rellenas de cerdo y verduras con salsa de soja y jengibre.",
+        "imagenUrl": "src/img/gyozas.jpg",
+        "precio": 6.52331232321,
+        "tipo": "Entrante",
+        "sitio": "Ramen Ramon",
+        "etiquetas": [
+          "entrante",
+          "compartir",
+          "japonesa"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 3
+    },
+    {
+      "plato": {
+        "id": "plato_003",
+        "nombre": "Pizza Trufa y Champiñones",
+        "descripcion": "Masa fermentada 48h con base de mozzarella fior di latte, crema de trufa y portobello.",
+        "imagenUrl": "src/img/pizza-trufa.jpg",
+        "precio": 14,
+        "tipo": "Italiana",
+        "sitio": "La Trattoria",
+        "etiquetas": [
+          "pizza",
+          "trufa",
+          "vegetariana",
+          "compartir"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 4
     }
   ]
 }

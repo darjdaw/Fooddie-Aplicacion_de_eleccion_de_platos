@@ -84,7 +84,11 @@
 .header__avatar {
   inline-size: var(--size-avatar);
   block-size: var(--size-avatar);
-  object-fit: cover;
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+  background-color: var(--color-avatar);
+  // contain: el icono SVG es más alto que ancho; se ve entero y centrado
+  object-fit: contain;
 }
 
 // Cabecera estrecha: el buscador baja a su propia fila y se oculta el saludo.

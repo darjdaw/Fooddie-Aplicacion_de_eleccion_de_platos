@@ -135,18 +135,35 @@ export function pintarComandas(contenedor, comandas, alMostrarMas) {
    }
 
    comandas.forEach((comanda) => {
+      const { plato } = comanda;
       const tarjeta = document.createElement("article");
       tarjeta.className = "order-card";
 
+      const media = document.createElement("div");
+      media.className = "order-card__media";
+      if (plato.imagenUrl) {
+         const imagen = document.createElement("img");
+         imagen.className = "order-card__img";
+         imagen.src = plato.imagenUrl;
+         imagen.alt = "";
+         media.appendChild(imagen);
+      }
+
+      const cuerpo = document.createElement("div");
+      cuerpo.className = "order-card__body";
+
       const titulo = document.createElement("h2");
-      titulo.textContent = comanda.plato.nombre;
+      titulo.className = "order-card__title";
+      titulo.textContent = plato.nombre;
+
+      const meta = document.createElement("p");
+      meta.className = "order-card__meta";
+      meta.textContent = [plato.tipo, plato.sitio].filter(Boolean).join(" · ");
 
       const usuario = document.createElement("p");
+      usuario.className = "order-card__meta";
       const destino = comanda.esCompartido ? "Grupo" : (comanda.nombreUsuario || comanda.usuarioId);
-      usuario.textContent = "Usuario: " + destino;
-
-      const cantidad = document.createElement("p");
-      cantidad.textContent = "Cantidad: " + comanda.cantidad;
+      usuario.textContent = "Para: " + destino;
 
       const botonMas = document.createElement("button");
       botonMas.type = "button";
@@ -154,10 +171,18 @@ export function pintarComandas(contenedor, comandas, alMostrarMas) {
       botonMas.textContent = "Mostrar más";
       botonMas.addEventListener("click", () => alMostrarMas(comanda));
 
-      tarjeta.appendChild(titulo);
-      tarjeta.appendChild(usuario);
+      const cantidad = document.createElement("p");
+      cantidad.className = "order-card__quantity";
+      cantidad.setAttribute("aria-label", "Cantidad: " + comanda.cantidad);
+      cantidad.textContent = "x" + comanda.cantidad;
+
+      cuerpo.appendChild(titulo);
+      cuerpo.appendChild(meta);
+      cuerpo.appendChild(usuario);
+      cuerpo.appendChild(botonMas);
+      tarjeta.appendChild(media);
+      tarjeta.appendChild(cuerpo);
       tarjeta.appendChild(cantidad);
-      tarjeta.appendChild(botonMas);
       contenedor.appendChild(tarjeta);
    });
 }
@@ -178,10 +203,12 @@ export function pintarMenuPlatos(selector, platos, alAnadir, puedeAnadir) {
       item.className = "dish-selector__item";
 
       const nombre = document.createElement("span");
+      nombre.className = "dish-selector__name";
       nombre.textContent = plato.nombre;
 
       const botonSeleccionar = document.createElement("button");
       botonSeleccionar.type = "button";
+      botonSeleccionar.className = "button button--primary button--small";
       botonSeleccionar.textContent = "Añadir";
       botonSeleccionar.disabled = !puedeAnadir;
       botonSeleccionar.title = puedeAnadir ? "" : "Inicia sesión para añadir platos";
@@ -220,6 +247,9 @@ export function abrirFichaPlato(comanda) {
 
    const ficha = document.createElement("article");
    ficha.className = "dish-detail";
+   ficha.setAttribute("role", "dialog");
+   ficha.setAttribute("aria-modal", "true");
+   ficha.setAttribute("aria-labelledby", "ficha-plato-titulo");
 
    const botonCerrar = document.createElement("button");
    botonCerrar.type = "button";
@@ -240,6 +270,7 @@ export function abrirFichaPlato(comanda) {
 
    const nombre = document.createElement("h2");
    nombre.className = "dish-detail__title";
+   nombre.id = "ficha-plato-titulo";
    nombre.textContent = plato.nombre;
 
    const sitioYTipo = document.createElement("p");
@@ -277,6 +308,7 @@ export function abrirFichaPlato(comanda) {
 
    overlay.appendChild(ficha);
    document.body.appendChild(overlay);
+   botonCerrar.focus();
 }
 
 export function alternarMenu(boton, menu) {

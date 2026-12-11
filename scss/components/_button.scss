@@ -1,0 +1,70 @@
+// ==========================================================================
+//   COMPONENTS — _button.scss
+//   Botón de texto. Variantes: --primary (turquesa), --secondary (borde)
+//   y --small. Estados: hover, foco, pulsado y desactivado.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.button {
+  // Tokens de componente (la variante solo cambia estos valores)
+  --button-bg: var(--color-secondary);
+  --button-fg: var(--color-on-secondary);
+  --button-border: transparent;
+  --button-bg-hover: var(--color-tertiary);
+  --button-fg-hover: var(--color-on-tertiary);
+  --button-bg-active: var(--color-surface-raised);
+  --button-padding-inline: var(--space-6);
+  --button-min-size: var(--size-target);
+  --button-opacity-disabled: 0.5;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--button-min-size);
+  padding-inline: var(--button-padding-inline);
+  border: var(--border-width-2) solid var(--button-border);
+  border-radius: var(--radius-control);
+  background-color: var(--button-bg);
+  color: var(--button-fg);
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-menu);
+  text-transform: uppercase;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+
+  &:hover {
+    background-color: var(--button-bg-hover);
+    color: var(--button-fg-hover);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active {
+    background-color: var(--button-bg-active);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: var(--button-opacity-disabled);
+    background-color: var(--button-bg);
+    color: var(--button-fg);
+  }
+}
+
+.button--primary {
+  --button-bg: var(--color-secondary);
+  --button-fg: var(--color-on-secondary);
+}
+
+.button--secondary {
+  --button-bg: transparent;
+  --button-fg: var(--color-on-surface);
+  --button-border: currentColor;
+}
+
+.button--small {
+  --button-padding-inline: var(--space-4);
+}

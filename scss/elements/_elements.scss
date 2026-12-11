@@ -44,3 +44,10 @@ button {
    background: none;
    border: none;
 }
+
+/* Control marcado como no válido por la validación de JavaScript */
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+   border-color: var(--color-error);
+}

@@ -1,0 +1,14 @@
+// ==========================================================================
+//   COMPONENTS — _help-panel.scss
+//   Texto de ayuda que se carga de ayuda.txt.
+// ==========================================================================
+
+.help-panel {
+  padding: var(--space-card-inset);
+  background-color: var(--color-surface-raised);
+  color: var(--color-on-surface-raised);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-notification);
+  line-height: var(--line-height-notification);
+  white-space: pre-wrap;
+}

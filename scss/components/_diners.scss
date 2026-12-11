@@ -1,0 +1,25 @@
+// ==========================================================================
+//   COMPONENTS — _diners.scss
+//   Columna de comensales: grupo, lista de personas, añadir y código.
+// ==========================================================================
+
+.diners {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-group-gap);
+}
+
+.diners__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card-inset);
+}
+
+// Código del grupo: texto rojo pequeño → token de acento con contraste AA
+.diners__code {
+  color: var(--color-on-surface-accent);
+  font-size: var(--font-size-notification);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-notification);
+  text-align: center;
+}

@@ -1,0 +1,14 @@
+// ==========================================================================
+//   COMPONENTS — _status.scss
+//   Mensaje de estado (cargando, error de servidor…). Vacío no ocupa sitio.
+// ==========================================================================
+
+.status {
+  font-size: var(--font-size-notification);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-notification);
+
+  &:empty {
+    display: none;
+  }
+}

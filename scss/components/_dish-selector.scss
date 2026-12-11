@@ -1,0 +1,27 @@
+// ==========================================================================
+//   COMPONENTS — _dish-selector.scss
+//   Lista de platos para añadir al pedido. La crea ui.js (pintarMenuPlatos).
+// ==========================================================================
+
+.dish-selector__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-80)), 1fr));
+  gap: var(--space-2);
+}
+
+.dish-selector__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-control-gap);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  background-color: var(--color-surface-raised);
+  color: var(--color-on-surface-raised);
+}
+
+.dish-selector__name {
+  font-size: var(--font-size-notification);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-notification);
+}

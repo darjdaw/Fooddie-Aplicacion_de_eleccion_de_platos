@@ -1,0 +1,73 @@
+// ==========================================================================
+//   COMPONENTS — _dish-detail.scss
+//   Ficha del plato dentro del diálogo. La crea ui.js (abrirFichaPlato).
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.dish-detail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-control-gap);
+  inline-size: 100%;
+  max-inline-size: var(--size-120);
+  max-block-size: 90dvh;
+  overflow-y: auto;
+  padding: var(--space-card-inset);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  box-shadow: var(--elevation-card);
+}
+
+.dish-detail__close {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--size-target);
+  min-block-size: var(--size-target);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-element-name);
+  color: inherit;
+
+  &:hover {
+    background-color: var(--color-tertiary);
+    color: var(--color-on-tertiary);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.dish-detail__img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--color-placeholder);
+}
+
+.dish-detail__title {
+  padding-inline-end: var(--size-target);
+  color: var(--color-primary);
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-heading);
+}
+
+.dish-detail__meta,
+.dish-detail__text {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.dish-detail__price {
+  font-weight: var(--font-weight-strong);
+}
+
+.dish-detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

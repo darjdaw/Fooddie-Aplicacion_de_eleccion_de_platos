@@ -11,7 +11,13 @@
 }
 
 .section__title {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-title);
+  color: var(--color-primary);
   text-align: center;
+  text-transform: uppercase;
 }
 
 .section__title--left {

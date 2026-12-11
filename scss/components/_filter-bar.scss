@@ -1,0 +1,10 @@
+// ==========================================================================
+//   COMPONENTS — _filter-bar.scss
+//   Fila de filtros: los campos se reparten el ancho y bajan si no caben.
+// ==========================================================================
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-56)), 1fr));
+  gap: var(--space-control-gap) var(--space-card-inset);
+}

@@ -1,0 +1,16 @@
+// ==========================================================================
+//   COMPONENTS — _modal.scss
+//   Velo a pantalla completa que centra un diálogo (la ficha del plato).
+// ==========================================================================
+
+.modal {
+  --modal-z: 100;
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--modal-z);
+  display: grid;
+  place-items: center;
+  padding: var(--space-card-inset);
+  background-color: var(--color-scrim);
+}

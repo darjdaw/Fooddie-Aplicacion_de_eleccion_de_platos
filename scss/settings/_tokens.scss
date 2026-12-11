@@ -93,6 +93,9 @@
   --size-12: 3rem; // 48px
   --size-56: 14rem; // 224px
   --size-72: 18rem; // 288px
+  --size-80: 20rem; // 320px
+  --size-96: 24rem; // 384px
+  --size-120: 30rem; // 480px
 
   // --- Duraciones -------------------------------------------------------
   --duration-200: 200ms;
@@ -132,6 +135,14 @@
   --color-on-image: light-dark(var(--white), var(--white));
   --color-image-overlay: color-mix(in srgb, var(--red-500) 60%, transparent);
 
+  // Tarjeta de plato del pedido (rosa) y su cantidad
+  // navy-800 sobre red-200: 6.97:1 · turquoise-900 sobre red-200: 6.43:1
+  --color-card-highlight: light-dark(var(--red-200), var(--red-200));
+  --color-on-card-highlight: light-dark(var(--navy-800), var(--navy-800));
+  --color-quantity: light-dark(var(--turquoise-900), var(--turquoise-900));
+  // Velo detrás de los diálogos
+  --color-scrim: color-mix(in srgb, var(--navy-800) 70%, transparent);
+
   // Estados
   --color-error: light-dark(var(--red-900), var(--red-200));
   --color-focus: light-dark(var(--navy-800), var(--mustard-500));
@@ -139,6 +150,8 @@
   // Zonas de la plantilla
   --color-header: light-dark(var(--cream-50), var(--cream-50));
   --color-on-header: light-dark(var(--gray-950), var(--gray-950));
+  // Fondo del avatar: la cabecera es crema en los dos modos, así que no cambia
+  --color-avatar: light-dark(var(--turquoise-200), var(--turquoise-200));
   --color-footer: light-dark(var(--navy-800), var(--turquoise-900));
   --color-on-footer: light-dark(var(--cream-50), var(--cream-50));
   --color-menu: light-dark(var(--mustard-200), var(--turquoise-900));

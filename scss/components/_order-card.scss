@@ -1,0 +1,83 @@
+// ==========================================================================
+//   COMPONENTS — _order-card.scss
+//   Tarjeta rosa de un plato del pedido. La crea ui.js (pintarComandas).
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.order-card {
+  // Tokens de componente
+  --order-card-bg: var(--color-card-highlight);
+  --order-card-fg: var(--color-on-card-highlight);
+  --order-card-media-bg: var(--color-placeholder);
+  --order-card-shadow: var(--elevation-card);
+  --order-card-inset: var(--space-3);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--order-card-inset);
+  padding: var(--order-card-inset);
+  background-color: var(--order-card-bg);
+  color: var(--order-card-fg);
+  box-shadow: var(--order-card-shadow);
+}
+
+.order-card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--order-card-media-bg);
+}
+
+.order-card__img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.order-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding-block-end: var(--space-6);
+}
+
+.order-card__title {
+  color: inherit;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-body);
+}
+
+.order-card__meta {
+  font-size: var(--font-size-notification);
+  line-height: var(--line-height-notification);
+}
+
+.order-card__toggle {
+  min-block-size: var(--size-target);
+  font-size: var(--font-size-notification);
+  font-weight: var(--font-weight-strong);
+  text-decoration: underline;
+  color: inherit;
+
+  &:hover {
+    text-decoration-thickness: var(--border-width-2);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.order-card__quantity {
+  position: absolute;
+  inset-block-end: var(--order-card-inset);
+  inset-inline-end: var(--order-card-inset);
+  color: var(--color-quantity);
+  font-size: var(--font-size-notification);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-notification);
+  text-decoration: underline;
+}
