@@ -91,6 +91,7 @@
   --size-10: 2.5rem; // 40px
   --size-11: 2.75rem; // 44px
   --size-12: 3rem; // 48px
+  --size-16: 4rem; // 64px
   --size-56: 14rem; // 224px
   --size-72: 18rem; // 288px
   --size-80: 20rem; // 320px
@@ -142,6 +143,14 @@
   --color-quantity: light-dark(var(--turquoise-900), var(--turquoise-900));
   // Velo detrás de los diálogos
   --color-scrim: color-mix(in srgb, var(--navy-800) 70%, transparent);
+
+  // Panel de login y registro: crema en claro, turquesa oscuro en oscuro
+  --color-panel: light-dark(var(--cream-50), var(--turquoise-900));
+  --color-on-panel: light-dark(var(--navy-800), var(--cream-50));
+  // Texto secundario del panel: mostaza solo en oscuro (5.53:1); en claro azul noche
+  --color-on-panel-muted: light-dark(var(--navy-800), var(--mustard-500));
+  // Enlaces sueltos: 10.29:1 sobre crema / 4.86:1 sobre turquoise-900
+  --color-link: light-dark(var(--turquoise-900), var(--turquoise-500));
 
   // Estados
   --color-error: light-dark(var(--red-900), var(--red-200));

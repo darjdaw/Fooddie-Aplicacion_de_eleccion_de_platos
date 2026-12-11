@@ -1,0 +1,17 @@
+// ==========================================================================
+//   COMPONENTS — _auth.scss
+//   Plantilla de las pantallas sin cabecera (login y registro):
+//   el contenido ocupa la altura disponible y el pie queda abajo.
+// ==========================================================================
+
+.auth {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-block-size: 100dvh;
+}
+
+.auth__main {
+  display: grid;
+  align-items: center;
+  padding-block: var(--space-section-gap);
+}

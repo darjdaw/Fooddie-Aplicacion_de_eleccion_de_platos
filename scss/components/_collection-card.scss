@@ -1,0 +1,96 @@
+// ==========================================================================
+//   COMPONENTS — _collection-card.scss
+//   Colección propia: foto con capa roja, nombre, etiquetas y «Ver más».
+//   Estados del enlace: hover, foco y pulsado con tokens de componente.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.collection-card {
+  // Tokens de componente
+  --collection-card-overlay: var(--color-image-overlay);
+  --collection-card-fg: var(--color-on-image);
+  --collection-card-bg: var(--color-primary);
+  --collection-card-shadow: var(--elevation-card);
+  --collection-card-link-bg: var(--color-footer);
+  --collection-card-link-fg: var(--color-on-footer);
+  --collection-card-link-bg-hover: var(--color-tertiary);
+  --collection-card-link-fg-hover: var(--color-on-tertiary);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: var(--space-control-gap);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  padding: var(--space-4);
+  background-color: var(--collection-card-bg);
+  color: var(--collection-card-fg);
+  box-shadow: var(--collection-card-shadow);
+
+  // Capa roja encima de la foto
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--collection-card-overlay);
+  }
+}
+
+.collection-card__img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.collection-card__title,
+.collection-card__tags,
+.collection-card__link {
+  position: relative;
+  z-index: 1;
+}
+
+.collection-card__title {
+  grid-column: 1 / -1;
+  align-self: start;
+  font-size: var(--font-size-over-image-title);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-over-image-title);
+  text-shadow: var(--border-width-2) var(--border-width-2) 0 var(--color-shadow);
+}
+
+.collection-card__tags {
+  font-size: var(--font-size-notification);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-notification);
+  text-shadow: var(--border-width-1) var(--border-width-1) 0 var(--color-shadow);
+}
+
+.collection-card__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--size-target);
+  padding-inline: var(--space-4);
+  background-color: var(--collection-card-link-bg);
+  color: var(--collection-card-link-fg);
+  font-size: var(--font-size-notification);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-notification);
+
+  &:hover {
+    background-color: var(--collection-card-link-bg-hover);
+    color: var(--collection-card-link-fg-hover);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active {
+    text-decoration: underline;
+  }
+}

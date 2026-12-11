@@ -8,59 +8,60 @@
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&amp;family=Montserrat:wght@500;600;700&amp;display=swap">
    <link rel="stylesheet" href="css/main.css">
-   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body class="auth">
 
-  <main class="auth__main">
+  <main class="auth__main container">
     <div class="auth-card">
-      
       <div class="auth-card__form-side">
-        <h1 class="auth-card__title">BIENVENIDO<br>A FOODDIE</h1>
-        <p class="auth-card__subtitle">Tu web para organizar pedidos de comida. Descubre nuevos platos y compártelos con tus amigos.</p>
+        <h1 class="auth-card__title">Bienvenido<br>a Fooddie</h1>
+        <p class="auth-card__subtitle">Organizad el pedido del grupo, sortead qué comer y repartid la cuenta sin discusiones.</p>
 
-      <form id="form-login" class="form" novalidate>
-        <div class="field">
-          <span class="field__icon"></span>
-          <input type="text" id="usuario" class="field__input" placeholder="Nombre de usuario"
-                aria-label="Nombre de usuario" autocomplete="username"
-                aria-describedby="error-usuario">
+        <form id="form-login" class="form" novalidate>
+          <div class="field field--pill">
+            <label for="usuario" class="visually-hidden">Nombre de usuario</label>
+            <div class="field__control">
+              <span class="field__icon field__icon--user" aria-hidden="true"></span>
+              <input type="text" id="usuario" class="field__input field__input--pill" placeholder="Nombre de usuario"
+                     autocomplete="username" aria-describedby="error-usuario">
+            </div>
+            <span id="error-usuario" class="form__error" aria-live="polite"></span>
+          </div>
+
+          <div class="field field--pill">
+            <label for="email" class="visually-hidden">Correo electrónico</label>
+            <div class="field__control">
+              <span class="field__icon field__icon--email" aria-hidden="true"></span>
+              <input type="email" id="email" class="field__input field__input--pill" placeholder="Correo electrónico"
+                     autocomplete="email" aria-describedby="error-email">
+            </div>
+            <span id="error-email" class="form__error" aria-live="polite"></span>
+          </div>
+
+          <p id="estado-login" class="form__error" role="alert"></p>
+
+          <button type="submit" class="button button--primary form__submit">Acceder</button>
+        </form>
+
+        <div class="auth-card__color-blocks" aria-hidden="true">
+          <span class="color-block color-block--red"></span>
+          <span class="color-block color-block--blue"></span>
+          <span class="color-block color-block--orange"></span>
         </div>
-        <span id="error-usuario" class="form__error" aria-live="polite"></span>
 
-        <div class="field">
-          <span class="field__icon"></span>
-          <input type="email" id="email" class="field__input" placeholder="Correo electrónico"
-                aria-label="Correo electrónico" autocomplete="email"
-                aria-describedby="error-email">
-        </div>
-        <span id="error-email" class="form__error" aria-live="polite"></span>
-
-        <p id="estado-login" class="form__error" role="alert"></p>
-
-        <button type="submit" class="button button--primary">ACCEDER</button>
-      </form>
-
-        <div class="auth-card__color-blocks">
-          <div class="color-block color-block--red"></div>
-          <div class="color-block color-block--blue"></div>
-          <div class="color-block color-block--orange"></div>
-        </div>
-
-        <p class="auth-card__link-text">¿No tienes cuenta? <a href="registro.html">Regístrate</a></p>
+        <p class="auth-card__link-text">¿No tienes cuenta? <a href="registro.html" class="auth-card__link">Regístrate</a></p>
       </div>
 
-      <div class="auth-card__badge-side">
+      <div class="auth-card__badge-side" aria-hidden="true">
         <div class="auth-card__badge"></div>
       </div>
-
     </div>
   </main>
-  
-  <footer class="footer auth-card__footer">
+
+  <footer class="footer">
     <div class="footer__inner">
-      <a href="#" class="footer__text">Política de cookies</a>
+      <p class="footer__text">Política de cookies</p>
       <p class="footer__text">© 2026 Cádiz</p>
     </div>
   </footer>

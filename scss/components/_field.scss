@@ -17,6 +17,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+
+  // Sin esto, display: flex ganaría al atributo hidden (campo de alergias)
+  &[hidden] {
+    display: none;
+  }
 }
 
 .field__label {
@@ -34,6 +39,11 @@
   background-color: var(--field-bg);
   color: var(--field-fg);
 
+  &::placeholder {
+    color: var(--field-fg);
+    opacity: 0.75;
+  }
+
   &:hover {
     border-color: var(--field-border-hover);
   }
@@ -50,4 +60,80 @@
     cursor: not-allowed;
     opacity: var(--field-opacity-disabled);
   }
+}
+
+// Campo que ocupa toda la fila en un formulario de dos columnas
+.field--wide {
+  grid-column: 1 / -1;
+}
+
+// Control con icono: círculo rojo con el icono + caja del texto
+.field__control {
+  display: flex;
+  align-items: center;
+}
+
+.field__icon {
+  --field-icon: url("../src/img/icon-user.svg");
+
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--size-target);
+  block-size: var(--size-target);
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+
+  // El icono se pinta con el color del texto gracias a la máscara
+  &::before {
+    content: "";
+    inline-size: var(--size-6);
+    block-size: var(--size-6);
+    background-color: currentColor;
+    mask: var(--field-icon) center / contain no-repeat;
+  }
+}
+
+.field__icon--user {
+  --field-icon: url("../src/img/icon-user.svg");
+}
+
+.field__icon--email {
+  --field-icon: url("../src/img/icon-email.svg");
+}
+
+.field__icon--lock {
+  --field-icon: url("../src/img/icon-lock.svg");
+}
+
+.field__icon--repeat {
+  --field-icon: url("../src/img/icon-repeat.svg");
+}
+
+.field__icon--calendar {
+  --field-icon: url("../src/img/icon-calendar.svg");
+}
+
+.field__checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-menu);
+  line-height: var(--line-height-menu);
+}
+
+// Variante píldora rosa (login y registro): el icono se monta encima del borde
+.field--pill {
+  --field-bg: var(--color-card-highlight);
+  --field-fg: var(--color-on-card-highlight);
+  --field-border: transparent;
+  --field-border-hover: var(--color-primary);
+}
+
+.field__input--pill {
+  margin-inline-start: calc(var(--size-target) / -2);
+  padding-inline-start: calc(var(--size-target) / 2 + var(--space-3));
 }

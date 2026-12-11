@@ -8,7 +8,6 @@
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&amp;family=Montserrat:wght@500;600;700&amp;display=swap">
    <link rel="stylesheet" href="css/main.css">
-   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -64,116 +63,144 @@
 <main class="page-main container stack stack--page"> 
 
   <div class="order-layout">
-    
-    <section class="section section--dishes">
-      <h2 class="section__title section__title--left">AÑADE IDEAS Y HACED<br>SORTEO</h2>
-      <p class="section__subtitle">Podéis seguir haciendo sorteos hasta que os pongáis<br>de acuerdo en qué pedir</p>
-      
-      <div class="dish-list">
-        <article class="dish-card">
-          <div class="dish-card__media" style="background-image: url('src/img/plato-ejemplo.jpg');"></div>
-          <div class="dish-card__body">
-            <h3 class="dish-card__title">Lorem ipsum dolor<br>sit amet.</h3>
-            <p class="dish-card__text">Lorem ipsum dolor sit amet consectetur. Ut et turpis euismod malesuada imperdiet natoque.</p>
+    <section class="section order-layout__main" aria-labelledby="titulo-sorteo">
+      <div class="section__heading-group">
+        <h1 id="titulo-sorteo" class="section__title section__title--left">Añade ideas y haced sorteo</h1>
+        <p class="section__subtitle">Podéis seguir haciendo sorteos hasta que os pongáis de acuerdo en qué pedir.</p>
+      </div>
+
+      <div class="order-grid">
+        <article class="order-card">
+          <div class="order-card__media">
+            <img class="order-card__img" src="src/img/fotos/11.jpg" alt="" loading="lazy">
           </div>
-          <span class="dish-card__quantity">x1</span>
+          <div class="order-card__body">
+            <h3 class="order-card__title">Ramen Tonkotsu Especial</h3>
+            <p class="order-card__meta">Japonesa · Ramen Ramon</p>
+            <p class="order-card__meta">Caldo de cerdo a fuego lento con fideos artesanales, huevo marinado y chashu.</p>
+          </div>
+          <p class="order-card__quantity" aria-label="Cantidad: 1">x1</p>
         </article>
 
-        <article class="dish-card">
-          <div class="dish-card__media" style="background-image: url('src/img/plato-ejemplo.jpg');"></div>
-          <div class="dish-card__body">
-            <h3 class="dish-card__title">Lorem ipsum dolor<br>sit amet.</h3>
-            <p class="dish-card__text">Lorem ipsum dolor sit amet consectetur. Ut et turpis euismod malesuada imperdiet natoque.</p>
+        <article class="order-card">
+          <div class="order-card__media">
+            <img class="order-card__img" src="src/img/fotos/7.jpg" alt="" loading="lazy">
           </div>
-          <span class="dish-card__quantity">x1</span>
+          <div class="order-card__body">
+            <h3 class="order-card__title">Pizza Trufa y Champiñones</h3>
+            <p class="order-card__meta">Italiana · La Trattoria</p>
+            <p class="order-card__meta">Masa fermentada 48 horas con mozzarella, crema de trufa y portobello.</p>
+          </div>
+          <p class="order-card__quantity" aria-label="Cantidad: 1">x1</p>
+        </article>
+
+        <article class="order-card">
+          <div class="order-card__media">
+            <img class="order-card__img" src="src/img/fotos/6.jpg" alt="" loading="lazy">
+          </div>
+          <div class="order-card__body">
+            <h3 class="order-card__title">Tacos al Pastor (3 uds)</h3>
+            <p class="order-card__meta">Mexicana · Cantina Norte</p>
+            <p class="order-card__meta">Tortillas de maíz con cerdo adobado, piña asada, cilantro y cebolla.</p>
+          </div>
+          <p class="order-card__quantity" aria-label="Cantidad: 1">x1</p>
+        </article>
+
+        <article class="order-card">
+          <div class="order-card__media">
+            <img class="order-card__img" src="src/img/fotos/3.jpg" alt="" loading="lazy">
+          </div>
+          <div class="order-card__body">
+            <h3 class="order-card__title">Poke Bowl de Salmón y Mango</h3>
+            <p class="order-card__meta">Hawaiana · Aloha Bowl</p>
+            <p class="order-card__meta">Arroz de sushi con salmón marinado, aguacate, mango, edamame y sésamo.</p>
+          </div>
+          <p class="order-card__quantity" aria-label="Cantidad: 1">x1</p>
         </article>
       </div>
+
+      <button type="button" class="add-button add-button--large" aria-label="Añadir una idea al sorteo">
+        <img src="src/img/btn-add.svg" alt="" class="add-button__icon">
+      </button>
     </section>
 
-    <aside class="section section--diners">
-      <h2 class="section__title section__title--right">COMENSALES</h2>
+    <aside class="section order-layout__aside" aria-labelledby="titulo-comensales">
+      <h2 id="titulo-comensales" class="section__title section__title--left">Comensales</h2>
 
       <div class="diners">
-        <div class="diners__summary">
-          <p><strong>GRUPO</strong></p>
-        </div>
-
-        <div class="diner">
+        <div class="diner diner--group">
           <div class="diner__data">
-            <span class="diner__name">USER 1</span>
+            <h3 class="diner__name">Grupo</h3>
           </div>
-          <button class="diner__remove">✕</button>
         </div>
 
-        <div class="diner">
-          <div class="diner__data">
-            <span class="diner__name">USER 2</span>
-          </div>
-          <button class="diner__remove">✕</button>
-        </div>
+        <ul class="diners__list">
+          <li class="diner">
+            <div class="diner__data">
+              <h3 class="diner__name">User 1</h3>
+            </div>
+            <button type="button" class="diner__remove" aria-label="Quitar a User 1 del sorteo">✕</button>
+          </li>
+          <li class="diner">
+            <div class="diner__data">
+              <h3 class="diner__name">User 2</h3>
+            </div>
+            <button type="button" class="diner__remove" aria-label="Quitar a User 2 del sorteo">✕</button>
+          </li>
+          <li class="diner">
+            <div class="diner__data">
+              <h3 class="diner__name">User 3</h3>
+            </div>
+            <button type="button" class="diner__remove" aria-label="Quitar a User 3 del sorteo">✕</button>
+          </li>
+        </ul>
 
-        <div class="diner">
-          <div class="diner__data">
-            <span class="diner__name">USER 3</span>
-          </div>
-          <button class="diner__remove">✕</button>
-        </div>
+        <button type="button" class="add-button add-button--small" aria-label="Añadir comensal">
+          <img src="src/img/btn-add.svg" alt="" class="add-button__icon">
+        </button>
 
-        <div class="diners__add">
-          <button class="add-button add-button--small">+</button>
-        </div>
-
-        <div class="diners__code">
-          <span>Código grupo: <strong>asd123?!</strong></span>
-        </div>
+        <p class="diners__code">Código grupo: <strong>asd123?!</strong></p>
       </div>
     </aside>
-
   </div>
 
-  <div class="order-layout__add">
-    <button class="add-button add-button--large">+</button>
-  </div>
-
-  <!-- Carrusel de tarjetas -->
   <section class="section section--discovery">
-    <h2 class="section__title">Quizas te interese</h2>
+    <h2 class="section__title">Quizás te interese</h2>
       
-      <div class="panel">
-        <div class="card-grid">
-          <article class="food-card">
-            <div class="food-card__media"></div>
-            <div class="food-card__body">
-              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
-              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
-            </div>
-          </article>
+      <div class="card-grid">
+        <article class="food-card">
+          <img class="food-card__media" src="src/img/fotos/1.jpg" alt="" loading="lazy">
+          <div class="food-card__body">
+            <h3 class="food-card__title">Entrecot al Vino Tinto</h3>
+            <p class="food-card__text">Entrecot de ternera con reducción de vino tinto y espárragos trigueros. Brasa Sur.</p>
+          </div>
+        </article>
 
-          <article class="food-card">
-            <div class="food-card__media"></div>
-            <div class="food-card__body">
-              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
-              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
-            </div>
-          </article>
+        <article class="food-card">
+          <img class="food-card__media" src="src/img/fotos/4.jpg" alt="" loading="lazy">
+          <div class="food-card__body">
+            <h3 class="food-card__title">Buddha Bowl de Garbanzos</h3>
+            <p class="food-card__text">Garbanzos especiados, aguacate, boniato asado y verduras crudas. Vegano, de Verde Cocina.</p>
+          </div>
+        </article>
 
-          <article class="food-card">
-            <div class="food-card__media"></div>
-            <div class="food-card__body">
-              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
-              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
-            </div>
-          </article>
+        <article class="food-card">
+          <img class="food-card__media" src="src/img/fotos/15.jpg" alt="" loading="lazy">
+          <div class="food-card__body">
+            <h3 class="food-card__title">Menú Degustación</h3>
+            <p class="food-card__text">Cinco pases pequeños para probar un poco de todo. Bistró Mar, ideal para celebraciones.</p>
+          </div>
+        </article>
 
-          <article class="food-card">
-            <div class="food-card__media"></div>
-            <div class="food-card__body">
-              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
-              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
-            </div>
-          </article>
-        </div>
+        <article class="food-card">
+          <img class="food-card__media" src="src/img/fotos/12.jpg" alt="" loading="lazy">
+          <div class="food-card__body">
+            <h3 class="food-card__title">Limonada de Romero</h3>
+            <p class="food-card__text">Limonada casera con romero fresco y mucho hielo para acompañar cualquier plato. Aloha Bowl.</p>
+          </div>
+        </article>
       </div>
+    
   </section>
 
 </main>

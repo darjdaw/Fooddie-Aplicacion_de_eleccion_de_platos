@@ -8,7 +8,6 @@
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&amp;family=Montserrat:wght@500;600;700&amp;display=swap">
    <link rel="stylesheet" href="css/main.css">
-   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -63,110 +62,95 @@
 
 <main class="page-main container stack stack--page"> 
 
-  <section class="section section--my-collections">
-    <h2 class="section__title section__title--left">TUS COLECCIONES</h2>
-    <p class="section__subtitle">Podéis seguir haciendo sorteos hasta que os pongáis<br>de acuerdo en qué pedir</p>
+  <section class="section" aria-labelledby="titulo-tus-colecciones">
+    <div class="section__heading-group">
+      <h1 id="titulo-tus-colecciones" class="section__title section__title--left">Tus colecciones</h1>
+      <p class="section__subtitle">Guarda tus platos y sitios favoritos en colecciones y usadlas para sortear qué pedís.</p>
+    </div>
 
     <div class="collection-grid">
-      <article class="collection-card" style="background-image: url('src/img/coleccion-bg.jpg');">
-        <div class="collection-card__overlay">
-          <h3 class="collection-card__title">Colección n</h3>
-          <div class="collection-card__footer">
-            <span class="collection-card__tags">etiqueta-1, etiqueta-2,<br>etiqueta-3, etiqueta-4</span>
-            <a href="detalle-coleccion.html" class="collection-card__button">ver mas</a>
-          </div>
-        </div>
+      <article class="collection-card">
+        <img class="collection-card__img" src="src/img/fotos/5.jpg" alt="" loading="lazy">
+        <h3 class="collection-card__title">Hamburguesas</h3>
+        <p class="collection-card__tags">#hamburguesa #rápida #bacon</p>
+        <a href="detalle-coleccion.html" class="collection-card__link" aria-label="Ver más de Hamburguesas">Ver más</a>
       </article>
 
-      <article class="collection-card" style="background-image: url('src/img/coleccion-bg.jpg');">
-        <div class="collection-card__overlay">
-          <h3 class="collection-card__title">Colección n</h3>
-          <div class="collection-card__footer">
-            <span class="collection-card__tags">etiqueta-1, etiqueta-2,<br>etiqueta-3, etiqueta-4</span>
-            <a href="detalle-coleccion.html" class="collection-card__button">ver mas</a>
-          </div>
-        </div>
+      <article class="collection-card">
+        <img class="collection-card__img" src="src/img/fotos/13.jpg" alt="" loading="lazy">
+        <h3 class="collection-card__title">Noches de pizza</h3>
+        <p class="collection-card__tags">#pizza #compartir #italiana</p>
+        <a href="detalle-coleccion.html" class="collection-card__link" aria-label="Ver más de Noches de pizza">Ver más</a>
       </article>
 
-      <article class="collection-card" style="background-image: url('src/img/coleccion-bg.jpg');">
-        <div class="collection-card__overlay">
-          <h3 class="collection-card__title">Colección n</h3>
-          <div class="collection-card__footer">
-            <span class="collection-card__tags">etiqueta-1, etiqueta-2,<br>etiqueta-3, etiqueta-4</span>
-            <a href="detalle-coleccion.html" class="collection-card__button">ver mas</a>
-          </div>
-        </div>
+      <article class="collection-card">
+        <img class="collection-card__img" src="src/img/fotos/7.jpg" alt="" loading="lazy">
+        <h3 class="collection-card__title">Italiano de siempre</h3>
+        <p class="collection-card__tags">#pasta #pizza #trufa</p>
+        <a href="detalle-coleccion.html" class="collection-card__link" aria-label="Ver más de Italiano de siempre">Ver más</a>
       </article>
 
-      <article class="collection-card" style="background-image: url('src/img/coleccion-bg.jpg');">
-        <div class="collection-card__overlay">
-          <h3 class="collection-card__title">Colección n</h3>
-          <div class="collection-card__footer">
-            <span class="collection-card__tags">etiqueta-1, etiqueta-2,<br>etiqueta-3, etiqueta-4</span>
-            <a href="detalle-coleccion.html" class="collection-card__button">ver mas</a>
-          </div>
-        </div>
+      <article class="collection-card">
+        <img class="collection-card__img" src="src/img/fotos/16.jpg" alt="" loading="lazy">
+        <h3 class="collection-card__title">Para picar</h3>
+        <p class="collection-card__tags">#entrante #compartir #picante</p>
+        <a href="detalle-coleccion.html" class="collection-card__link" aria-label="Ver más de Para picar">Ver más</a>
       </article>
 
-      <button class="add-card">
-        <span class="add-card__icon">+</span>
+      <button type="button" class="add-card" aria-label="Crear una colección nueva">
+        <img src="src/img/btn-add.svg" alt="" class="add-card__icon">
       </button>
     </div>
   </section>
 
-  <section class="section section--community">
-
+  <section class="section" aria-labelledby="titulo-comunidad">
     <div class="section__header">
       <div class="section__heading-group">
-        <h2 class="section__title section__title--left">Colecciones de la comunidad</h2>
-        <div class="chip-list">
-          <span class="chip">etiqueta 1</span>
-        </div>
+        <h2 id="titulo-comunidad" class="section__title section__title--left">Colecciones de la comunidad</h2>
+        <ul class="chip-list" aria-label="Filtros activos">
+          <li class="chip">#compartir</li>
+        </ul>
       </div>
 
       <div class="filter">
-        <label for="filtro-comunidad" class="filter__label">añadir filtro:</label>
-        <input type="text" id="filtro-comunidad" class="filter__input" placeholder="buscar...">
+        <label for="filtro-comunidad" class="filter__label">Añadir filtro:</label>
+        <input type="search" id="filtro-comunidad" class="filter__input" placeholder="Buscar...">
       </div>
     </div>
 
-    <div class="section section--discovery">
-      <div class="panel">
-        <div class="card-grid">
-          <article class="food-card">
-            <div class="food-card__media"></div>
-            <div class="food-card__body">
-              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
-              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
-            </div>
-          </article>
+      <div class="card-grid">
+        <article class="food-card">
+          <img class="food-card__media" src="src/img/fotos/14.jpg" alt="" loading="lazy">
+          <div class="food-card__body">
+            <h3 class="food-card__title">Cena de amigos</h3>
+            <p class="food-card__text">Platos para pedir al centro y que nadie se quede con hambre. 14 platos de 4 sitios.</p>
+          </div>
+        </article>
 
-          <article class="food-card">
-            <div class="food-card__media"></div>
-            <div class="food-card__body">
-              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
-              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
-            </div>
-          </article>
+        <article class="food-card">
+          <img class="food-card__media" src="src/img/fotos/17.jpg" alt="" loading="lazy">
+          <div class="food-card__body">
+            <h3 class="food-card__title">Tapas de siempre</h3>
+            <p class="food-card__text">Croquetas, aceitunas, montaditos y otras tapas para picar sin prisa. 18 platos de 6 sitios.</p>
+          </div>
+        </article>
 
-          <article class="food-card">
-            <div class="food-card__media"></div>
-            <div class="food-card__body">
-              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
-              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
-            </div>
-          </article>
+        <article class="food-card">
+          <img class="food-card__media" src="src/img/fotos/16.jpg" alt="" loading="lazy">
+          <div class="food-card__body">
+            <h3 class="food-card__title">Barbacoa del sábado</h3>
+            <p class="food-card__text">Brochetas, costillas y salsas para cuando apetece algo a la brasa. 11 platos de 3 sitios.</p>
+          </div>
+        </article>
 
-          <article class="food-card">
-            <div class="food-card__media"></div>
-            <div class="food-card__body">
-              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
-              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
-            </div>
-          </article>
-        </div>
+        <article class="food-card">
+          <img class="food-card__media" src="src/img/fotos/10.jpg" alt="" loading="lazy">
+          <div class="food-card__body">
+            <h3 class="food-card__title">Ensaladas de verano</h3>
+            <p class="food-card__text">Ensaladas frescas y completas para los días de calor. 8 platos de 3 sitios.</p>
+          </div>
+        </article>
       </div>
-    </div>
 
   </section>
 

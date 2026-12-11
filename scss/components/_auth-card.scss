@@ -1,0 +1,102 @@
+// ==========================================================================
+//   COMPONENTS — _auth-card.scss
+//   Panel del formulario (7 columnas) e insignia roja (5 columnas)
+//   sobre la retícula de 12. La insignia es decorativa.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.auth-card {
+  // Tokens de componente
+  --auth-card-bg: var(--color-panel);
+  --auth-card-fg: var(--color-on-panel);
+  --auth-card-muted: var(--color-on-panel-muted);
+  --auth-card-badge: var(--color-primary);
+  --auth-card-inset: var(--space-16);
+
+  container: auth-card / inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  align-items: center;
+  gap: var(--grid-gutter);
+}
+
+.auth-card__form-side {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-group-gap);
+  padding: var(--auth-card-inset);
+  background-color: var(--auth-card-bg);
+  color: var(--auth-card-fg);
+}
+
+.auth-card__title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-display);
+  color: var(--color-primary);
+}
+
+// Subtítulo rojo: 20px en negrita cuenta como texto grande (contraste 3:1)
+.auth-card__subtitle {
+  max-inline-size: none;
+  color: var(--color-primary);
+  font-size: var(--font-size-element-name);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-element-name);
+}
+
+.auth-card__color-blocks {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-card-inset);
+}
+
+.auth-card__link-text {
+  color: var(--auth-card-muted);
+  font-size: var(--font-size-notification);
+  line-height: var(--line-height-notification);
+}
+
+.auth-card__link {
+  color: var(--color-link);
+  font-weight: var(--font-weight-strong);
+  text-decoration: underline;
+
+  &:hover {
+    text-decoration-thickness: var(--border-width-2);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.auth-card__badge-side {
+  grid-column: 8 / -1;
+  display: grid;
+  place-items: center;
+}
+
+// Insignia de 12 puntas hecha con clip-path (sin imagen)
+.auth-card__badge {
+  inline-size: min(100%, var(--size-96));
+  aspect-ratio: 1;
+  background-color: var(--auth-card-badge);
+  clip-path: polygon(50% 0%, 60.6% 10.4%, 75% 6.7%, 79% 21%, 93.3% 25%, 89.6% 39.4%, 100% 50%, 89.6% 60.6%, 93.3% 75%, 79% 79%, 75% 93.3%, 60.6% 89.6%, 50% 100%, 39.4% 89.6%, 25% 93.3%, 21% 79%, 6.7% 75%, 10.4% 60.6%, 0% 50%, 10.4% 39.4%, 6.7% 25%, 21% 21%, 25% 6.7%, 39.4% 10.4%);
+}
+
+// Por debajo de 60rem el panel ocupa todo el ancho y la insignia se oculta.
+// Pendiente de justificar con el ancho de tus personas en el ORBITA3.md.
+@container auth-card (width < 60rem) {
+  .auth-card__form-side {
+    grid-column: 1 / -1;
+    padding: var(--space-card-inset);
+  }
+
+  .auth-card__badge-side {
+    display: none;
+  }
+}

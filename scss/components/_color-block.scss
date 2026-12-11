@@ -1,0 +1,24 @@
+// ==========================================================================
+//   COMPONENTS — _color-block.scss
+//   Cuadrado decorativo con un color de la marca.
+// ==========================================================================
+
+.color-block {
+  --color-block-bg: var(--color-primary);
+
+  inline-size: var(--size-16);
+  aspect-ratio: 1;
+  background-color: var(--color-block-bg);
+}
+
+.color-block--red {
+  --color-block-bg: var(--color-primary);
+}
+
+.color-block--blue {
+  --color-block-bg: var(--color-secondary);
+}
+
+.color-block--orange {
+  --color-block-bg: var(--color-tertiary);
+}
