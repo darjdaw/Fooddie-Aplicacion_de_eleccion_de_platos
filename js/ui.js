@@ -311,6 +311,7 @@ export function pintarSesion(sesion) {
       if (enlaceEntrar === null) {
          enlaceEntrar = document.createElement("a");
          enlaceEntrar.id = "enlace-iniciar-sesion";
+         enlaceEntrar.className = "header__session";
          enlaceEntrar.href = "login-screen.html";
          enlaceEntrar.textContent = "Iniciar sesión";
          texto.after(enlaceEntrar);
@@ -328,6 +329,7 @@ export function pintarSesion(sesion) {
       botonSalir = document.createElement("button");
       botonSalir.type = "button";
       botonSalir.id = "btn-cerrar-sesion";
+      botonSalir.className = "header__session";
       botonSalir.textContent = "Cerrar sesión";
       texto.after(botonSalir);
    }

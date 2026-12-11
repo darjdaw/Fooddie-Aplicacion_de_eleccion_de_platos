@@ -1,0 +1,10 @@
+// ==========================================================================
+//   COMPONENTS — _index.scss
+//   Un parcial por componente. Se cargan en la capa components de main.scss.
+// ==========================================================================
+
+@forward "header";
+@forward "search";
+@forward "icon-button";
+@forward "menu";
+@forward "footer";

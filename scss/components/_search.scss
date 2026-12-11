@@ -1,0 +1,41 @@
+// ==========================================================================
+//   COMPONENTS — _search.scss
+//   Buscador en forma de píldora.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.search {
+  // Tokens de componente
+  --search-bg: var(--color-search);
+  --search-fg: var(--color-on-search);
+  --search-radius: var(--radius-control);
+
+  flex: 1 1 var(--size-search);
+  max-inline-size: var(--size-search);
+}
+
+.search__input {
+  inline-size: 100%;
+  min-block-size: var(--size-target);
+  padding-inline: var(--space-4);
+  border: var(--border-width-2) solid transparent;
+  border-radius: var(--search-radius);
+  background-color: var(--search-bg);
+  color: var(--search-fg);
+  font-size: var(--font-size-menu);
+  line-height: var(--line-height-menu);
+
+  &::placeholder {
+    color: var(--search-fg);
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: var(--search-fg);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

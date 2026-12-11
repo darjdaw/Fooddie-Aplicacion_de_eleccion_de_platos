@@ -80,8 +80,6 @@ async function cargarPlatos() {
       const [campo, sentido] = orden.value.split("|");
       parametros.set("_sort", campo);
       parametros.set("_order", sentido);
-
-      pintarMenuPlatos(selectorPlatos, platos, anadirAlPedido, leerSesion() !== null);
    }
 
    mostrarEstado(estado, "Cargando platos...");
@@ -95,7 +93,7 @@ async function cargarPlatos() {
    }
 
    mostrarEstado(estado, "");
-   pintarMenuPlatos(selectorPlatos, platos, anadirAlPedido);
+   pintarMenuPlatos(selectorPlatos, platos, anadirAlPedido, leerSesion() !== null);
 }
 
 async function cargarTipos() {

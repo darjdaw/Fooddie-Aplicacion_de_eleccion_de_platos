@@ -1,0 +1,114 @@
+// ==========================================================================
+//   COMPONENTS — _header.scss
+//   Cabecera común a todas las pantallas: logo, buscador, acciones y usuario.
+//   Ocupa todo el ancho de la retícula (margen lateral --grid-margin).
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.header {
+  // Tokens de componente
+  --header-bg: var(--color-header);
+  --header-fg: var(--color-on-header);
+  --header-inset-block: var(--space-2);
+  --header-inset-inline: var(--space-card-inset);
+
+  container: header / inline-size;
+  margin-block-start: var(--space-6);
+  margin-inline: var(--grid-margin);
+  background-color: var(--header-bg);
+  color: var(--header-fg);
+}
+
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-control-gap) var(--space-group-gap);
+  padding-block: var(--header-inset-block);
+  padding-inline: var(--header-inset-inline);
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.header__logo-img {
+  block-size: var(--size-logo);
+  inline-size: auto;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-inline);
+  margin-inline-start: auto;
+}
+
+.header__user {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-control-gap);
+}
+
+.header__welcome {
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-menu);
+  white-space: nowrap;
+}
+
+// Enlace y botón de sesión que crea ui.js (pintarSesion)
+.header__session {
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-menu);
+  text-decoration: underline;
+  color: inherit;
+
+  &:hover {
+    text-decoration-thickness: var(--border-width-2);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.header__avatar {
+  inline-size: var(--size-avatar);
+  block-size: var(--size-avatar);
+  object-fit: cover;
+}
+
+// Cabecera estrecha: el buscador baja a su propia fila y se oculta el saludo.
+// 40rem = 640px. Pendiente de justificar con el ancho de tus personas.
+@container header (width < 40rem) {
+  .header__welcome {
+    display: none;
+  }
+
+  .header__user {
+    order: 1;
+    margin-inline-start: auto;
+  }
+
+  .header__actions {
+    order: 2;
+    flex-basis: 100%;
+    justify-content: space-between;
+    margin-inline-start: 0;
+  }
+
+  .search {
+    order: 3;
+    flex-basis: 100%;
+    max-inline-size: none;
+  }
+}

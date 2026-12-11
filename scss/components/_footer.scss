@@ -1,0 +1,29 @@
+// ==========================================================================
+//   COMPONENTS — _footer.scss
+//   Pie común a todas las pantallas.
+// ==========================================================================
+
+.footer {
+  // Tokens de componente
+  --footer-bg: var(--color-footer);
+  --footer-fg: var(--color-on-footer);
+
+  margin-block-start: var(--space-section-gap);
+  background-color: var(--footer-bg);
+  color: var(--footer-fg);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: var(--space-control-gap) var(--space-group-gap);
+  padding-block: var(--space-3);
+  padding-inline: var(--grid-margin);
+}
+
+.footer__text {
+  font-size: var(--font-size-notification);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-notification);
+}

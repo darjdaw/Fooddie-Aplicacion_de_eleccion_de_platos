@@ -1,0 +1,10 @@
+// ==========================================================================
+//   TOOLS — _mixins.scss
+//   Mixins de Sass. No generan CSS hasta que se usan con @include.
+// ==========================================================================
+
+// Anillo de foco visible y con el mismo aspecto en todos los componentes
+@mixin focus-ring {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}

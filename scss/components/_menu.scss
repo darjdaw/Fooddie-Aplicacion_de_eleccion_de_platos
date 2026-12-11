@@ -1,0 +1,45 @@
+// ==========================================================================
+//   COMPONENTS — _menu.scss
+//   Menú desplegable del botón hamburguesa. Se abre y cierra con el
+//   atributo hidden desde ui.js (alternarMenu), sin clases de estado.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.menu {
+  // Tokens de componente
+  --menu-bg: var(--color-menu);
+  --menu-fg: var(--color-on-menu);
+  --menu-link-bg-hover: var(--color-tertiary);
+  --menu-link-fg-hover: var(--color-on-tertiary);
+  --menu-z: 10;
+
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-2));
+  inset-inline-end: 0;
+  z-index: var(--menu-z);
+  inline-size: var(--size-dropdown);
+  padding-block: var(--space-2);
+  background-color: var(--menu-bg);
+  color: var(--menu-fg);
+  box-shadow: var(--elevation-card);
+}
+
+.menu__link {
+  display: block;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-menu);
+
+  &:hover {
+    background-color: var(--menu-link-bg-hover);
+    color: var(--menu-link-fg-hover);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

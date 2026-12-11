@@ -86,8 +86,18 @@
   --radius-16: 1rem;
   --radius-full: 999rem;
 
-  // --- Desplazamiento de sombra ------------------------------------------
+  // --- Tamaños de elementos (iconos, avatares, anchos de panel) --------
+  --size-6: 1.5rem; // 24px
+  --size-10: 2.5rem; // 40px
+  --size-11: 2.75rem; // 44px
+  --size-12: 3rem; // 48px
+  --size-56: 14rem; // 224px
+  --size-72: 18rem; // 288px
+
+  // --- Desplazamiento de sombra y grosores -------------------------------
   --shadow-offset-8: 0.5rem;
+  --border-width-1: 0.0625rem; // 1px
+  --border-width-2: 0.125rem; // 2px
 
   // ========================================================================
   // 2. SEMÁNTICOS — COLOR   light-dark(claro, oscuro)
@@ -120,8 +130,8 @@
   --color-focus: light-dark(var(--navy-800), var(--mustard-500));
 
   // Zonas de la plantilla
-  --color-header: light-dark(var(--cream-50), var(--turquoise-900));
-  --color-on-header: light-dark(var(--gray-950), var(--cream-50));
+  --color-header: light-dark(var(--cream-50), var(--cream-50));
+  --color-on-header: light-dark(var(--gray-950), var(--gray-950));
   --color-footer: light-dark(var(--navy-800), var(--turquoise-900));
   --color-on-footer: light-dark(var(--cream-50), var(--cream-50));
   --color-menu: light-dark(var(--mustard-200), var(--turquoise-900));
@@ -196,4 +206,19 @@
   // light-dark() solo acepta colores: el modo oscuro cambia --color-shadow.
   --elevation-card: var(--shadow-offset-8) var(--shadow-offset-8) 0 0 var(--color-shadow);
   --elevation-none: none;
+
+  // ========================================================================
+  // 6. SEMÁNTICOS — TAMAÑOS
+  // ========================================================================
+
+  --size-icon: var(--size-6); // iconos de la cabecera
+  --size-target: var(--size-11); // área mínima de toque (WCAG 2.5.5)
+  --size-logo: var(--size-10);
+  --size-avatar: var(--size-12);
+  --size-search: var(--size-72); // ancho preferido del buscador
+  --size-dropdown: var(--size-56); // ancho del menú desplegable
+
+  // Foco visible
+  --focus-ring-width: var(--border-width-2);
+  --focus-ring-offset: var(--border-width-2);
 }

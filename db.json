@@ -158,6 +158,15 @@
       "tieneAlergias": false,
       "alergias": "",
       "id": 1
+    },
+    {
+      "usuario": "Pepe",
+      "email": "pepe@pepe.pepe",
+      "fechaNacimiento": "1999-12-12",
+      "condiciones": true,
+      "tieneAlergias": false,
+      "alergias": "",
+      "id": 2
     }
   ],
   "mensajes": [
@@ -168,6 +177,30 @@
       "motivo": "otro",
       "mensaje": "Mensaje de ejemplo para probar el listado de mensajes.",
       "fechaEnvio": "2026-11-25"
+    }
+  ],
+  "comandas": [
+    {
+      "plato": {
+        "id": "plato_009",
+        "nombre": "Poke Bowl de Salmón y Mango",
+        "descripcion": "Base de arroz de sushi con salmón marinado, aguacate, mango, edamame y sésamo.",
+        "imagenUrl": "src/img/poke-salmon.jpg",
+        "precio": 12.9,
+        "tipo": "Hawaiana",
+        "sitio": "Aloha Bowl",
+        "etiquetas": [
+          "poke",
+          "saludable",
+          "salmon",
+          "fresco"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 1
     }
   ]
 }

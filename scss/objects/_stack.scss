@@ -1,0 +1,18 @@
+// ==========================================================================
+//   OBJECTS — _stack.scss
+//   Apila elementos en vertical con la misma separación entre ellos.
+// ==========================================================================
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--space-group-gap));
+}
+
+.stack--tight {
+  --stack-gap: var(--space-control-gap);
+}
+
+.stack--loose {
+  --stack-gap: var(--space-section-gap);
+}

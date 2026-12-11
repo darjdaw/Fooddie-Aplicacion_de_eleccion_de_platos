@@ -1,0 +1,50 @@
+// ==========================================================================
+//   COMPONENTS — _icon-button.scss
+//   Botón que solo lleva un icono (compartir, historial, avisos, modo, menú).
+//   El texto accesible va en el alt del icono.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.icon-button {
+  // Tokens de componente
+  --icon-button-bg: transparent;
+  --icon-button-bg-hover: var(--color-secondary);
+  --icon-button-bg-active: var(--color-tertiary);
+  --icon-button-radius: var(--radius-control);
+  --icon-button-opacity-disabled: 0.5;
+
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--size-target);
+  min-block-size: var(--size-target);
+  border-radius: var(--icon-button-radius);
+  background-color: var(--icon-button-bg);
+
+  &:hover {
+    background-color: var(--icon-button-bg-hover);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active {
+    background-color: var(--icon-button-bg-active);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: var(--icon-button-opacity-disabled);
+  }
+}
+
+.icon-button__icon {
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+}
+
+// Botón del menú: queda marcado mientras el menú está abierto
+.icon-button--menu[aria-expanded="true"] {
+  --icon-button-bg: var(--color-secondary);
+}
