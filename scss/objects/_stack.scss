@@ -16,3 +16,7 @@
 .stack--loose {
   --stack-gap: var(--space-section-gap);
 }
+
+.stack--page {
+  --stack-gap: var(--space-page-gap);
+}

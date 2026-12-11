@@ -209,6 +209,8 @@
   --space-card-inset: var(--space-6); // 24px · relleno de tarjeta
   --space-group-gap: var(--space-8); // 32px · entre grupos
   --space-section-gap: var(--space-16); // 64px · entre secciones
+  --space-heading-gap: var(--space-10); // 40px · entre el título de sección y su contenido
+  --space-page-gap: var(--space-20); // 80px · entre las secciones de una pantalla
 
   // Retícula de 12 columnas que ocupa todo el ancho
   --grid-columns: 12;

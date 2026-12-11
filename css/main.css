@@ -130,6 +130,8 @@
     --space-card-inset: var(--space-6);
     --space-group-gap: var(--space-8);
     --space-section-gap: var(--space-16);
+    --space-heading-gap: var(--space-10);
+    --space-page-gap: var(--space-20);
     --grid-columns: 12;
     --grid-gutter: var(--space-6);
     --grid-margin: clamp(var(--space-4), 2.5vw, var(--space-10));
@@ -275,6 +277,9 @@
   }
   .stack--loose {
     --stack-gap: var(--space-section-gap);
+  }
+  .stack--page {
+    --stack-gap: var(--space-page-gap);
   }
   .grid {
     display: grid;
@@ -473,7 +478,7 @@
   .footer {
     --footer-bg: var(--color-footer);
     --footer-fg: var(--color-on-footer);
-    margin-block-start: var(--space-section-gap);
+    margin-block-start: var(--space-page-gap);
     background-color: var(--footer-bg);
     color: var(--footer-fg);
   }
@@ -491,12 +496,12 @@
     line-height: var(--line-height-notification);
   }
   .page-main {
-    padding-block-start: var(--space-group-gap);
+    padding-block-start: var(--space-section-gap);
   }
   .section {
     display: flex;
     flex-direction: column;
-    gap: var(--space-group-gap);
+    gap: var(--space-heading-gap);
   }
   .section__title {
     font-family: var(--font-family-base);
