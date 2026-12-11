@@ -1,36 +1,38 @@
 /*
    ELEMENTS — _elements.scss
+   Estilos de las etiquetas, solo con tokens semánticos.
 */
 
 body {
-   font-family: var(--font-sans); 
-   font-weight: var(--font-weight-medium);
-   font-size: var(--text-body);
-   line-height: var(--leading-body);
-   letter-spacing: 0;
-   color: var(--texto-principal);
-   background-color: var(--color-surface);
+   font-family: var(--font-family-base);
+   font-weight: var(--font-weight-body);
+   font-size: var(--font-size-body);
+   line-height: var(--line-height-body);
+   color: var(--color-on-surface);
+   background-color: var(--color-background);
 }
 
 h1 {
-   font-family: var(--font-display);
-   font-size: var(--text-display);
-   line-height: var(--leading-display);
-   color: var(--color-title);
+   font-family: var(--font-family-display);
+   font-weight: var(--font-weight-display);
+   font-size: var(--font-size-display);
+   line-height: var(--line-height-display);
+   color: var(--color-primary);
 }
 
 h2 {
-   font-family: var(--font-serif);
-   font-size: var(--text-heading);
-   font-weight: var(--font-weight-semibold);
-   line-height: var(--leading-heading);
+   font-family: var(--font-family-base);
+   font-weight: var(--font-weight-heading);
+   font-size: var(--font-size-title);
+   line-height: var(--line-height-title);
+   color: var(--color-primary);
 }
 
 h3 {
-   font-family: var(--font-sans);
-   font-size: var(--text-element-name);
-   font-weight: var(--font-weight-bold);
-   line-height: var(--leading-element-name);
+   font-family: var(--font-family-base);
+   font-weight: var(--font-weight-strong);
+   font-size: var(--font-size-element-name);
+   line-height: var(--line-height-element-name);
 }
 
 p {

@@ -136,7 +136,7 @@ export function pintarComandas(contenedor, comandas, alMostrarMas) {
 
    comandas.forEach((comanda) => {
       const tarjeta = document.createElement("article");
-      tarjeta.className = "comanda-card";
+      tarjeta.className = "order-card";
 
       const titulo = document.createElement("h2");
       titulo.textContent = comanda.plato.nombre;
@@ -150,7 +150,7 @@ export function pintarComandas(contenedor, comandas, alMostrarMas) {
 
       const botonMas = document.createElement("button");
       botonMas.type = "button";
-      botonMas.className = "btn-mostrar-mas";
+      botonMas.className = "order-card__toggle";
       botonMas.textContent = "Mostrar más";
       botonMas.addEventListener("click", () => alMostrarMas(comanda));
 
@@ -171,11 +171,11 @@ export function pintarMenuPlatos(selector, platos, alAnadir, puedeAnadir) {
    }
 
    const lista = document.createElement("ul");
-   lista.className = "lista-platos-desplegable";
+   lista.className = "dish-selector__list";
 
    platos.forEach((plato) => {
       const item = document.createElement("li");
-      item.className = "item-plato-desplegable";
+      item.className = "dish-selector__item";
 
       const nombre = document.createElement("span");
       nombre.textContent = plato.nombre;
@@ -216,14 +216,14 @@ export function abrirFichaPlato(comanda) {
 
    const overlay = document.createElement("div");
    overlay.id = "ficha-plato-overlay";
-   overlay.className = "ficha-overlay";
+   overlay.className = "modal";
 
    const ficha = document.createElement("article");
-   ficha.className = "ficha-plato";
+   ficha.className = "dish-detail";
 
    const botonCerrar = document.createElement("button");
    botonCerrar.type = "button";
-   botonCerrar.className = "ficha-cerrar";
+   botonCerrar.className = "dish-detail__close";
    botonCerrar.textContent = "×";
    botonCerrar.setAttribute("aria-label", "Cerrar ficha del plato");
    botonCerrar.addEventListener("click", () => overlay.remove());
@@ -232,26 +232,26 @@ export function abrirFichaPlato(comanda) {
 
    if (plato.imagenUrl) {
       const imagen = document.createElement("img");
-      imagen.className = "ficha-imagen";
+      imagen.className = "dish-detail__img";
       imagen.src = plato.imagenUrl;
       imagen.alt = plato.nombre;
       ficha.appendChild(imagen);
    }
 
    const nombre = document.createElement("h2");
-   nombre.className = "ficha-titulo";
+   nombre.className = "dish-detail__title";
    nombre.textContent = plato.nombre;
 
    const sitioYTipo = document.createElement("p");
-   sitioYTipo.className = "ficha-meta";
+   sitioYTipo.className = "dish-detail__meta";
    sitioYTipo.textContent = plato.sitio + " · " + plato.tipo;
 
    const precio = document.createElement("p");
-   precio.className = "ficha-precio";
+   precio.className = "dish-detail__price";
    precio.textContent = "Precio: " + Number(plato.precio).toFixed(2) + " €";
 
    const descripcion = document.createElement("p");
-   descripcion.className = "ficha-descripcion";
+   descripcion.className = "dish-detail__text";
    descripcion.textContent = plato.descripcion;
 
    ficha.appendChild(nombre);
@@ -261,12 +261,12 @@ export function abrirFichaPlato(comanda) {
 
    if (Array.isArray(plato.etiquetas) && plato.etiquetas.some((etiqueta) => etiqueta)) {
       const contenedorEtiquetas = document.createElement("div");
-      contenedorEtiquetas.className = "ficha-etiquetas";
+      contenedorEtiquetas.className = "dish-detail__tags";
 
       plato.etiquetas.forEach((etiqueta) => {
          if (etiqueta) {
             const chip = document.createElement("span");
-            chip.className = "ficha-etiqueta";
+            chip.className = "chip";
             chip.textContent = "#" + etiqueta;
             contenedorEtiquetas.appendChild(chip);
          }
@@ -292,7 +292,7 @@ export function mostrarAyuda(panel, texto) {
 }
 
 export function pintarSesion(sesion) {
-   const texto = document.querySelector(".welcome-text");
+   const texto = document.querySelector(".header__welcome");
 
    if (texto === null) {
       return;

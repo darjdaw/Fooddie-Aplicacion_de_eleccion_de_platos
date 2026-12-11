@@ -10,38 +10,38 @@
 <body>
 
 <header class="header">
-  <div class="header-container">
-    <a href="index.html" class="logo-link">
-      <img src="src/img/fooddie.svg" alt="fooddie" class="logo-img">
+  <div class="header__inner">
+    <a href="index.html" class="header__logo">
+      <img src="src/img/fooddie.svg" alt="fooddie" class="header__logo-img">
     </a>
 
-    <div class="search-container">
-      <input type="text" class="search-bar" placeholder="Buscar...">
+    <div class="search">
+      <input type="text" class="search__input" placeholder="Buscar...">
     </div>
 
-    <div class="header-spacer"></div>
+    <div class="header__spacer"></div>
 
-    <div class="action-icons">
-      <button type="button" class="icon-btn">
-        <img src="src/img/icon-share.svg" alt="Compartir" class="nav-icon">
+    <div class="header__actions">
+      <button type="button" class="icon-button">
+        <img src="src/img/icon-share.svg" alt="Compartir" class="icon-button__icon">
       </button>
-      <button type="button" class="icon-btn">
-        <img src="src/img/icon-history.svg" alt="Historial" class="nav-icon">
+      <button type="button" class="icon-button">
+        <img src="src/img/icon-history.svg" alt="Historial" class="icon-button__icon">
       </button>
-      <button type="button" class="icon-btn">
-        <img src="src/img/icon-notifications.svg" alt="Avisos" class="nav-icon">
+      <button type="button" class="icon-button">
+        <img src="src/img/icon-notifications.svg" alt="Avisos" class="icon-button__icon">
       </button>
-      <button type="button" class="icon-btn">
-        <img src="src/img/icon-darkmode.svg" alt="Modo nocturno" class="nav-icon">
+      <button type="button" class="icon-button">
+        <img src="src/img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon">
       </button>
     </div>
 
-    <div class="user-block">
-      <span class="welcome-text">Bienvenido, usuario/a</span>
-      <button type="button" class="burger-btn">
-        <img src="src/img/burger.svg" alt="Menú" class="nav-icon">
+    <div class="header__user">
+      <span class="header__welcome">Bienvenido, usuario/a</span>
+      <button type="button" class="icon-button icon-button--menu">
+        <img src="src/img/burger.svg" alt="Menú" class="icon-button__icon">
       </button>
-      <img src="src/img/profile-avatar.jpg" alt="Foto de perfil" class="profile-img">
+      <img src="src/img/profile-avatar.jpg" alt="Foto de perfil" class="header__avatar">
 
       <nav id="menu-hamburguesa" hidden>
         <ul>
@@ -61,69 +61,69 @@
   </div>
 </header>
 
-<main class="main-content"> 
+<main class="page-main"> 
 
-  <div class="order-layout-grid">
+  <div class="order-layout">
     
-    <section class="section-platos">
-      <h2 class="section-title-left">AÑADE IDEAS Y HACED<br>SORTEO</h2>
-      <p class="section-subtitle-left">Podéis seguir haciendo sorteos hasta que os pongáis<br>de acuerdo en qué pedir</p>
+    <section class="section section--dishes">
+      <h2 class="section__title section__title--left">AÑADE IDEAS Y HACED<br>SORTEO</h2>
+      <p class="section__subtitle">Podéis seguir haciendo sorteos hasta que os pongáis<br>de acuerdo en qué pedir</p>
       
-      <div class="platos-list">
-        <article class="plato-card">
-          <div class="plato-img-bg" style="background-image: url('src/img/plato-ejemplo.jpg');"></div>
-          <div class="plato-info">
-            <h3 class="plato-title">Lorem ipsum dolor<br>sit amet.</h3>
-            <p class="plato-description">Lorem ipsum dolor sit amet consectetur. Ut et turpis euismod malesuada imperdiet natoque.</p>
+      <div class="dish-list">
+        <article class="dish-card">
+          <div class="dish-card__media" style="background-image: url('src/img/plato-ejemplo.jpg');"></div>
+          <div class="dish-card__body">
+            <h3 class="dish-card__title">Lorem ipsum dolor<br>sit amet.</h3>
+            <p class="dish-card__text">Lorem ipsum dolor sit amet consectetur. Ut et turpis euismod malesuada imperdiet natoque.</p>
           </div>
-          <span class="plato-quantity">x1</span>
+          <span class="dish-card__quantity">x1</span>
         </article>
 
-        <article class="plato-card">
-          <div class="plato-img-bg" style="background-image: url('src/img/plato-ejemplo.jpg');"></div>
-          <div class="plato-info">
-            <h3 class="plato-title">Lorem ipsum dolor<br>sit amet.</h3>
-            <p class="plato-description">Lorem ipsum dolor sit amet consectetur. Ut et turpis euismod malesuada imperdiet natoque.</p>
+        <article class="dish-card">
+          <div class="dish-card__media" style="background-image: url('src/img/plato-ejemplo.jpg');"></div>
+          <div class="dish-card__body">
+            <h3 class="dish-card__title">Lorem ipsum dolor<br>sit amet.</h3>
+            <p class="dish-card__text">Lorem ipsum dolor sit amet consectetur. Ut et turpis euismod malesuada imperdiet natoque.</p>
           </div>
-          <span class="plato-quantity">x1</span>
+          <span class="dish-card__quantity">x1</span>
         </article>
       </div>
     </section>
 
-    <aside class="section-comensales">
-      <h2 class="section-title-right">COMENSALES</h2>
+    <aside class="section section--diners">
+      <h2 class="section__title section__title--right">COMENSALES</h2>
 
-      <div class="comensales-box">
-        <div class="grupo-resumen">
+      <div class="diners">
+        <div class="diners__summary">
           <p><strong>GRUPO</strong></p>
         </div>
 
-        <div class="user-row">
-          <div class="user-data">
-            <span class="user-name">USER 1</span>
+        <div class="diner">
+          <div class="diner__data">
+            <span class="diner__name">USER 1</span>
           </div>
-          <button class="remove-btn">✕</button>
+          <button class="diner__remove">✕</button>
         </div>
 
-        <div class="user-row">
-          <div class="user-data">
-            <span class="user-name">USER 2</span>
+        <div class="diner">
+          <div class="diner__data">
+            <span class="diner__name">USER 2</span>
           </div>
-          <button class="remove-btn">✕</button>
+          <button class="diner__remove">✕</button>
         </div>
 
-        <div class="user-row">
-          <div class="user-data">
-            <span class="user-name">USER 3</span>
+        <div class="diner">
+          <div class="diner__data">
+            <span class="diner__name">USER 3</span>
           </div>
-          <button class="remove-btn">✕</button>
+          <button class="diner__remove">✕</button>
         </div>
 
-        <div class="add-user-container">
-          <button class="add-circle-btn">+</button>
+        <div class="diners__add">
+          <button class="add-button add-button--small">+</button>
         </div>
 
-        <div class="grupo-codigo">
+        <div class="diners__code">
           <span>Código grupo: <strong>asd123?!</strong></span>
         </div>
       </div>
@@ -131,45 +131,45 @@
 
   </div>
 
-  <div class="center-add-action">
-    <button class="add-circle-large">+</button>
+  <div class="order-layout__add">
+    <button class="add-button add-button--large">+</button>
   </div>
 
   <!-- Carrusel de tarjetas -->
-  <section class="section-discovery">
-    <h2 class="section-title">Quizas te interese</h2>
+  <section class="section section--discovery">
+    <h2 class="section__title">Quizas te interese</h2>
       
-      <div class="carousel-container">
-        <div class="food-cards-grid">
+      <div class="carousel">
+        <div class="card-grid">
           <article class="food-card">
-            <div class="card-img-placeholder"></div>
-            <div class="card-content">
-              <h3 class="card-title">Lorem ipsum dolor sit</h3>
-              <p class="card-text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
+            <div class="food-card__media"></div>
+            <div class="food-card__body">
+              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
+              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
             </div>
           </article>
 
           <article class="food-card">
-            <div class="card-img-placeholder"></div>
-            <div class="card-content">
-              <h3 class="card-title">Lorem ipsum dolor sit</h3>
-              <p class="card-text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
+            <div class="food-card__media"></div>
+            <div class="food-card__body">
+              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
+              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
             </div>
           </article>
 
           <article class="food-card">
-            <div class="card-img-placeholder"></div>
-            <div class="card-content">
-              <h3 class="card-title">Lorem ipsum dolor sit</h3>
-              <p class="card-text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
+            <div class="food-card__media"></div>
+            <div class="food-card__body">
+              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
+              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
             </div>
           </article>
 
           <article class="food-card">
-            <div class="card-img-placeholder"></div>
-            <div class="card-content">
-              <h3 class="card-title">Lorem ipsum dolor sit</h3>
-              <p class="card-text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
+            <div class="food-card__media"></div>
+            <div class="food-card__body">
+              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
+              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
             </div>
           </article>
         </div>
@@ -179,9 +179,9 @@
 </main>
 
 <footer class="footer">
-  <div class="footer-container">
-    <a href="#" class="cookie-policy">Política de cookies</a>
-    <p class="copyright">© 2026 Cádiz</p>
+  <div class="footer__inner">
+    <a href="#" class="footer__link">Política de cookies</a>
+    <p class="footer__copyright">© 2026 Cádiz</p>
   </div>
 </footer>
 

@@ -7,114 +7,114 @@
    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="registro-page">
-   <main class="registro-container">
-      <section class="registro-card" aria-labelledby="titulo-formulario">
-         <div class="registro-form-side">
-            <h1 class="registro-title" id="titulo-formulario">CREA TU CUENTA</h1>
-            <p class="registro-subtitle">
+<body class="auth">
+   <main class="auth__main">
+      <section class="auth-card" aria-labelledby="titulo-formulario">
+         <div class="auth-card__form-side">
+            <h1 class="auth-card__title" id="titulo-formulario">CREA TU CUENTA</h1>
+            <p class="auth-card__subtitle">
                Únete a Fooddie y guarda tus platos favoritos, comparte ideas y decide qué comer.
             </p>
 
-            <form id="form-registro" class="registro-form" novalidate>
-               <div class="registro-campo">
+            <form id="form-registro" class="form form--two-columns" novalidate>
+               <div class="field">
                   <label for="usuario">Nombre de usuario</label>
-                  <div class="registro-input-wrap">
-                     <span class="registro-icon icon-user" aria-hidden="true"></span>
-                     <input class="registro-input" type="text" id="usuario" name="usuario"
+                  <div class="field__control">
+                     <span class="field__icon field__icon--user" aria-hidden="true"></span>
+                     <input class="field__input" type="text" id="usuario" name="usuario"
                             required maxlength="20" autocomplete="username"
                             placeholder="¿Cómo te llamamos?" aria-describedby="error-usuario">
                   </div>
-                  <span id="error-usuario" class="error-mensaje" aria-live="polite"></span>
+                  <span id="error-usuario" class="form__error" aria-live="polite"></span>
                </div>
 
-               <div class="registro-campo">
+               <div class="field">
                   <label for="email">Correo electrónico</label>
-                  <div class="registro-input-wrap">
-                     <span class="registro-icon icon-email" aria-hidden="true"></span>
-                     <input class="registro-input" type="email" id="email" name="email"
+                  <div class="field__control">
+                     <span class="field__icon field__icon--email" aria-hidden="true"></span>
+                     <input class="field__input" type="email" id="email" name="email"
                             required maxlength="100" autocomplete="email"
                             placeholder="nombre@correo.com" aria-describedby="error-email">
                   </div>
-                  <span id="error-email" class="error-mensaje" aria-live="polite"></span>
+                  <span id="error-email" class="form__error" aria-live="polite"></span>
                </div>
 
-               <div class="registro-campo">
+               <div class="field">
                   <label for="password">Contraseña</label>
-                  <div class="registro-input-wrap">
-                     <span class="registro-icon icon-lock" aria-hidden="true"></span>
-                     <input class="registro-input" type="password" id="password" name="password"
+                  <div class="field__control">
+                     <span class="field__icon field__icon--lock" aria-hidden="true"></span>
+                     <input class="field__input" type="password" id="password" name="password"
                             required autocomplete="new-password" placeholder="Crea una contraseña"
                             aria-describedby="error-password">
                   </div>
-                  <span id="error-password" class="error-mensaje" aria-live="polite"></span>
+                  <span id="error-password" class="form__error" aria-live="polite"></span>
                </div>
 
-               <div class="registro-campo">
+               <div class="field">
                   <label for="repetir-password">Repetir contraseña</label>
-                  <div class="registro-input-wrap">
-                     <span class="registro-icon icon-repeat" aria-hidden="true"></span>
-                     <input class="registro-input" type="password" id="repetir-password" name="repetir-password"
+                  <div class="field__control">
+                     <span class="field__icon field__icon--repeat" aria-hidden="true"></span>
+                     <input class="field__input" type="password" id="repetir-password" name="repetir-password"
                             required autocomplete="new-password" placeholder="Escríbela otra vez"
                             aria-describedby="error-repetir-password">
                   </div>
-                  <span id="error-repetir-password" class="error-mensaje" aria-live="polite"></span>
+                  <span id="error-repetir-password" class="form__error" aria-live="polite"></span>
                </div>
 
-               <div class="registro-campo registro-campo-wide">
+               <div class="field field--wide">
                   <label for="fecha-nacimiento">Fecha de nacimiento</label>
-                  <div class="registro-input-wrap">
-                     <span class="registro-icon icon-calendar" aria-hidden="true"></span>
-                     <input class="registro-input registro-date" type="date" id="fecha-nacimiento" name="fecha-nacimiento"
+                  <div class="field__control">
+                     <span class="field__icon field__icon--calendar" aria-hidden="true"></span>
+                     <input class="field__input field__input--date" type="date" id="fecha-nacimiento" name="fecha-nacimiento"
                             required min="1900-01-01" autocomplete="bday"
                             aria-describedby="error-fecha-nacimiento">
                   </div>
-                  <span id="error-fecha-nacimiento" class="error-mensaje" aria-live="polite"></span>
+                  <span id="error-fecha-nacimiento" class="form__error" aria-live="polite"></span>
                </div>
 
-               <div class="registro-campo registro-campo-wide">
-                  <div class="registro-checkbox-row">
+               <div class="field field--wide">
+                  <div class="field__checkbox">
                      <input type="checkbox" id="tiene-alergias" name="tiene-alergias">
                      <label for="tiene-alergias">Tengo alergias o intolerancias</label>
                   </div>
                </div>
 
-               <div class="registro-campo registro-campo-wide" id="campo-alergias" hidden>
+               <div class="field field--wide" id="campo-alergias" hidden>
                   <label for="alergias">¿Qué alergias tienes?</label>
-                  <div class="registro-input-wrap">
-                     <input class="registro-input" type="text" id="alergias" name="alergias"
+                  <div class="field__control">
+                     <input class="field__input" type="text" id="alergias" name="alergias"
                            maxlength="100" aria-describedby="error-alergias">
                   </div>
-                  <span id="error-alergias" class="error-mensaje" aria-live="polite"></span>
+                  <span id="error-alergias" class="form__error" aria-live="polite"></span>
                </div>
 
-               <div class="registro-campo registro-campo-wide registro-conditions">
-                  <div class="registro-checkbox-row">
+               <div class="field field--wide field--conditions">
+                  <div class="field__checkbox">
                      <input type="checkbox" id="condiciones" name="condiciones" required
                             aria-describedby="error-condiciones">
                      <label for="condiciones">Acepto las condiciones de uso</label>
                   </div>
-                  <span id="error-condiciones" class="error-mensaje" aria-live="polite"></span>
+                  <span id="error-condiciones" class="form__error" aria-live="polite"></span>
                </div>
 
-               <button type="submit" id="btn-guardar" class="btn-registro">CREAR CUENTA</button>
-               <p id="estado-formulario" class="registro-status" role="status" aria-live="polite"></p>
+               <button type="submit" id="btn-guardar" class="button button--primary">CREAR CUENTA</button>
+               <p id="estado-formulario" class="form__status" role="status" aria-live="polite"></p>
             </form>
 
-            <p class="registro-login-link">¿Ya tienes cuenta? <a href="login-screen.html">Inicia sesión</a></p>
-            <div class="registro-color-blocks" aria-hidden="true">
-               <span class="color-block color-red"></span>
-               <span class="color-block color-cyan"></span>
-               <span class="color-block color-orange"></span>
+            <p class="auth-card__link-text">¿Ya tienes cuenta? <a href="login-screen.html">Inicia sesión</a></p>
+            <div class="auth-card__color-blocks" aria-hidden="true">
+               <span class="color-block color-block--red"></span>
+               <span class="color-block color-block--blue"></span>
+               <span class="color-block color-block--orange"></span>
             </div>
          </div>
       </section>
    </main>
 
   <footer class="footer">
-    <div class="footer-container">
-      <p class="cookie-policy">Política de cookies</p>
-      <p class="copyright">© 2026 Cádiz</p>
+    <div class="footer__inner">
+      <p class="footer__link">Política de cookies</p>
+      <p class="footer__copyright">© 2026 Cádiz</p>
     </div>
   </footer>
 

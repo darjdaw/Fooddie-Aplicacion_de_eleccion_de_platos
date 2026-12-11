@@ -1,0 +1,199 @@
+// ==========================================================================
+//   SETTINGS — _tokens.scss
+//   Dos niveles de tokens:
+//   1. PRIMITIVOS: se nombran por lo que son (red-500, space-4) y tienen el valor.
+//      Son la paleta. Las pantallas NUNCA los usan directamente.
+//   2. SEMÁNTICOS: se nombran por su función (color-primary, color-surface)
+//      y apuntan a un primitivo. El modo oscuro se resuelve aquí con light-dark().
+//   Esta capa solo declara propiedades personalizadas: no genera estilos.
+// ==========================================================================
+
+:root {
+  // light-dark() solo funciona si el documento declara los dos esquemas.
+  color-scheme: light dark;
+
+  // ========================================================================
+  // 1. PRIMITIVOS
+  // ========================================================================
+
+  // --- Color --------------------------------------------------------------
+  // Rojo cadmio
+  --red-900: #5c1720;
+  --red-500: #e63946; // base de la marca
+  --red-350: #ee747e;
+  --red-200: #f7b0b6;
+
+  // Azul turquesa
+  --turquoise-900: #153f4a;
+  --turquoise-500: #45b7d1; // base
+  --turquoise-200: #b5e2ed;
+
+  // Amarillo mostaza
+  --mustard-700: #a85c23;
+  --mustard-500: #f4a261; // base
+  --mustard-200: #fbe0c8;
+
+  // Neutros
+  --navy-800: #1d3557; // azul noche
+  --cream-50: #f4f3f2; // blanco crema
+  --white: #ffffff;
+  --gray-300: #d9d9d9;
+  --gray-950: #1d1b20; // tinta
+
+  // --- Espaciado (el número es la escala de 4 px: space-4 = 16 px = 1rem) --
+  --space-1: 0.25rem; // 4px
+  --space-2: 0.5rem; // 8px
+  --space-3: 0.75rem; // 12px
+  --space-4: 1rem; // 16px
+  --space-6: 1.5rem; // 24px
+  --space-8: 2rem; // 32px
+  --space-10: 2.5rem; // 40px
+  --space-16: 4rem; // 64px
+  --space-20: 5rem; // 80px
+  --space-28: 7rem; // 112px
+
+  // --- Familias y pesos (solo dos familias) -------------------------------
+  --font-family-monoton: "Monoton", system-ui, sans-serif;
+  --font-family-montserrat: "Montserrat", system-ui, sans-serif;
+
+  --font-weight-400: 400;
+  --font-weight-500: 500;
+  --font-weight-600: 600;
+  --font-weight-700: 700;
+
+  // --- Tamaños de letra (el número son los px de Figma) --------------------
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-20: 1.25rem;
+  // Tamaños fluidos: mínimo a 360 px (22.5rem), valor de Figma a 1920 px (120rem)
+  --font-size-28: clamp(1.5rem, 1.44rem + 0.26vw, 1.75rem); // 24 → 28px
+  --font-size-32: clamp(1.5rem, 1.38rem + 0.51vw, 2rem); // 24 → 32px
+  --font-size-40: clamp(1.75rem, 1.58rem + 0.77vw, 2.5rem); // 28 → 40px
+  --font-size-56: clamp(2.25rem, 1.96rem + 1.28vw, 3.5rem); // 36 → 56px
+
+  // --- Alturas de línea sin unidad -----------------------------------------
+  --line-height-114: 1.143; // 64 / 56
+  --line-height-120: 1.2; // 48 / 40 y 24 / 20
+  --line-height-125: 1.25; // 40 / 32
+  --line-height-129: 1.286; // 36 / 28
+  --line-height-143: 1.429; // 20 / 14
+  --line-height-150: 1.5; // 24 / 16
+
+  // --- Radios ------------------------------------------------------------
+  --radius-0: 0;
+  --radius-4: 0.25rem;
+  --radius-8: 0.5rem;
+  --radius-16: 1rem;
+  --radius-full: 999rem;
+
+  // --- Desplazamiento de sombra ------------------------------------------
+  --shadow-offset-8: 0.5rem;
+
+  // ========================================================================
+  // 2. SEMÁNTICOS — COLOR   light-dark(claro, oscuro)
+  // ========================================================================
+
+  // Marca y acciones
+  // primary solo en tamaño grande (títulos ≥ 24px, iconos, rellenos):
+  // 3.76:1 sobre cream-50 / 4.38:1 sobre navy-800
+  --color-primary: light-dark(var(--red-500), var(--red-350));
+  --color-on-primary: light-dark(var(--white), var(--navy-800));
+  --color-secondary: light-dark(var(--turquoise-500), var(--turquoise-500));
+  --color-on-secondary: light-dark(var(--navy-800), var(--navy-800));
+  --color-tertiary: light-dark(var(--mustard-500), var(--mustard-500));
+  --color-on-tertiary: light-dark(var(--navy-800), var(--navy-800));
+
+  // Fondos y textos
+  --color-background: light-dark(var(--white), var(--navy-800));
+  --color-surface: light-dark(var(--cream-50), var(--navy-800));
+  --color-on-surface: light-dark(var(--navy-800), var(--cream-50));
+  // Superficie elevada: en oscuro es más clara que el fondo (sin negro puro)
+  --color-surface-raised: light-dark(var(--turquoise-200), var(--turquoise-900));
+  --color-on-surface-raised: light-dark(var(--navy-800), var(--cream-50));
+  // Texto rojo pequeño (pies de tarjeta, «Código grupo»): AA en los dos modos
+  // 11.85:1 sobre cream-50 / 6.97:1 sobre navy-800
+  --color-on-surface-accent: light-dark(var(--red-900), var(--red-200));
+  --color-placeholder: light-dark(var(--gray-300), var(--cream-50));
+
+  // Estados
+  --color-error: light-dark(var(--red-900), var(--red-200));
+  --color-focus: light-dark(var(--navy-800), var(--mustard-500));
+
+  // Zonas de la plantilla
+  --color-header: light-dark(var(--cream-50), var(--turquoise-900));
+  --color-on-header: light-dark(var(--gray-950), var(--cream-50));
+  --color-footer: light-dark(var(--navy-800), var(--turquoise-900));
+  --color-on-footer: light-dark(var(--cream-50), var(--cream-50));
+  --color-menu: light-dark(var(--mustard-200), var(--turquoise-900));
+  --color-on-menu: light-dark(var(--navy-800), var(--cream-50));
+  --color-search: light-dark(var(--turquoise-900), var(--turquoise-200));
+  // En oscuro el rojo sobre turquoise-200 daba 2.99:1 → red-900 da 9.43:1
+  --color-on-search: light-dark(var(--mustard-500), var(--red-900));
+  --color-toggle-active: light-dark(var(--red-500), var(--mustard-500));
+
+  // Patrón de fondo, suavizado para no comerse el contenido
+  --color-pattern: light-dark(
+    color-mix(in srgb, var(--red-200) 20%, transparent),
+    color-mix(in srgb, var(--red-900) 30%, transparent)
+  );
+  --color-shadow: light-dark(var(--navy-800), var(--turquoise-900));
+
+  // ========================================================================
+  // 3. SEMÁNTICOS — TIPOGRAFÍA (un rol por estilo de texto de Figma)
+  // ========================================================================
+
+  --font-family-display: var(--font-family-monoton);
+  --font-family-base: var(--font-family-montserrat);
+
+  --font-weight-display: var(--font-weight-400);
+  --font-weight-body: var(--font-weight-500);
+  --font-weight-heading: var(--font-weight-600);
+  --font-weight-strong: var(--font-weight-700);
+
+  --font-size-display: var(--font-size-56);
+  --font-size-title: var(--font-size-40);
+  --font-size-over-image-title: var(--font-size-32);
+  --font-size-heading: var(--font-size-28);
+  --font-size-element-name: var(--font-size-20);
+  --font-size-body: var(--font-size-16);
+  --font-size-over-image-body: var(--font-size-16);
+  --font-size-menu: var(--font-size-14);
+  --font-size-notification: var(--font-size-14);
+
+  --line-height-display: var(--line-height-114);
+  --line-height-title: var(--line-height-120);
+  --line-height-over-image-title: var(--line-height-125);
+  --line-height-heading: var(--line-height-129);
+  --line-height-element-name: var(--line-height-120);
+  --line-height-body: var(--line-height-150);
+  --line-height-over-image-body: var(--line-height-150);
+  --line-height-menu: var(--line-height-143);
+  --line-height-notification: var(--line-height-143);
+
+  // ========================================================================
+  // 4. SEMÁNTICOS — ESPACIADO
+  // ========================================================================
+
+  --space-inline: var(--space-2); // 8px · entre icono y texto
+  --space-control-gap: var(--space-3); // 12px · entre controles
+  --space-card-inset: var(--space-6); // 24px · relleno de tarjeta
+  --space-group-gap: var(--space-8); // 32px · entre grupos
+  --space-section-gap: var(--space-16); // 64px · entre secciones
+
+  // Retícula de 12 columnas que ocupa todo el ancho
+  --grid-columns: 12;
+  --grid-gutter: var(--space-6); // 24px
+  --grid-margin: clamp(var(--space-4), 2.5vw, var(--space-10)); // 16 → 40px
+
+  // ========================================================================
+  // 5. SEMÁNTICOS — RADIOS Y ELEVACIÓN
+  // ========================================================================
+
+  --radius-card: var(--radius-0);
+  --radius-control: var(--radius-full); // buscador, botones píldora
+  --radius-dashed: var(--radius-8); // tarjeta «añadir colección»
+
+  // light-dark() solo acepta colores: el modo oscuro cambia --color-shadow.
+  --elevation-card: var(--shadow-offset-8) var(--shadow-offset-8) 0 0 var(--color-shadow);
+  --elevation-none: none;
+}

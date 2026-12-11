@@ -1,7 +1,7 @@
 import { alternarMenu, pintarSesion } from "./ui.js";
 import { leerSesion, borrarSesion } from "./sesion.js";
 
-const botonMenu = document.querySelector(".burger-btn");
+const botonMenu = document.querySelector(".icon-button--menu");
 const menu = document.getElementById("menu-hamburguesa");
 
 if (botonMenu !== null && menu !== null) {

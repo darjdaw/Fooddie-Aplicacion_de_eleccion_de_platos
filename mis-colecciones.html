@@ -10,38 +10,38 @@
 <body>
 
 <header class="header">
-  <div class="header-container">
-    <a href="index.html" class="logo-link">
-      <img src="src/img/fooddie.svg" alt="fooddie" class="logo-img">
+  <div class="header__inner">
+    <a href="index.html" class="header__logo">
+      <img src="src/img/fooddie.svg" alt="fooddie" class="header__logo-img">
     </a>
 
-    <div class="search-container">
-      <input type="text" class="search-bar" placeholder="Buscar...">
+    <div class="search">
+      <input type="text" class="search__input" placeholder="Buscar...">
     </div>
 
-    <div class="header-spacer"></div>
+    <div class="header__spacer"></div>
 
-    <div class="action-icons">
-      <button type="button" class="icon-btn">
-        <img src="src/img/icon-share.svg" alt="Compartir" class="nav-icon">
+    <div class="header__actions">
+      <button type="button" class="icon-button">
+        <img src="src/img/icon-share.svg" alt="Compartir" class="icon-button__icon">
       </button>
-      <button type="button" class="icon-btn">
-        <img src="src/img/icon-history.svg" alt="Historial" class="nav-icon">
+      <button type="button" class="icon-button">
+        <img src="src/img/icon-history.svg" alt="Historial" class="icon-button__icon">
       </button>
-      <button type="button" class="icon-btn">
-        <img src="src/img/icon-notifications.svg" alt="Avisos" class="nav-icon">
+      <button type="button" class="icon-button">
+        <img src="src/img/icon-notifications.svg" alt="Avisos" class="icon-button__icon">
       </button>
-      <button type="button" class="icon-btn">
-        <img src="src/img/icon-darkmode.svg" alt="Modo nocturno" class="nav-icon">
+      <button type="button" class="icon-button">
+        <img src="src/img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon">
       </button>
     </div>
 
-    <div class="user-block">
-      <span class="welcome-text">Bienvenido, usuario/a</span>
-      <button type="button" class="burger-btn">
-        <img src="src/img/burger.svg" alt="Menú" class="nav-icon">
+    <div class="header__user">
+      <span class="header__welcome">Bienvenido, usuario/a</span>
+      <button type="button" class="icon-button icon-button--menu">
+        <img src="src/img/burger.svg" alt="Menú" class="icon-button__icon">
       </button>
-      <img src="src/img/profile-avatar.jpg" alt="Foto de perfil" class="profile-img">
+      <img src="src/img/profile-avatar.jpg" alt="Foto de perfil" class="header__avatar">
 
       <nav id="menu-hamburguesa" hidden>
         <ul>
@@ -61,107 +61,107 @@
   </div>
 </header>
 
-<main class="main-content"> 
+<main class="page-main"> 
 
-  <section class="section-tus-colecciones">
-    <h2 class="section-title-left">TUS COLECCIONES</h2>
-    <p class="section-subtitle-left">Podéis seguir haciendo sorteos hasta que os pongáis<br>de acuerdo en qué pedir</p>
+  <section class="section section--my-collections">
+    <h2 class="section__title section__title--left">TUS COLECCIONES</h2>
+    <p class="section__subtitle">Podéis seguir haciendo sorteos hasta que os pongáis<br>de acuerdo en qué pedir</p>
 
-    <div class="collections-grid">
+    <div class="collection-grid">
       <article class="collection-card" style="background-image: url('src/img/coleccion-bg.jpg');">
-        <div class="collection-overlay">
-          <h3 class="collection-title">Colección n</h3>
-          <div class="collection-footer">
-            <span class="collection-tags">etiqueta-1, etiqueta-2,<br>etiqueta-3, etiqueta-4</span>
-            <a href="detalle-coleccion.html" class="btn-ver-mas">ver mas</a>
+        <div class="collection-card__overlay">
+          <h3 class="collection-card__title">Colección n</h3>
+          <div class="collection-card__footer">
+            <span class="collection-card__tags">etiqueta-1, etiqueta-2,<br>etiqueta-3, etiqueta-4</span>
+            <a href="detalle-coleccion.html" class="collection-card__button">ver mas</a>
           </div>
         </div>
       </article>
 
       <article class="collection-card" style="background-image: url('src/img/coleccion-bg.jpg');">
-        <div class="collection-overlay">
-          <h3 class="collection-title">Colección n</h3>
-          <div class="collection-footer">
-            <span class="collection-tags">etiqueta-1, etiqueta-2,<br>etiqueta-3, etiqueta-4</span>
-            <a href="detalle-coleccion.html" class="btn-ver-mas">ver mas</a>
+        <div class="collection-card__overlay">
+          <h3 class="collection-card__title">Colección n</h3>
+          <div class="collection-card__footer">
+            <span class="collection-card__tags">etiqueta-1, etiqueta-2,<br>etiqueta-3, etiqueta-4</span>
+            <a href="detalle-coleccion.html" class="collection-card__button">ver mas</a>
           </div>
         </div>
       </article>
 
       <article class="collection-card" style="background-image: url('src/img/coleccion-bg.jpg');">
-        <div class="collection-overlay">
-          <h3 class="collection-title">Colección n</h3>
-          <div class="collection-footer">
-            <span class="collection-tags">etiqueta-1, etiqueta-2,<br>etiqueta-3, etiqueta-4</span>
-            <a href="detalle-coleccion.html" class="btn-ver-mas">ver mas</a>
+        <div class="collection-card__overlay">
+          <h3 class="collection-card__title">Colección n</h3>
+          <div class="collection-card__footer">
+            <span class="collection-card__tags">etiqueta-1, etiqueta-2,<br>etiqueta-3, etiqueta-4</span>
+            <a href="detalle-coleccion.html" class="collection-card__button">ver mas</a>
           </div>
         </div>
       </article>
 
       <article class="collection-card" style="background-image: url('src/img/coleccion-bg.jpg');">
-        <div class="collection-overlay">
-          <h3 class="collection-title">Colección n</h3>
-          <div class="collection-footer">
-            <span class="collection-tags">etiqueta-1, etiqueta-2,<br>etiqueta-3, etiqueta-4</span>
-            <a href="detalle-coleccion.html" class="btn-ver-mas">ver mas</a>
+        <div class="collection-card__overlay">
+          <h3 class="collection-card__title">Colección n</h3>
+          <div class="collection-card__footer">
+            <span class="collection-card__tags">etiqueta-1, etiqueta-2,<br>etiqueta-3, etiqueta-4</span>
+            <a href="detalle-coleccion.html" class="collection-card__button">ver mas</a>
           </div>
         </div>
       </article>
 
-      <button class="add-collection-card">
-        <span class="add-circle-icon">+</span>
+      <button class="add-card">
+        <span class="add-card__icon">+</span>
       </button>
     </div>
   </section>
 
-  <section class="section-community-collections">
+  <section class="section section--community">
 
-    <div class="community-header">
-      <div class="community-title-group">
-        <h2 class="section-title-left">Colecciones de la comunidad</h2>
-        <div class="active-filters">
-          <span class="filter-chip">etiqueta 1</span>
+    <div class="section__header">
+      <div class="section__heading-group">
+        <h2 class="section__title section__title--left">Colecciones de la comunidad</h2>
+        <div class="chip-list">
+          <span class="chip">etiqueta 1</span>
         </div>
       </div>
 
-      <div class="community-filter-search">
-        <label for="filtro-comunidad" class="filter-label">añadir filtro:</label>
-        <input type="text" id="filtro-comunidad" class="filter-search-input" placeholder="buscar...">
+      <div class="filter">
+        <label for="filtro-comunidad" class="filter__label">añadir filtro:</label>
+        <input type="text" id="filtro-comunidad" class="filter__input" placeholder="buscar...">
       </div>
     </div>
 
-    <div class="section-discovery">
-      <div class="carousel-container">
-        <div class="food-cards-grid">
+    <div class="section section--discovery">
+      <div class="carousel">
+        <div class="card-grid">
           <article class="food-card">
-            <div class="card-img-placeholder"></div>
-            <div class="card-content">
-              <h3 class="card-title">Lorem ipsum dolor sit</h3>
-              <p class="card-text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
+            <div class="food-card__media"></div>
+            <div class="food-card__body">
+              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
+              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
             </div>
           </article>
 
           <article class="food-card">
-            <div class="card-img-placeholder"></div>
-            <div class="card-content">
-              <h3 class="card-title">Lorem ipsum dolor sit</h3>
-              <p class="card-text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
+            <div class="food-card__media"></div>
+            <div class="food-card__body">
+              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
+              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
             </div>
           </article>
 
           <article class="food-card">
-            <div class="card-img-placeholder"></div>
-            <div class="card-content">
-              <h3 class="card-title">Lorem ipsum dolor sit</h3>
-              <p class="card-text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
+            <div class="food-card__media"></div>
+            <div class="food-card__body">
+              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
+              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
             </div>
           </article>
 
           <article class="food-card">
-            <div class="card-img-placeholder"></div>
-            <div class="card-content">
-              <h3 class="card-title">Lorem ipsum dolor sit</h3>
-              <p class="card-text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
+            <div class="food-card__media"></div>
+            <div class="food-card__body">
+              <h3 class="food-card__title">Lorem ipsum dolor sit</h3>
+              <p class="food-card__text">Lorem ipsum dolor sit amet consectetur. In dictum tincidunt velit semper. Dolor vitae sollicitudin velit mi diam sit suspendisse.</p>
             </div>
           </article>
         </div>
@@ -173,9 +173,9 @@
 </main>
 
 <footer class="footer">
-  <div class="footer-container">
-    <a href="#" class="cookie-policy">Política de cookies</a>
-    <p class="copyright">© 2026 Cádiz</p>
+  <div class="footer__inner">
+    <a href="#" class="footer__link">Política de cookies</a>
+    <p class="footer__copyright">© 2026 Cádiz</p>
   </div>
 </footer>
 
