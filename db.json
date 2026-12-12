@@ -406,6 +406,28 @@
       "nombreUsuario": "Pepe",
       "esCompartido": false,
       "id": 10
+    },
+    {
+      "plato": {
+        "id": "plato_003",
+        "nombre": "Pizza Trufa y Champiñones",
+        "descripcion": "Masa fermentada 48h con base de mozzarella fior di latte, crema de trufa y portobello.",
+        "imagenUrl": "src/img/fotos/7.jpg",
+        "precio": 14,
+        "tipo": "Italiana",
+        "sitio": "La Trattoria",
+        "etiquetas": [
+          "pizza",
+          "trufa",
+          "vegetariana",
+          "compartir"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 11
     }
   ]
 }

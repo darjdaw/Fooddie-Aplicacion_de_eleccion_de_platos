@@ -1,5 +1,6 @@
 import { alternarMenu, pintarSesion } from "./ui.js";
 import { leerSesion, borrarSesion } from "./sesion.js";
+import { iniciarTema } from "./tema.js";
 
 const botonMenu = document.querySelector(".icon-button--menu");
 const menu = document.getElementById("menu-hamburguesa");
@@ -21,3 +22,4 @@ document.addEventListener("click", (evento) => {
 });
 
 actualizarCabecera();
+iniciarTema();

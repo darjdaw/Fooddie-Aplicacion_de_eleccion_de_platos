@@ -13,6 +13,9 @@
   --auth-card-muted: var(--color-on-panel-muted);
   --auth-card-badge: var(--color-primary);
   --auth-card-inset: var(--space-16);
+  // Monoton trae un espacio entre palabras muy estrecho: en mayúsculas
+  // «A FOODDIE» se leía junto. 16px extra separan las palabras.
+  --auth-card-title-word-spacing: var(--space-4);
 
   container: auth-card / inline-size;
   display: grid;
@@ -37,6 +40,11 @@
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-display);
   color: var(--color-primary);
+  // Todo en mayúsculas, como .section__title. En el HTML el texto sigue en
+  // minúsculas para que el lector de pantalla no lo deletree.
+  text-transform: uppercase;
+  word-spacing: var(--auth-card-title-word-spacing);
+  overflow-wrap: break-word;
 }
 
 // Subtítulo rojo: 20px en negrita cuenta como texto grande (contraste 3:1)

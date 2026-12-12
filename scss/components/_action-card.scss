@@ -2,6 +2,7 @@
 //   COMPONENTS — _action-card.scss
 //   Tarjeta-enlace con fotografía, capa roja y título encima.
 //   Estados: reposo, hover, foco y pulsado, todos con tokens de componente.
+//   En hover la tarjeta no se mueve: solo la sombra cambia a mostaza.
 // ==========================================================================
 
 @use "../tools/mixins" as *;
@@ -9,13 +10,20 @@
 .action-card {
   // Tokens de componente
   --action-card-shadow: var(--elevation-card);
-  --action-card-shadow-hover: var(--elevation-none);
-  --action-card-shift: 0;
-  --action-card-shift-hover: var(--shadow-offset-8);
+  --action-card-shadow-hover: var(--elevation-card-hover);
   --action-card-overlay: var(--color-image-overlay);
   --action-card-media-bg: var(--color-primary);
   --action-card-title-fg: var(--color-on-image);
+  // Título: el tamaño display (40 → 64px), pero sin pasar del 11,5 % del ancho
+  // de la tarjeta (container query). «COLECCIONES» mide 7,5 veces el tamaño
+  // de letra: con tres columnas (tarjeta de 384px a 1280px) solo caben ~44px.
+  // max() con 2rem: si la persona sube la letra, el título también crece.
+  --action-card-title-size: min(var(--font-size-action-title), max(11.5cqi, 2rem));
+  --action-card-title-line-height: var(--line-height-action-title);
   --action-card-caption-fg: var(--color-on-surface-accent);
+  // Texto descriptivo: mismo estilo que el título de .collection-card (32px)
+  --action-card-caption-size: var(--font-size-card-title);
+  --action-card-caption-line-height: var(--line-height-card-title);
 
   display: flex;
   flex-direction: column;
@@ -24,7 +32,6 @@
 
   &:hover {
     --action-card-shadow: var(--action-card-shadow-hover);
-    --action-card-shift: var(--action-card-shift-hover);
   }
 
   &:focus-visible {
@@ -39,13 +46,13 @@
 .action-card__media {
   position: relative;
   display: grid;
+  // Proporción mínima: sin overflow: hidden, si el título no cabe (letra al
+  // 200 %) la tarjeta crece en vez de cortarlo
   aspect-ratio: 16 / 11;
-  overflow: hidden;
+  container: action-card / inline-size;
   background-color: var(--action-card-media-bg);
   box-shadow: var(--action-card-shadow);
-  // Al pasar el ratón la tarjeta «baja» hasta su sombra (el token lo cambia .action-card:hover)
-  transform: translate(var(--action-card-shift), var(--action-card-shift));
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition: box-shadow var(--transition-fast);
 
   // Capa roja encima de la foto
   &::after {
@@ -70,16 +77,19 @@
   align-self: start;
   padding: var(--space-card-inset);
   color: var(--action-card-title-fg);
-  font-size: var(--font-size-over-image-title);
+  font-size: var(--action-card-title-size);
   font-weight: var(--font-weight-strong);
-  line-height: var(--line-height-over-image-title);
+  line-height: var(--action-card-title-line-height);
   text-transform: uppercase;
+  // Con la letra al 200 % en móvil, una palabra larga se parte con guion
+  hyphens: auto;
+  overflow-wrap: break-word;
   text-shadow: var(--border-width-2) var(--border-width-2) 0 var(--color-shadow);
 }
 
 .action-card__caption {
   color: var(--action-card-caption-fg);
-  font-size: var(--font-size-menu);
+  font-size: var(--action-card-caption-size);
   font-weight: var(--font-weight-strong);
-  line-height: var(--line-height-menu);
+  line-height: var(--action-card-caption-line-height);
 }

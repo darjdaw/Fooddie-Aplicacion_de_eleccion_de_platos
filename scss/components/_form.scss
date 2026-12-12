@@ -16,11 +16,26 @@
   gap: var(--space-control-gap) var(--space-card-inset);
 }
 
+// Mensaje de error: píldora rosa con texto granate, igual en los dos modos,
+// para que no dependa del fondo del panel (crema en claro, turquesa en oscuro).
+// red-900 sobre red-200: 7.41:1. Va en letra de cuerpo (16px), no de aviso (14px).
 .form__error {
-  color: var(--color-error);
-  font-size: var(--font-size-notification);
+  // Tokens de componente
+  --form-error-bg: var(--color-error-container);
+  --form-error-fg: var(--color-on-error-container);
+  --form-error-inset-block: var(--space-1);
+  --form-error-inset-inline: var(--space-3);
+  --form-error-radius: var(--radius-control);
+
+  align-self: flex-start;
+  padding-block: var(--form-error-inset-block);
+  padding-inline: var(--form-error-inset-inline);
+  border-radius: var(--form-error-radius);
+  background-color: var(--form-error-bg);
+  color: var(--form-error-fg);
+  font-size: var(--font-size-body);
   font-weight: var(--font-weight-strong);
-  line-height: var(--line-height-notification);
+  line-height: var(--line-height-body);
 
   &:empty {
     display: none;

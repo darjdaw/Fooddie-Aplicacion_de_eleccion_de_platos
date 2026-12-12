@@ -2,23 +2,52 @@
 //   COMPONENTS — _food-card.scss
 //   Tarjeta de plato o colección: miniatura, nombre y descripción.
 //   Toma el color de texto del panel que la contiene.
+//   Relleno de 8px para que el fondo mostaza del hover rodee foto y texto.
 // ==========================================================================
 
 .food-card {
   // Tokens de componente
+  --food-card-bg: transparent;
+  --food-card-bg-hover: var(--color-tertiary);
+  --food-card-fg-hover: var(--color-on-tertiary);
   --food-card-media-bg: var(--color-placeholder);
   --food-card-gap: var(--space-control-gap);
+  --food-card-inset: var(--space-2);
+  // Zoom ligero de la foto en hover (1 = sin zoom)
+  --food-card-media-zoom: 1;
+  --food-card-media-zoom-hover: 1.05;
 
   display: flex;
   flex-direction: column;
   gap: var(--food-card-gap);
+  padding: var(--food-card-inset);
+  background-color: var(--food-card-bg);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+
+  // navy-800 sobre mustard-500 en los dos modos: 6.00:1
+  &:hover {
+    --food-card-bg: var(--food-card-bg-hover);
+    --food-card-media-zoom: var(--food-card-media-zoom-hover);
+    color: var(--food-card-fg-hover);
+  }
+
+  // Menos movimiento: sin zoom (el fondo mostaza sigue indicando el hover)
+  @media (prefers-reduced-motion: reduce) {
+    --food-card-media-zoom-hover: 1;
+  }
 }
 
+// Zoom sin envoltorio: la foto se escala y clip-path recorta lo que sobra.
+// clip-path se escala con la foto, así que un recorte de (1 - 1/zoom) / 2
+// por lado coincide justo con su caja original: no invade el relleno de 8px.
 .food-card__media {
+  inline-size: 100%;
   aspect-ratio: 4 / 3;
   background-color: var(--food-card-media-bg);
   object-fit: cover;
-  inline-size: 100%;
+  scale: var(--food-card-media-zoom);
+  clip-path: inset(calc((1 - 1 / var(--food-card-media-zoom)) * 50%));
+  transition: scale var(--transition-fast), clip-path var(--transition-fast);
 }
 
 .food-card__body {

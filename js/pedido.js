@@ -147,5 +147,20 @@ document.addEventListener("sesion-cambiada", () => {
    }
 });
 
+// Si se llega desde el buscador de la cabecera (organizar-pedido.html?q=pizza),
+// se abre el menú de platos ya filtrado con ese texto.
+function aplicarBusquedaDeLaCabecera() {
+   const texto = new URLSearchParams(window.location.search).get("q");
+
+   if (texto === null || texto.trim() === "") {
+      return;
+   }
+
+   buscador.value = texto.trim();
+   cargarPlatos();
+   buscador.focus();
+}
+
 cargarTipos();
 cargarComandas();
+aplicarBusquedaDeLaCabecera();

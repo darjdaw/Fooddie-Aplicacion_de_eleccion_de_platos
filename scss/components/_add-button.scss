@@ -11,7 +11,8 @@
   // Tokens de componente
   --add-button-size: var(--size-icon);
   --add-button-bg: transparent;
-  --add-button-bg-hover: var(--color-surface-raised);
+  // Hover en mostaza (antes turquesa claro)
+  --add-button-bg-hover: var(--color-tertiary);
   --add-button-bg-active: var(--color-secondary);
   --add-button-radius: var(--radius-full);
   --add-button-opacity-disabled: 0.5;

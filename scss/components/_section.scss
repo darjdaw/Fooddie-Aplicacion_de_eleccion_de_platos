@@ -12,12 +12,17 @@
 
 .section__title {
   font-family: var(--font-family-base);
-  font-size: var(--font-size-title);
+  // Tamaño display (fluido: 36px en móvil → 56px en escritorio), en Montserrat
+  font-size: var(--font-size-display);
   font-weight: var(--font-weight-heading);
-  line-height: var(--line-height-title);
+  line-height: var(--line-height-display);
   color: var(--color-primary);
   text-align: center;
   text-transform: uppercase;
+  // Con la letra al 200 % en móvil, «COLECCIONES» no cabe en una línea:
+  // se parte con guion (lang="es") y, si no, se corta la palabra
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .section__title--left {

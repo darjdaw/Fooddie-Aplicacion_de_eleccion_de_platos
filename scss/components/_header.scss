@@ -11,12 +11,18 @@
   --header-bg: var(--color-header);
   --header-fg: var(--color-on-header);
   --header-inset-block: var(--space-2);
-  --header-inset-inline: var(--space-card-inset);
+  // Más aire a los lados: con los extremos redondos, 24px dejaba el logo y
+  // el menú pegados a la curva. 40px los saca de ella.
+  --header-inset-inline: var(--space-10);
+  --header-radius: var(--radius-full);
+  // Cabecera estrecha (tres filas): una píldora tan alta se comería las
+  // esquinas, así que se queda con un radio de tarjeta y el relleno normal.
+  --header-radius-narrow: var(--radius-16);
+  --header-inset-inline-narrow: var(--space-card-inset);
 
   container: header / inline-size;
   margin-block-start: var(--space-6);
   margin-inline: var(--grid-margin);
-  background-color: var(--header-bg);
   color: var(--header-fg);
 }
 
@@ -27,6 +33,10 @@
   gap: var(--space-control-gap) var(--space-group-gap);
   padding-block: var(--header-inset-block);
   padding-inline: var(--header-inset-inline);
+  // El fondo y el radio van aquí y no en .header: .header es el contenedor
+  // de la container query y una regla @container no puede cambiarse a sí mismo.
+  border-radius: var(--header-radius);
+  background-color: var(--header-bg);
 }
 
 .header__logo {
@@ -94,6 +104,11 @@
 // Cabecera estrecha: el buscador baja a su propia fila y se oculta el saludo.
 // 40rem = 640px. Pendiente de justificar con el ancho de tus personas.
 @container header (width < 40rem) {
+  .header__inner {
+    padding-inline: var(--header-inset-inline-narrow);
+    border-radius: var(--header-radius-narrow);
+  }
+
   .header__welcome {
     display: none;
   }

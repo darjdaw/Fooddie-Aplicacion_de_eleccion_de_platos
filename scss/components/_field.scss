@@ -125,12 +125,18 @@
   line-height: var(--line-height-menu);
 }
 
-// Variante píldora rosa (login y registro): el icono se monta encima del borde
+// Variante píldora turquesa (login y registro): el icono se monta encima del borde.
+// turquoise-200 en los dos modos (como el avatar): en oscuro el panel es
+// turquoise-900 y un fondo que cambiase con light-dark() desaparecería.
+// navy-800 sobre turquoise-200: 8.87:1
 .field--pill {
-  --field-bg: var(--color-card-highlight);
-  --field-fg: var(--color-on-card-highlight);
+  --field-bg: var(--color-field-pill);
+  --field-fg: var(--color-on-field-pill);
   --field-border: transparent;
   --field-border-hover: var(--color-primary);
+  // El campo es turquoise-200 en los dos modos: el borde de error tampoco
+  // cambia (red-200 en oscuro daba 1.27:1 y no se veía). red-900: 9.43:1
+  --field-border-error: var(--color-error-fixed);
 }
 
 .field__input--pill {

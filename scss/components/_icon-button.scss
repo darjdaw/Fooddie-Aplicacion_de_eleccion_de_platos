@@ -11,6 +11,7 @@
   --icon-button-bg: transparent;
   --icon-button-bg-hover: var(--color-secondary);
   --icon-button-bg-active: var(--color-tertiary);
+  --icon-button-bg-pressed: var(--color-toggle-active);
   --icon-button-radius: var(--radius-control);
   --icon-button-opacity-disabled: 0.5;
 
@@ -47,4 +48,10 @@
 // Botón del menú: queda marcado mientras el menú está abierto
 .icon-button--menu[aria-expanded="true"] {
   --icon-button-bg: var(--color-secondary);
+}
+
+// Botón de modo oscuro: queda marcado mientras el modo oscuro está activo.
+// --color-toggle-active es mostaza en oscuro (icono gray-950 encima: 8.28:1)
+.icon-button--theme[aria-pressed="true"] {
+  --icon-button-bg: var(--icon-button-bg-pressed);
 }
