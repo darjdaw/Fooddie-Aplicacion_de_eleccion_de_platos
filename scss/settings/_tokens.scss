@@ -38,7 +38,6 @@
   --navy-800: #1d3557; // azul noche
   --cream-50: #f4f3f2; // blanco crema
   --white: #ffffff;
-  --gray-300: #d9d9d9;
   --gray-950: #1d1b20; // tinta
 
   // --- Espaciado (el número es la escala de 4 px: space-4 = 16 px = 1rem) --
@@ -82,8 +81,6 @@
   --line-height-150: 1.5; // 24 / 16
 
   // --- Radios ------------------------------------------------------------
-  --radius-0: 0;
-  --radius-4: 0.25rem;
   --radius-8: 0.5rem;
   --radius-16: 1rem;
   --radius-full: 999rem;
@@ -108,6 +105,23 @@
   --border-width-1: 0.0625rem; // 1px
   --border-width-2: 0.125rem; // 2px
 
+  // --- Opacidades ------------------------------------------------------
+  --opacity-50: 0.5;
+  --opacity-75: 0.75;
+  --opacity-100: 1;
+
+  // --- Capas (z-index) ---------------------------------------------------
+  --z-index-1: 1;
+  --z-index-10: 10;
+  --z-index-100: 100;
+
+  // --- Escalas (zoom) ---------------------------------------------------
+  --scale-100: 1;
+  --scale-105: 1.05;
+
+  // --- Medida de lectura (caracteres por línea) --------------------------
+  --measure-65: 65ch;
+
   // ========================================================================
   // 2. SEMÁNTICOS — COLOR   light-dark(claro, oscuro)
   // ========================================================================
@@ -117,6 +131,11 @@
   // 3.76:1 sobre cream-50 / 4.38:1 sobre navy-800
   --color-primary: light-dark(var(--red-500), var(--red-350));
   --color-on-primary: light-dark(var(--white), var(--navy-800));
+  // Fondo principal con texto pequeño encima (hover del menú). red-500 no llega
+  // a 4.5:1 con ningún texto (blanco 4.17:1), así que en claro se usa red-900.
+  // Claro: white sobre red-900 13.5:1 · Oscuro: gray-950 sobre red-350 6.05:1
+  --color-primary-strong: light-dark(var(--red-900), var(--red-350));
+  --color-on-primary-strong: light-dark(var(--white), var(--gray-950));
   --color-secondary: light-dark(var(--turquoise-500), var(--turquoise-500));
   --color-on-secondary: light-dark(var(--navy-800), var(--navy-800));
   --color-tertiary: light-dark(var(--mustard-500), var(--mustard-500));
@@ -178,16 +197,20 @@
   --color-on-footer: light-dark(var(--cream-50), var(--cream-50));
   --color-menu: light-dark(var(--mustard-200), var(--turquoise-900));
   --color-on-menu: light-dark(var(--navy-800), var(--cream-50));
+  // Sombra del menú: en oscuro la sombra normal (turquoise-900) es del mismo
+  // color que el menú y no se veía, así que pasa a mostaza
+  --color-menu-shadow: light-dark(var(--navy-800), var(--mustard-500));
+  // Texto sobre el color de la sombra (enlace de la página actual).
+  // Claro: cream-50 sobre navy-800 11.15:1 · Oscuro: navy-800 sobre mustard-500 6.0:1
+  --color-on-menu-shadow: light-dark(var(--cream-50), var(--navy-800));
+  // Foco de los enlaces del menú. Claro: white sobre red-900 13.5:1 ·
+  // Oscuro: navy-800 sobre mustard-500 6.0:1 (mostaza contra el menú 5.53:1)
+  --color-menu-focus: light-dark(var(--red-900), var(--mustard-500));
+  --color-on-menu-focus: light-dark(var(--white), var(--navy-800));
   --color-search: light-dark(var(--turquoise-900), var(--turquoise-200));
   // En oscuro el rojo sobre turquoise-200 daba 2.99:1 → red-900 da 9.43:1
   --color-on-search: light-dark(var(--mustard-500), var(--red-900));
   --color-toggle-active: light-dark(var(--red-500), var(--mustard-500));
-
-  // Patrón de fondo, suavizado para no comerse el contenido
-  --color-pattern: light-dark(
-    color-mix(in srgb, var(--red-200) 20%, transparent),
-    color-mix(in srgb, var(--red-900) 30%, transparent)
-  );
   --color-shadow: light-dark(var(--navy-800), var(--turquoise-900));
 
   // ========================================================================
@@ -211,7 +234,6 @@
   --font-size-heading: var(--font-size-28);
   --font-size-element-name: var(--font-size-20);
   --font-size-body: var(--font-size-16);
-  --font-size-over-image-body: var(--font-size-16);
   --font-size-menu: var(--font-size-14);
   --font-size-notification: var(--font-size-14);
 
@@ -222,7 +244,6 @@
   --line-height-heading: var(--line-height-129);
   --line-height-element-name: var(--line-height-120);
   --line-height-body: var(--line-height-150);
-  --line-height-over-image-body: var(--line-height-150);
   --line-height-menu: var(--line-height-143);
   --line-height-notification: var(--line-height-143);
 
@@ -247,15 +268,15 @@
   // 5. SEMÁNTICOS — RADIOS Y ELEVACIÓN
   // ========================================================================
 
-  --radius-card: var(--radius-0);
   --radius-control: var(--radius-full); // buscador, botones píldora
   --radius-dashed: var(--radius-8); // tarjeta «añadir colección»
 
   // light-dark() solo acepta colores: el modo oscuro cambia --color-shadow.
   --elevation-card: var(--shadow-offset-8) var(--shadow-offset-8) 0 0 var(--color-shadow);
-  --elevation-none: none;
   // Hover de las tarjetas con sombra: la misma sombra, en mostaza (tertiary)
   --elevation-card-hover: var(--shadow-offset-8) var(--shadow-offset-8) 0 0 var(--color-tertiary);
+  // Menú desplegable: misma sombra, con su color (mostaza en oscuro)
+  --elevation-menu: var(--shadow-offset-8) var(--shadow-offset-8) 0 0 var(--color-menu-shadow);
 
   // ========================================================================
   // 6. SEMÁNTICOS — TAMAÑOS
@@ -271,6 +292,23 @@
   // Movimiento (se anula con prefers-reduced-motion en Generic)
   --transition-fast: var(--duration-200) ease;
 
+  // Opacidades: control desactivado y texto de ejemplo de los campos
+  --opacity-disabled: var(--opacity-50);
+  --opacity-placeholder: var(--opacity-75);
+  --opacity-opaque: var(--opacity-100);
+
+  // Capas: por encima de la capa de color de una tarjeta, menú y diálogo
+  --z-raised: var(--z-index-1);
+  --z-dropdown: var(--z-index-10);
+  --z-modal: var(--z-index-100);
+
+  // Zoom: sin zoom y zoom ligero en hover
+  --scale-none: var(--scale-100);
+  --scale-hover: var(--scale-105);
+
+  // Ancho máximo de un párrafo para que se lea cómodo
+  --size-measure: var(--measure-65);
+
   // Foco visible
   --focus-ring-width: var(--border-width-2);
   --focus-ring-offset: var(--border-width-2);
@@ -278,10 +316,12 @@
 
 // Tema elegido con el botón de la cabecera (js/tema.js pone data-theme en <html>).
 // Al fijar color-scheme, todos los light-dark() cambian a la vez.
-:root[data-theme="light"] {
+// No se limita a :root: componentes.html pone data-theme en cada panel del
+// muestrario para enseñar el mismo componente en claro y en oscuro a la vez.
+[data-theme="light"] {
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
+[data-theme="dark"] {
   color-scheme: dark;
 }

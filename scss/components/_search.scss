@@ -1,6 +1,7 @@
 // ==========================================================================
 //   COMPONENTS — _search.scss
-//   Buscador en forma de píldora.
+//   Buscador en forma de píldora. Solo decide su aspecto: el ancho y la
+//   posición los pone quien lo contiene (en la cabecera, .header__search).
 // ==========================================================================
 
 @use "../tools/mixins" as *;
@@ -10,9 +11,7 @@
   --search-bg: var(--color-search);
   --search-fg: var(--color-on-search);
   --search-radius: var(--radius-control);
-
-  flex: 1 1 var(--size-search);
-  max-inline-size: var(--size-search);
+  --search-placeholder-opacity: var(--opacity-opaque);
 }
 
 .search__input {
@@ -28,14 +27,14 @@
 
   &::placeholder {
     color: var(--search-fg);
-    opacity: 1;
+    opacity: var(--search-placeholder-opacity);
   }
 
-  &:hover {
+  @include hover {
     border-color: var(--search-fg);
   }
 
-  &:focus-visible {
+  @include focus-visible {
     @include focus-ring;
   }
 }

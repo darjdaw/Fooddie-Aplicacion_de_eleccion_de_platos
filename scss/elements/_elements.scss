@@ -36,7 +36,7 @@ h3 {
 }
 
 p {
-   max-width: 65ch;
+   max-width: var(--size-measure);
 }
 
 button {

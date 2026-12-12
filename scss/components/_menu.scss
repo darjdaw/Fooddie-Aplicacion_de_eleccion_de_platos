@@ -10,9 +10,8 @@
   // Tokens de componente
   --menu-bg: var(--color-menu);
   --menu-fg: var(--color-on-menu);
-  --menu-link-bg-hover: var(--color-tertiary);
-  --menu-link-fg-hover: var(--color-on-tertiary);
-  --menu-z: 10;
+  --menu-shadow: var(--elevation-menu);
+  --menu-z: var(--z-dropdown);
 
   position: absolute;
   inset-block-start: calc(100% + var(--space-2));
@@ -22,10 +21,21 @@
   padding-block: var(--space-2);
   background-color: var(--menu-bg);
   color: var(--menu-fg);
-  box-shadow: var(--elevation-card);
+  box-shadow: var(--menu-shadow);
 }
 
 .menu__link {
+  // Tokens del enlace (en el elemento, para poder enseñarlo suelto en componentes.html)
+  // Hover: color principal (en claro su versión oscura, por contraste)
+  --menu-link-bg-hover: var(--color-primary-strong);
+  --menu-link-fg-hover: var(--color-on-primary-strong);
+  --menu-link-bg-focus: var(--color-menu-focus);
+  --menu-link-fg-focus: var(--color-on-menu-focus);
+  // Página actual (aria-current="page"): mismo color que la sombra paralela
+  // del menú, como si el enlace ya estuviera pulsado y hundido a su nivel.
+  --menu-link-bg-active: var(--color-menu-shadow);
+  --menu-link-fg-active: var(--color-on-menu-shadow);
+
   display: block;
   padding-block: var(--space-3);
   padding-inline: var(--space-4);
@@ -33,13 +43,22 @@
   font-weight: var(--font-weight-strong);
   line-height: var(--line-height-menu);
 
-  &:hover {
+  // Va antes de hover y foco para que, con la misma especificidad, esos ganen
+  &[aria-current="page"] {
+    background-color: var(--menu-link-bg-active);
+    color: var(--menu-link-fg-active);
+  }
+
+  @include hover {
     background-color: var(--menu-link-bg-hover);
     color: var(--menu-link-fg-hover);
     text-decoration: underline;
   }
 
-  &:focus-visible {
+  // Foco con teclado: fondo propio además del anillo
+  @include focus-visible {
     @include focus-ring;
+    background-color: var(--menu-link-bg-focus);
+    color: var(--menu-link-fg-focus);
   }
 }

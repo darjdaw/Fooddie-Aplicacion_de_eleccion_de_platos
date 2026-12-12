@@ -16,33 +16,33 @@
 <header class="header">
   <div class="header__inner">
     <a href="index.html" class="header__logo">
-      <img src="src/img/fooddie.svg" alt="fooddie" class="header__logo-img">
+      <img src="img/fooddie.svg" alt="fooddie" class="header__logo-img">
     </a>
 
-    <div class="search">
+    <div class="search header__search">
       <input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones">
     </div>
 
     <div class="header__actions">
       <button type="button" class="icon-button">
-        <img src="src/img/icon-share.svg" alt="Compartir" class="icon-button__icon">
+        <img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon">
       </button>
       <button type="button" class="icon-button">
-        <img src="src/img/icon-history.svg" alt="Historial" class="icon-button__icon">
+        <img src="img/icon-history.svg" alt="Historial" class="icon-button__icon">
       </button>
       <button type="button" class="icon-button">
-        <img src="src/img/icon-notifications.svg" alt="Avisos" class="icon-button__icon">
+        <img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon">
       </button>
       <button type="button" class="icon-button icon-button--theme" aria-pressed="false">
-        <img src="src/img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon">
+        <img src="img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon">
       </button>
     </div>
 
     <div class="header__user">
       <span class="header__welcome">Bienvenido, usuario/a</span>
-      <img src="src/img/profile-avatar.svg" alt="Foto de perfil" class="header__avatar">
+      <img src="img/profile-avatar.svg" alt="Foto de perfil" class="header__avatar">
       <button type="button" class="icon-button icon-button--menu" aria-expanded="false" aria-controls="menu-hamburguesa">
-        <img src="src/img/burger.svg" alt="Menú" class="icon-button__icon">
+        <img src="img/burger.svg" alt="Menú" class="icon-button__icon">
       </button>
 
       <nav id="menu-hamburguesa" class="menu" aria-label="Menú principal" hidden>
@@ -50,7 +50,7 @@
           <li class="menu__item"><a class="menu__link" href="index.html">Inicio</a></li>
           <li class="menu__item"><a class="menu__link" href="decidir-comida.html">Decidir comida</a></li>
           <li class="menu__item"><a class="menu__link" href="organizar-pedido.html">Organizar pedido</a></li>
-          <li class="menu__item"><a class="menu__link" href="mis-colecciones.html">Mis colecciones</a></li>
+          <li class="menu__item"><a class="menu__link" href="mis-colecciones.html" aria-current="page">Mis colecciones</a></li>
           <li class="menu__item"><a class="menu__link" href="usuarios.html">Usuarios</a></li>
           <li class="menu__item"><a class="menu__link" href="mensajes.html">Mensajes enviados</a></li>
           <li class="menu__item"><a class="menu__link" href="contacto.html">Contacto</a></li>
@@ -71,35 +71,35 @@
 
     <div class="collection-grid">
       <article class="collection-card">
-        <img class="collection-card__img" src="src/img/fotos/5.jpg" alt="" loading="lazy">
+        <img class="collection-card__img" src="img/fotos/5.jpg" alt="" loading="lazy">
         <h3 class="collection-card__title">Hamburguesas</h3>
         <p class="collection-card__tags">#hamburguesa #rápida #bacon</p>
         <a href="detalle-coleccion.html" class="collection-card__link" aria-label="Ver más de Hamburguesas">Ver más</a>
       </article>
 
       <article class="collection-card">
-        <img class="collection-card__img" src="src/img/fotos/13.jpg" alt="" loading="lazy">
+        <img class="collection-card__img" src="img/fotos/13.jpg" alt="" loading="lazy">
         <h3 class="collection-card__title">Noches de pizza</h3>
         <p class="collection-card__tags">#pizza #compartir #italiana</p>
         <a href="detalle-coleccion.html" class="collection-card__link" aria-label="Ver más de Noches de pizza">Ver más</a>
       </article>
 
       <article class="collection-card">
-        <img class="collection-card__img" src="src/img/fotos/7.jpg" alt="" loading="lazy">
+        <img class="collection-card__img" src="img/fotos/7.jpg" alt="" loading="lazy">
         <h3 class="collection-card__title">Italiano de siempre</h3>
         <p class="collection-card__tags">#pasta #pizza #trufa</p>
         <a href="detalle-coleccion.html" class="collection-card__link" aria-label="Ver más de Italiano de siempre">Ver más</a>
       </article>
 
       <article class="collection-card">
-        <img class="collection-card__img" src="src/img/fotos/16.jpg" alt="" loading="lazy">
+        <img class="collection-card__img" src="img/fotos/16.jpg" alt="" loading="lazy">
         <h3 class="collection-card__title">Para picar</h3>
         <p class="collection-card__tags">#entrante #compartir #picante</p>
         <a href="detalle-coleccion.html" class="collection-card__link" aria-label="Ver más de Para picar">Ver más</a>
       </article>
 
       <button type="button" class="add-card" aria-label="Crear una colección nueva">
-        <img src="src/img/btn-add.svg" alt="" class="add-card__icon">
+        <img src="img/btn-add.svg" alt="" class="add-card__icon">
       </button>
     </div>
   </section>
@@ -121,7 +121,7 @@
 
       <div class="card-grid">
         <article class="food-card">
-          <img class="food-card__media" src="src/img/fotos/14.jpg" alt="" loading="lazy">
+          <img class="food-card__media" src="img/fotos/14.jpg" alt="" loading="lazy">
           <div class="food-card__body">
             <h3 class="food-card__title">Cena de amigos</h3>
             <p class="food-card__text">Platos para pedir al centro y que nadie se quede con hambre. 14 platos de 4 sitios.</p>
@@ -129,7 +129,7 @@
         </article>
 
         <article class="food-card">
-          <img class="food-card__media" src="src/img/fotos/17.jpg" alt="" loading="lazy">
+          <img class="food-card__media" src="img/fotos/17.jpg" alt="" loading="lazy">
           <div class="food-card__body">
             <h3 class="food-card__title">Tapas de siempre</h3>
             <p class="food-card__text">Croquetas, aceitunas, montaditos y otras tapas para picar sin prisa. 18 platos de 6 sitios.</p>
@@ -137,7 +137,7 @@
         </article>
 
         <article class="food-card">
-          <img class="food-card__media" src="src/img/fotos/16.jpg" alt="" loading="lazy">
+          <img class="food-card__media" src="img/fotos/16.jpg" alt="" loading="lazy">
           <div class="food-card__body">
             <h3 class="food-card__title">Barbacoa del sábado</h3>
             <p class="food-card__text">Brochetas, costillas y salsas para cuando apetece algo a la brasa. 11 platos de 3 sitios.</p>
@@ -145,7 +145,7 @@
         </article>
 
         <article class="food-card">
-          <img class="food-card__media" src="src/img/fotos/10.jpg" alt="" loading="lazy">
+          <img class="food-card__media" src="img/fotos/10.jpg" alt="" loading="lazy">
           <div class="food-card__body">
             <h3 class="food-card__title">Ensaladas de verano</h3>
             <p class="food-card__text">Ensaladas frescas y completas para los días de calor. 8 platos de 3 sitios.</p>

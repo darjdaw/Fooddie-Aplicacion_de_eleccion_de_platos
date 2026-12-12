@@ -5,6 +5,8 @@
 //   Relleno de 8px para que el fondo mostaza del hover rodee foto y texto.
 // ==========================================================================
 
+@use "../tools/mixins" as *;
+
 .food-card {
   // Tokens de componente
   --food-card-bg: transparent;
@@ -14,8 +16,8 @@
   --food-card-gap: var(--space-control-gap);
   --food-card-inset: var(--space-2);
   // Zoom ligero de la foto en hover (1 = sin zoom)
-  --food-card-media-zoom: 1;
-  --food-card-media-zoom-hover: 1.05;
+  --food-card-media-zoom: var(--scale-none);
+  --food-card-media-zoom-hover: var(--scale-hover);
 
   display: flex;
   flex-direction: column;
@@ -25,7 +27,7 @@
   transition: background-color var(--transition-fast), color var(--transition-fast);
 
   // navy-800 sobre mustard-500 en los dos modos: 6.00:1
-  &:hover {
+  @include hover {
     --food-card-bg: var(--food-card-bg-hover);
     --food-card-media-zoom: var(--food-card-media-zoom-hover);
     color: var(--food-card-fg-hover);
@@ -33,7 +35,7 @@
 
   // Menos movimiento: sin zoom (el fondo mostaza sigue indicando el hover)
   @media (prefers-reduced-motion: reduce) {
-    --food-card-media-zoom-hover: 1;
+    --food-card-media-zoom-hover: var(--scale-none);
   }
 }
 

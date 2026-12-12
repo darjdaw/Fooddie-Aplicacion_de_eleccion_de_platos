@@ -12,6 +12,7 @@
   --auth-card-fg: var(--color-on-panel);
   --auth-card-muted: var(--color-on-panel-muted);
   --auth-card-badge: var(--color-primary);
+  --auth-card-link-underline-hover: var(--border-width-2);
   --auth-card-inset: var(--space-16);
   // Monoton trae un espacio entre palabras muy estrecho: en mayúsculas
   // «A FOODDIE» se leía junto. 16px extra separan las palabras.
@@ -73,11 +74,11 @@
   font-weight: var(--font-weight-strong);
   text-decoration: underline;
 
-  &:hover {
-    text-decoration-thickness: var(--border-width-2);
+  @include hover {
+    text-decoration-thickness: var(--auth-card-link-underline-hover);
   }
 
-  &:focus-visible {
+  @include focus-visible {
     @include focus-ring;
   }
 }

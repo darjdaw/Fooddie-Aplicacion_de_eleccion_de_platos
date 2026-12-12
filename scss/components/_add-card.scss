@@ -18,15 +18,15 @@
   border-radius: var(--radius-dashed);
   background-color: transparent;
 
-  &:hover {
+  @include hover {
     background-color: var(--add-card-bg-hover);
   }
 
-  &:focus-visible {
+  @include focus-visible {
     @include focus-ring;
   }
 
-  &:active {
+  @include active {
     border-style: dashed;
   }
 }

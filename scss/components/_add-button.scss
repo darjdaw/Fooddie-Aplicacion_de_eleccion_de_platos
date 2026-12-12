@@ -15,7 +15,6 @@
   --add-button-bg-hover: var(--color-tertiary);
   --add-button-bg-active: var(--color-secondary);
   --add-button-radius: var(--radius-full);
-  --add-button-opacity-disabled: 0.5;
 
   display: inline-grid;
   place-items: center;
@@ -26,21 +25,16 @@
   background-color: var(--add-button-bg);
   color: var(--color-primary);
 
-  &:hover {
+  @include hover {
     background-color: var(--add-button-bg-hover);
   }
 
-  &:focus-visible {
+  @include focus-visible {
     @include focus-ring;
   }
 
-  &:active {
+  @include active {
     background-color: var(--add-button-bg-active);
-  }
-
-  &:disabled {
-    cursor: not-allowed;
-    opacity: var(--add-button-opacity-disabled);
   }
 }
 

@@ -13,6 +13,7 @@
   --order-card-shadow: var(--elevation-card);
   --order-card-shadow-hover: var(--elevation-card-hover);
   --order-card-inset: var(--space-3);
+  --order-card-toggle-underline-hover: var(--border-width-2);
 
   position: relative;
   display: grid;
@@ -25,7 +26,7 @@
   transition: box-shadow var(--transition-fast);
 
   // Igual que .action-card: la sombra se vuelve mostaza, sin mover la tarjeta
-  &:hover {
+  @include hover {
     --order-card-shadow: var(--order-card-shadow-hover);
   }
 }
@@ -69,11 +70,11 @@
   text-decoration: underline;
   color: inherit;
 
-  &:hover {
-    text-decoration-thickness: var(--border-width-2);
+  @include hover {
+    text-decoration-thickness: var(--order-card-toggle-underline-hover);
   }
 
-  &:focus-visible {
+  @include focus-visible {
     @include focus-ring;
   }
 }

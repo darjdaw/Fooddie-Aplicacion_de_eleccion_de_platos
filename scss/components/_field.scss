@@ -74,7 +74,7 @@
 }
 
 .field__icon {
-  --field-icon: url("../src/img/icon-user.svg");
+  --field-icon: url("../img/icon-user.svg");
 
   position: relative;
   z-index: 1;
@@ -98,23 +98,23 @@
 }
 
 .field__icon--user {
-  --field-icon: url("../src/img/icon-user.svg");
+  --field-icon: url("../img/icon-user.svg");
 }
 
 .field__icon--email {
-  --field-icon: url("../src/img/icon-email.svg");
+  --field-icon: url("../img/icon-email.svg");
 }
 
 .field__icon--lock {
-  --field-icon: url("../src/img/icon-lock.svg");
+  --field-icon: url("../img/icon-lock.svg");
 }
 
 .field__icon--repeat {
-  --field-icon: url("../src/img/icon-repeat.svg");
+  --field-icon: url("../img/icon-repeat.svg");
 }
 
 .field__icon--calendar {
-  --field-icon: url("../src/img/icon-calendar.svg");
+  --field-icon: url("../img/icon-calendar.svg");
 }
 
 .field__checkbox {

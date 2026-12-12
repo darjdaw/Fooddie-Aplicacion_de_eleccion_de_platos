@@ -21,6 +21,18 @@ Documentación de uso de IA en el proyecto
 ### Reset, estilos de etiquetas, objetos
 Escribe el reset, los estilos de las etiquetas y los objetos (contenedor, pila, cuadrícula). A que se refiere con eso? redactame un ejemplo y comparámelo con estas pantallas (Captura de pantalla de una pantalla principal)
 
+### Carpeta de imágenes en la raíz (img/)
+    Prompt: Vamos a mover entonces primero la localización de la carpeta de imágenes. Documéntalo en el changelog.
+
+    Cambio: la Órbita 3 pide la estructura mi-aplicacion/img/ en la raíz, y las imágenes estaban en src/img/.
+    - Se mueve la carpeta con git mv src/img img (se conserva el historial de cada imagen) y desaparece src/.
+    - Se cambian todas las rutas src/img/ por img/ en los HTML (index, contacto, decidir-comida, mensajes,
+      mis-colecciones, organizar-pedido, usuarios), en db.json (imagenUrl de los platos) y en los iconos
+      de scss/components/_field.scss (url("../img/...")).
+    - Se recompila css/main.css con npm run sass.
+    - Comprobado: no queda ninguna ruta src/img y ninguna pantalla da errores 404 de imágenes.
+    Uso de IA: Claude ha hecho el cambio de rutas y la comprobación; el código lo he revisado y subido yo.
+
 # DWEC
 
 ### Entidades plato y comanda

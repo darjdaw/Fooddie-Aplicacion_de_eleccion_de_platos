@@ -6,6 +6,10 @@
 @use "../tools/mixins" as *;
 
 .dish-detail {
+  // Tokens de componente
+  --dish-detail-close-bg-hover: var(--color-tertiary);
+  --dish-detail-close-fg-hover: var(--color-on-tertiary);
+
   position: relative;
   display: flex;
   flex-direction: column;
@@ -32,12 +36,12 @@
   font-size: var(--font-size-element-name);
   color: inherit;
 
-  &:hover {
-    background-color: var(--color-tertiary);
-    color: var(--color-on-tertiary);
+  @include hover {
+    background-color: var(--dish-detail-close-bg-hover);
+    color: var(--dish-detail-close-fg-hover);
   }
 
-  &:focus-visible {
+  @include focus-visible {
     @include focus-ring;
   }
 }

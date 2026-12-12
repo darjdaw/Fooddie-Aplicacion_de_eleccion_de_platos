@@ -10,6 +10,7 @@
   // Tokens de componente
   --header-bg: var(--color-header);
   --header-fg: var(--color-on-header);
+  --header-session-underline-hover: var(--border-width-2);
   --header-inset-block: var(--space-2);
   // Más aire a los lados: con los extremos redondos, 24px dejaba el logo y
   // el menú pegados a la curva. 40px los saca de ella.
@@ -43,7 +44,7 @@
   display: flex;
   align-items: center;
 
-  &:focus-visible {
+  @include focus-visible {
     @include focus-ring;
   }
 }
@@ -74,6 +75,13 @@
   white-space: nowrap;
 }
 
+// Hueco del buscador dentro de la cabecera (mezcla BEM: <div class="search header__search">).
+// La cabecera decide dónde va y cuánto mide; el aspecto lo pone .search.
+.header__search {
+  flex: 1 1 var(--size-search);
+  max-inline-size: var(--size-search);
+}
+
 // Enlace y botón de sesión que crea ui.js (pintarSesion)
 .header__session {
   font-size: var(--font-size-menu);
@@ -82,11 +90,11 @@
   text-decoration: underline;
   color: inherit;
 
-  &:hover {
-    text-decoration-thickness: var(--border-width-2);
+  @include hover {
+    text-decoration-thickness: var(--header-session-underline-hover);
   }
 
-  &:focus-visible {
+  @include focus-visible {
     @include focus-ring;
   }
 }
@@ -125,7 +133,7 @@
     margin-inline-start: 0;
   }
 
-  .search {
+  .header__search {
     order: 3;
     flex-basis: 100%;
     max-inline-size: none;

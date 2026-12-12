@@ -14,6 +14,7 @@
   --action-card-overlay: var(--color-image-overlay);
   --action-card-media-bg: var(--color-primary);
   --action-card-title-fg: var(--color-on-image);
+  --action-card-title-z: var(--z-raised);
   // Título: el tamaño display (40 → 64px), pero sin pasar del 11,5 % del ancho
   // de la tarjeta (container query). «COLECCIONES» mide 7,5 veces el tamaño
   // de letra: con tres columnas (tarjeta de 384px a 1280px) solo caben ~44px.
@@ -30,15 +31,15 @@
   gap: var(--space-inline);
   text-decoration: none;
 
-  &:hover {
+  @include hover {
     --action-card-shadow: var(--action-card-shadow-hover);
   }
 
-  &:focus-visible {
+  @include focus-visible {
     @include focus-ring;
   }
 
-  &:active {
+  @include active {
     --action-card-overlay: var(--action-card-media-bg);
   }
 }
@@ -73,7 +74,7 @@
 
 .action-card__title {
   position: relative;
-  z-index: 1;
+  z-index: var(--action-card-title-z);
   align-self: start;
   padding: var(--space-card-inset);
   color: var(--action-card-title-fg);

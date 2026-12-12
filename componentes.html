@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Componentes · Fooddie</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&amp;family=Montserrat:wght@500;600;700&amp;display=swap">
+   <script src="js/tema-inicial.js"></script>
+   <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header__inner">
+    <a href="index.html" class="header__logo">
+      <img src="img/fooddie.svg" alt="fooddie" class="header__logo-img">
+    </a>
+
+    <div class="search header__search">
+      <input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones">
+    </div>
+
+    <div class="header__actions">
+      <button type="button" class="icon-button">
+        <img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon">
+      </button>
+      <button type="button" class="icon-button">
+        <img src="img/icon-history.svg" alt="Historial" class="icon-button__icon">
+      </button>
+      <button type="button" class="icon-button">
+        <img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon">
+      </button>
+      <button type="button" class="icon-button icon-button--theme" aria-pressed="false">
+        <img src="img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon">
+      </button>
+    </div>
+
+    <div class="header__user">
+      <span class="header__welcome">Bienvenido, usuario/a</span>
+      <img src="img/profile-avatar.svg" alt="Foto de perfil" class="header__avatar">
+      <button type="button" class="icon-button icon-button--menu" aria-expanded="false" aria-controls="menu-hamburguesa">
+        <img src="img/burger.svg" alt="Menú" class="icon-button__icon">
+      </button>
+
+      <nav id="menu-hamburguesa" class="menu" aria-label="Menú principal" hidden>
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link" href="index.html">Inicio</a></li>
+          <li class="menu__item"><a class="menu__link" href="decidir-comida.html">Decidir comida</a></li>
+          <li class="menu__item"><a class="menu__link" href="organizar-pedido.html">Organizar pedido</a></li>
+          <li class="menu__item"><a class="menu__link" href="mis-colecciones.html">Mis colecciones</a></li>
+          <li class="menu__item"><a class="menu__link" href="usuarios.html">Usuarios</a></li>
+          <li class="menu__item"><a class="menu__link" href="mensajes.html">Mensajes enviados</a></li>
+          <li class="menu__item"><a class="menu__link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </div>
+</header>
+
+<main class="page-main container stack stack--page">
+
+<div class="stack">
+  <h1>Componentes</h1>
+  <p>Todos los objetos y componentes de Fooddie, con sus variantes y estados, en modo claro y en modo oscuro. Cada panel fija su modo con <code>data-theme</code>, así que se ven los dos a la vez sea cual sea el tema de la página.</p>
+  <p>Los estados que dependen del ratón o del teclado (hover, foco y pulsado) se enseñan fijos con el atributo <code>data-state</code>: el mixin de Sass que escribe cada estado (<code>tools/_mixins.scss</code>) aplica la misma regla a la pseudoclase y al atributo, así que lo que se ve aquí es exactamente el estado real. Solo se enseñan los estados que existen en la aplicación. Desactivado, error, abierto y activado usan los atributos reales (<code>disabled</code>, <code>aria-invalid</code>, <code>aria-expanded</code>, <code>aria-pressed</code>). Todos los ejemplos siguen funcionando con el ratón y el teclado.</p>
+</div>
+
+<section class="stack" aria-labelledby="objetos">
+  <h2 id="objetos">Objetos</h2>
+  <p>Solo colocan: no tienen color, bordes ni tipografía. Las cajas de color son <code>showcase__box</code>, solo para verlos.</p>
+  <div class="grid grid--auto">
+    <section class="showcase stack" data-theme="light" aria-labelledby="obj-container">
+      <h3 id="obj-container"><code>container</code></h3>
+      <p>Todo el ancho con el margen lateral de la retícula. Lo usa el <code>&lt;main&gt;</code> de esta misma página.</p>
+      <div class="container"><p class="showcase__box">container</p></div>
+    </section>
+    <section class="showcase stack" data-theme="light" aria-labelledby="obj-stack">
+      <h3 id="obj-stack"><code>stack</code></h3>
+      <p>Apila en vertical. Variantes <code>--tight</code> (12px), por defecto (32px), <code>--loose</code> (64px) y <code>--page</code> (80px, el <code>&lt;main&gt;</code> de cada pantalla).</p>
+      <div class="cluster cluster--start">
+        <div class="stack stack--tight"><p class="showcase__box">tight 1</p>
+<p class="showcase__box">tight 2</p>
+<p class="showcase__box">tight 3</p></div>
+        <div class="stack"><p class="showcase__box">stack 1</p>
+<p class="showcase__box">stack 2</p>
+<p class="showcase__box">stack 3</p></div>
+        <div class="stack stack--loose"><p class="showcase__box">loose 1</p>
+<p class="showcase__box">loose 2</p>
+<p class="showcase__box">loose 3</p></div>
+      </div>
+    </section>
+    <section class="showcase stack" data-theme="light" aria-labelledby="obj-cluster">
+      <h3 id="obj-cluster"><code>cluster</code></h3>
+      <p>Pone en fila y deja bajar a la línea siguiente. Variantes <code>--tight</code> y <code>--start</code>. Lo usan los ejemplos de esta página.</p>
+      <div class="cluster cluster--tight"><p class="showcase__box">cluster 1</p>
+<p class="showcase__box">cluster 2</p>
+<p class="showcase__box">cluster 3</p>
+<p class="showcase__box">cluster 4</p>
+<p class="showcase__box">cluster 5</p>
+<p class="showcase__box">cluster 6</p></div>
+    </section>
+  </div>
+  <section class="showcase stack" data-theme="light" aria-labelledby="obj-grid">
+    <h3 id="obj-grid"><code>grid</code></h3>
+    <p>Retícula de 12 columnas de Figma (gutter de 24px). La variante <code>--auto</code> pone tantas columnas como quepan; aquí coloca el modo claro y el oscuro lado a lado.</p>
+    <div class="grid"><p class="showcase__box">1</p>
+<p class="showcase__box">2</p>
+<p class="showcase__box">3</p>
+<p class="showcase__box">4</p>
+<p class="showcase__box">5</p>
+<p class="showcase__box">6</p>
+<p class="showcase__box">7</p>
+<p class="showcase__box">8</p>
+<p class="showcase__box">9</p>
+<p class="showcase__box">10</p>
+<p class="showcase__box">11</p>
+<p class="showcase__box">12</p></div>
+  </section>
+</section>
+
+<section class="stack" aria-labelledby="c-header">
+  <h2 id="c-header"><code>header</code></h2>
+  <p>Cabecera común: <code>header__logo</code>, <code>header__search</code> (mezcla con <code>search</code>), <code>header__actions</code>, <code>header__user</code>, <code>header__welcome</code>, <code>header__session</code> y <code>header__avatar</code>. Por debajo de 40rem de ancho del contenedor (container query) el buscador baja a su fila y se oculta el saludo.</p>
+  <div class="stack">
+<section class="showcase stack" data-theme="light" aria-label="header, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<header class="header">
+  <div class="header__inner">
+    <a href="index.html" class="header__logo">
+      <img src="img/fooddie.svg" alt="fooddie, ir al inicio" class="header__logo-img">
+    </a>
+    <div class="search header__search">
+      <input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones">
+    </div>
+    <div class="header__actions">
+      <button type="button" class="icon-button"><img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon"></button>
+      <button type="button" class="icon-button"><img src="img/icon-history.svg" alt="Historial" class="icon-button__icon"></button>
+      <button type="button" class="icon-button"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+      <button type="button" class="icon-button" aria-pressed="false"><img src="img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon"></button>
+    </div>
+    <div class="header__user">
+      <span class="header__welcome">Bienvenido, Pepe</span>
+      <a href="login-screen.html" class="header__session">Cerrar sesión</a>
+      <img src="img/profile-avatar.svg" alt="Foto de perfil" class="header__avatar">
+      <button type="button" class="icon-button icon-button--menu" aria-expanded="false" aria-controls="menu-demo-claro">
+        <img src="img/burger.svg" alt="Menú" class="icon-button__icon">
+      </button>
+      <nav id="menu-demo-claro" class="menu" aria-label="Menú principal (ejemplo, modo claro)" hidden>
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link" href="index.html" aria-current="page">Inicio</a></li>
+          <li class="menu__item"><a class="menu__link" href="decidir-comida.html">Decidir comida</a></li>
+          <li class="menu__item"><a class="menu__link" href="organizar-pedido.html">Organizar pedido</a></li>
+          <li class="menu__item"><a class="menu__link" href="mis-colecciones.html">Mis colecciones</a></li>
+          <li class="menu__item"><a class="menu__link" href="usuarios.html">Usuarios</a></li>
+          <li class="menu__item"><a class="menu__link" href="mensajes.html">Mensajes enviados</a></li>
+          <li class="menu__item"><a class="menu__link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="showcase__frame showcase__frame--narrow"><header class="header">
+  <div class="header__inner">
+    <a href="index.html" class="header__logo">
+      <img src="img/fooddie.svg" alt="fooddie, ir al inicio" class="header__logo-img">
+    </a>
+    <div class="search header__search">
+      <input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones">
+    </div>
+    <div class="header__actions">
+      <button type="button" class="icon-button"><img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon"></button>
+      <button type="button" class="icon-button"><img src="img/icon-history.svg" alt="Historial" class="icon-button__icon"></button>
+      <button type="button" class="icon-button"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+      <button type="button" class="icon-button" aria-pressed="false"><img src="img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon"></button>
+    </div>
+    <div class="header__user">
+      <span class="header__welcome">Bienvenido, Pepe</span>
+      <a href="login-screen.html" class="header__session">Cerrar sesión</a>
+      <img src="img/profile-avatar.svg" alt="Foto de perfil" class="header__avatar">
+      <button type="button" class="icon-button icon-button--menu" aria-expanded="false" aria-controls="menu-demo-claro-estrecha">
+        <img src="img/burger.svg" alt="Menú" class="icon-button__icon">
+      </button>
+      <nav id="menu-demo-claro-estrecha" class="menu" aria-label="Menú principal (ejemplo, modo claro-estrecha)" hidden>
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link" href="index.html" aria-current="page">Inicio</a></li>
+          <li class="menu__item"><a class="menu__link" href="decidir-comida.html">Decidir comida</a></li>
+          <li class="menu__item"><a class="menu__link" href="organizar-pedido.html">Organizar pedido</a></li>
+          <li class="menu__item"><a class="menu__link" href="mis-colecciones.html">Mis colecciones</a></li>
+          <li class="menu__item"><a class="menu__link" href="usuarios.html">Usuarios</a></li>
+          <li class="menu__item"><a class="menu__link" href="mensajes.html">Mensajes enviados</a></li>
+          <li class="menu__item"><a class="menu__link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header></div>
+<figcaption class="showcase__label">Cabecera estrecha (container query, menos de 40rem)</figcaption>
+</figure>
+<div class="cluster">
+<figure class="showcase__specimen">
+<a href="login-screen.html" class="header__session" data-state="hover">Cerrar sesión</a>
+<figcaption class="showcase__label">header__session: hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<a href="login-screen.html" class="header__session" data-state="focus">Cerrar sesión</a>
+<figcaption class="showcase__label">header__session: foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<a href="index.html" class="header__logo" data-state="focus"><img src="img/fooddie.svg" alt="fooddie, ir al inicio" class="header__logo-img"></a>
+<figcaption class="showcase__label">header__logo: foco</figcaption>
+</figure>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="header, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<header class="header">
+  <div class="header__inner">
+    <a href="index.html" class="header__logo">
+      <img src="img/fooddie.svg" alt="fooddie, ir al inicio" class="header__logo-img">
+    </a>
+    <div class="search header__search">
+      <input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones">
+    </div>
+    <div class="header__actions">
+      <button type="button" class="icon-button"><img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon"></button>
+      <button type="button" class="icon-button"><img src="img/icon-history.svg" alt="Historial" class="icon-button__icon"></button>
+      <button type="button" class="icon-button"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+      <button type="button" class="icon-button" aria-pressed="false"><img src="img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon"></button>
+    </div>
+    <div class="header__user">
+      <span class="header__welcome">Bienvenido, Pepe</span>
+      <a href="login-screen.html" class="header__session">Cerrar sesión</a>
+      <img src="img/profile-avatar.svg" alt="Foto de perfil" class="header__avatar">
+      <button type="button" class="icon-button icon-button--menu" aria-expanded="false" aria-controls="menu-demo-oscuro">
+        <img src="img/burger.svg" alt="Menú" class="icon-button__icon">
+      </button>
+      <nav id="menu-demo-oscuro" class="menu" aria-label="Menú principal (ejemplo, modo oscuro)" hidden>
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link" href="index.html" aria-current="page">Inicio</a></li>
+          <li class="menu__item"><a class="menu__link" href="decidir-comida.html">Decidir comida</a></li>
+          <li class="menu__item"><a class="menu__link" href="organizar-pedido.html">Organizar pedido</a></li>
+          <li class="menu__item"><a class="menu__link" href="mis-colecciones.html">Mis colecciones</a></li>
+          <li class="menu__item"><a class="menu__link" href="usuarios.html">Usuarios</a></li>
+          <li class="menu__item"><a class="menu__link" href="mensajes.html">Mensajes enviados</a></li>
+          <li class="menu__item"><a class="menu__link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="showcase__frame showcase__frame--narrow"><header class="header">
+  <div class="header__inner">
+    <a href="index.html" class="header__logo">
+      <img src="img/fooddie.svg" alt="fooddie, ir al inicio" class="header__logo-img">
+    </a>
+    <div class="search header__search">
+      <input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones">
+    </div>
+    <div class="header__actions">
+      <button type="button" class="icon-button"><img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon"></button>
+      <button type="button" class="icon-button"><img src="img/icon-history.svg" alt="Historial" class="icon-button__icon"></button>
+      <button type="button" class="icon-button"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+      <button type="button" class="icon-button" aria-pressed="false"><img src="img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon"></button>
+    </div>
+    <div class="header__user">
+      <span class="header__welcome">Bienvenido, Pepe</span>
+      <a href="login-screen.html" class="header__session">Cerrar sesión</a>
+      <img src="img/profile-avatar.svg" alt="Foto de perfil" class="header__avatar">
+      <button type="button" class="icon-button icon-button--menu" aria-expanded="false" aria-controls="menu-demo-oscuro-estrecha">
+        <img src="img/burger.svg" alt="Menú" class="icon-button__icon">
+      </button>
+      <nav id="menu-demo-oscuro-estrecha" class="menu" aria-label="Menú principal (ejemplo, modo oscuro-estrecha)" hidden>
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link" href="index.html" aria-current="page">Inicio</a></li>
+          <li class="menu__item"><a class="menu__link" href="decidir-comida.html">Decidir comida</a></li>
+          <li class="menu__item"><a class="menu__link" href="organizar-pedido.html">Organizar pedido</a></li>
+          <li class="menu__item"><a class="menu__link" href="mis-colecciones.html">Mis colecciones</a></li>
+          <li class="menu__item"><a class="menu__link" href="usuarios.html">Usuarios</a></li>
+          <li class="menu__item"><a class="menu__link" href="mensajes.html">Mensajes enviados</a></li>
+          <li class="menu__item"><a class="menu__link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header></div>
+<figcaption class="showcase__label">Cabecera estrecha (container query, menos de 40rem)</figcaption>
+</figure>
+<div class="cluster">
+<figure class="showcase__specimen">
+<a href="login-screen.html" class="header__session" data-state="hover">Cerrar sesión</a>
+<figcaption class="showcase__label">header__session: hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<a href="login-screen.html" class="header__session" data-state="focus">Cerrar sesión</a>
+<figcaption class="showcase__label">header__session: foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<a href="index.html" class="header__logo" data-state="focus"><img src="img/fooddie.svg" alt="fooddie, ir al inicio" class="header__logo-img"></a>
+<figcaption class="showcase__label">header__logo: foco</figcaption>
+</figure>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-search">
+  <h2 id="c-search"><code>search</code></h2>
+  <p>Buscador en forma de píldora. Solo decide su aspecto; el ancho lo pone quien lo contiene (<code>header__search</code>).</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="search, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="cluster">
+<figure class="showcase__specimen">
+<div class="search"><input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones (Por defecto)"></div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="search"><input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones (Hover)" data-state="hover"></div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="search"><input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones (Foco)" data-state="focus"></div>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="search, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="cluster">
+<figure class="showcase__specimen">
+<div class="search"><input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones (Por defecto)"></div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="search"><input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones (Hover)" data-state="hover"></div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="search"><input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones (Foco)" data-state="focus"></div>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-icon-button">
+  <h2 id="c-icon-button"><code>icon-button</code></h2>
+  <p>Botón de icono de la cabecera. Variantes: <code>--menu</code> (abierto con <code>aria-expanded="true"</code>) y <code>--theme</code> (activado con <code>aria-pressed="true"</code>).</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="icon-button, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="cluster">
+<figure class="showcase__specimen">
+<button type="button" class="icon-button"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="icon-button" data-state="hover"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="icon-button" data-state="focus"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="icon-button" data-state="active"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+<figcaption class="showcase__label">Pulsado</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="icon-button icon-button--theme" aria-pressed="true"><img src="img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon"></button>
+<figcaption class="showcase__label">--theme activado</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="icon-button icon-button--menu" aria-expanded="true"><img src="img/burger.svg" alt="Menú" class="icon-button__icon"></button>
+<figcaption class="showcase__label">--menu abierto</figcaption>
+</figure>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="icon-button, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="cluster">
+<figure class="showcase__specimen">
+<button type="button" class="icon-button"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="icon-button" data-state="hover"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="icon-button" data-state="focus"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="icon-button" data-state="active"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+<figcaption class="showcase__label">Pulsado</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="icon-button icon-button--theme" aria-pressed="true"><img src="img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon"></button>
+<figcaption class="showcase__label">--theme activado</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="icon-button icon-button--menu" aria-expanded="true"><img src="img/burger.svg" alt="Menú" class="icon-button__icon"></button>
+<figcaption class="showcase__label">--menu abierto</figcaption>
+</figure>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-menu">
+  <h2 id="c-menu"><code>menu</code></h2>
+  <p>Menú desplegable de la cabecera (<code>menu__list</code>, <code>menu__item</code>, <code>menu__link</code>), abierto. El enlace de la página en la que estás lleva <code>aria-current="page"</code> (aquí, Inicio). Debajo, los estados de un enlace del menú.</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="menu, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="showcase__frame"><div class="header__user"><nav id="menu-demo-claro-abierto" class="menu" aria-label="Menú principal (ejemplo, modo claro-abierto)">
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link" href="index.html" aria-current="page">Inicio</a></li>
+          <li class="menu__item"><a class="menu__link" href="decidir-comida.html">Decidir comida</a></li>
+          <li class="menu__item"><a class="menu__link" href="organizar-pedido.html">Organizar pedido</a></li>
+          <li class="menu__item"><a class="menu__link" href="mis-colecciones.html">Mis colecciones</a></li>
+          <li class="menu__item"><a class="menu__link" href="usuarios.html">Usuarios</a></li>
+          <li class="menu__item"><a class="menu__link" href="mensajes.html">Mensajes enviados</a></li>
+          <li class="menu__item"><a class="menu__link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav></div></div>
+<figcaption class="showcase__label">Abierto</figcaption>
+</figure>
+<div class="cluster">
+<figure class="showcase__specimen">
+<ul class="menu__list"><li class="menu__item"><a class="menu__link" href="index.html">Inicio</a></li></ul>
+<figcaption class="showcase__label">menu__link: por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<ul class="menu__list"><li class="menu__item"><a class="menu__link" href="index.html" data-state="hover">Inicio</a></li></ul>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<ul class="menu__list"><li class="menu__item"><a class="menu__link" href="index.html" data-state="focus">Inicio</a></li></ul>
+<figcaption class="showcase__label">Foco (con teclado)</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<ul class="menu__list"><li class="menu__item"><a class="menu__link" href="index.html" aria-current="page">Inicio</a></li></ul>
+<figcaption class="showcase__label">Página actual (aria-current)</figcaption>
+</figure>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="menu, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="showcase__frame"><div class="header__user"><nav id="menu-demo-oscuro-abierto" class="menu" aria-label="Menú principal (ejemplo, modo oscuro-abierto)">
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link" href="index.html" aria-current="page">Inicio</a></li>
+          <li class="menu__item"><a class="menu__link" href="decidir-comida.html">Decidir comida</a></li>
+          <li class="menu__item"><a class="menu__link" href="organizar-pedido.html">Organizar pedido</a></li>
+          <li class="menu__item"><a class="menu__link" href="mis-colecciones.html">Mis colecciones</a></li>
+          <li class="menu__item"><a class="menu__link" href="usuarios.html">Usuarios</a></li>
+          <li class="menu__item"><a class="menu__link" href="mensajes.html">Mensajes enviados</a></li>
+          <li class="menu__item"><a class="menu__link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav></div></div>
+<figcaption class="showcase__label">Abierto</figcaption>
+</figure>
+<div class="cluster">
+<figure class="showcase__specimen">
+<ul class="menu__list"><li class="menu__item"><a class="menu__link" href="index.html">Inicio</a></li></ul>
+<figcaption class="showcase__label">menu__link: por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<ul class="menu__list"><li class="menu__item"><a class="menu__link" href="index.html" data-state="hover">Inicio</a></li></ul>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<ul class="menu__list"><li class="menu__item"><a class="menu__link" href="index.html" data-state="focus">Inicio</a></li></ul>
+<figcaption class="showcase__label">Foco (con teclado)</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<ul class="menu__list"><li class="menu__item"><a class="menu__link" href="index.html" aria-current="page">Inicio</a></li></ul>
+<figcaption class="showcase__label">Página actual (aria-current)</figcaption>
+</figure>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-footer">
+  <h2 id="c-footer"><code>footer</code></h2>
+  <p>Pie común (<code>footer__inner</code>, <code>footer__text</code>).</p>
+  <div class="stack">
+<section class="showcase stack" data-theme="light" aria-label="footer, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<footer class="footer">
+  <div class="footer__inner">
+    <p class="footer__text">Política de cookies</p>
+    <p class="footer__text">© 2026 Cádiz</p>
+  </div>
+</footer>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="footer, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<footer class="footer">
+  <div class="footer__inner">
+    <p class="footer__text">Política de cookies</p>
+    <p class="footer__text">© 2026 Cádiz</p>
+  </div>
+</footer>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-section">
+  <h2 id="c-section"><code>section</code></h2>
+  <p>Sección de pantalla: <code>section__title</code> (con <code>--left</code>), <code>section__subtitle</code>, <code>section__header</code> y <code>section__heading-group</code>.</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="section, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="section"><h3 class="section__title">Quizás te interese</h3></div>
+<figcaption class="showcase__label">section__title (centrado)</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="section"><h3 class="section__title section__title--left">Platos</h3></div>
+<figcaption class="showcase__label">section__title--left</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="section__header">
+  <div class="section__heading-group">
+    <h3 class="section__title section__title--left">Tus colecciones</h3>
+    <p class="section__subtitle">Guarda tus platos y sitios favoritos en colecciones.</p>
+  </div>
+  <button type="button" class="button button--secondary">Ayuda</button>
+</div>
+<figcaption class="showcase__label">section__header con section__heading-group y section__subtitle</figcaption>
+</figure>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="section, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="section"><h3 class="section__title">Quizás te interese</h3></div>
+<figcaption class="showcase__label">section__title (centrado)</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="section"><h3 class="section__title section__title--left">Platos</h3></div>
+<figcaption class="showcase__label">section__title--left</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="section__header">
+  <div class="section__heading-group">
+    <h3 class="section__title section__title--left">Tus colecciones</h3>
+    <p class="section__subtitle">Guarda tus platos y sitios favoritos en colecciones.</p>
+  </div>
+  <button type="button" class="button button--secondary">Ayuda</button>
+</div>
+<figcaption class="showcase__label">section__header con section__heading-group y section__subtitle</figcaption>
+</figure>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-food-card">
+  <h2 id="c-food-card"><code>food-card</code></h2>
+  <p>Tarjeta de plato o colección dentro de <code>card-grid</code>. No es interactiva: solo cambia en hover.</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="food-card, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="cluster cluster--start">
+<figure class="showcase__specimen">
+<div class="card-grid"><article class="food-card">
+  <img class="food-card__media" src="img/fotos/11.jpg" alt="" loading="lazy">
+  <div class="food-card__body">
+    <h3 class="food-card__title">Ramen Tonkotsu Especial</h3>
+    <p class="food-card__text">Caldo de cerdo a fuego lento con fideos artesanales.</p>
+  </div>
+</article></div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="card-grid"><article class="food-card" data-state="hover">
+  <img class="food-card__media" src="img/fotos/5.jpg" alt="" loading="lazy">
+  <div class="food-card__body">
+    <h3 class="food-card__title">Smash Burger Doble Bacon</h3>
+    <p class="food-card__text">Doble carne madurada, cheddar fundido y bacon crujiente.</p>
+  </div>
+</article></div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="food-card, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="cluster cluster--start">
+<figure class="showcase__specimen">
+<div class="card-grid"><article class="food-card">
+  <img class="food-card__media" src="img/fotos/11.jpg" alt="" loading="lazy">
+  <div class="food-card__body">
+    <h3 class="food-card__title">Ramen Tonkotsu Especial</h3>
+    <p class="food-card__text">Caldo de cerdo a fuego lento con fideos artesanales.</p>
+  </div>
+</article></div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="card-grid"><article class="food-card" data-state="hover">
+  <img class="food-card__media" src="img/fotos/5.jpg" alt="" loading="lazy">
+  <div class="food-card__body">
+    <h3 class="food-card__title">Smash Burger Doble Bacon</h3>
+    <p class="food-card__text">Doble carne madurada, cheddar fundido y bacon crujiente.</p>
+  </div>
+</article></div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-action-card">
+  <h2 id="c-action-card"><code>action-card</code></h2>
+  <p>Tarjeta de acción de la portada (enlace) dentro de <code>action-grid</code>.</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="action-card, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="cluster cluster--start">
+<figure class="showcase__specimen">
+<div class="action-grid"><a href="organizar-pedido.html" class="action-card">
+  <div class="action-card__media">
+    <img class="action-card__img" src="img/fotos/14.jpg" alt="">
+    <h3 class="action-card__title">ORGANIZAR<br>PEDIDO</h3>
+  </div>
+  <span class="action-card__caption">Repartid la cuenta sin hacer cuentas</span>
+</a></div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="action-grid"><a href="decidir-comida.html" class="action-card" data-state="hover">
+  <div class="action-card__media">
+    <img class="action-card__img" src="img/fotos/17.jpg" alt="">
+    <h3 class="action-card__title">DECIDIR<br>COMIDA</h3>
+  </div>
+  <span class="action-card__caption">Que el dado decida por el grupo</span>
+</a></div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="action-grid"><a href="mis-colecciones.html" class="action-card" data-state="focus">
+  <div class="action-card__media">
+    <img class="action-card__img" src="img/fotos/15.jpg" alt="">
+    <h3 class="action-card__title">MIS<br>COLECCIONES</h3>
+  </div>
+  <span class="action-card__caption">Tus platos y sitios favoritos</span>
+</a></div>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="action-grid"><a href="organizar-pedido.html" class="action-card" data-state="active">
+  <div class="action-card__media">
+    <img class="action-card__img" src="img/fotos/14.jpg" alt="">
+    <h3 class="action-card__title">ORGANIZAR<br>PEDIDO</h3>
+  </div>
+  <span class="action-card__caption">Repartid la cuenta sin hacer cuentas</span>
+</a></div>
+<figcaption class="showcase__label">Pulsado</figcaption>
+</figure>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="action-card, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="cluster cluster--start">
+<figure class="showcase__specimen">
+<div class="action-grid"><a href="organizar-pedido.html" class="action-card">
+  <div class="action-card__media">
+    <img class="action-card__img" src="img/fotos/14.jpg" alt="">
+    <h3 class="action-card__title">ORGANIZAR<br>PEDIDO</h3>
+  </div>
+  <span class="action-card__caption">Repartid la cuenta sin hacer cuentas</span>
+</a></div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="action-grid"><a href="decidir-comida.html" class="action-card" data-state="hover">
+  <div class="action-card__media">
+    <img class="action-card__img" src="img/fotos/17.jpg" alt="">
+    <h3 class="action-card__title">DECIDIR<br>COMIDA</h3>
+  </div>
+  <span class="action-card__caption">Que el dado decida por el grupo</span>
+</a></div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="action-grid"><a href="mis-colecciones.html" class="action-card" data-state="focus">
+  <div class="action-card__media">
+    <img class="action-card__img" src="img/fotos/15.jpg" alt="">
+    <h3 class="action-card__title">MIS<br>COLECCIONES</h3>
+  </div>
+  <span class="action-card__caption">Tus platos y sitios favoritos</span>
+</a></div>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="action-grid"><a href="organizar-pedido.html" class="action-card" data-state="active">
+  <div class="action-card__media">
+    <img class="action-card__img" src="img/fotos/14.jpg" alt="">
+    <h3 class="action-card__title">ORGANIZAR<br>PEDIDO</h3>
+  </div>
+  <span class="action-card__caption">Repartid la cuenta sin hacer cuentas</span>
+</a></div>
+<figcaption class="showcase__label">Pulsado</figcaption>
+</figure>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-add-button">
+  <h2 id="c-add-button"><code>add-button</code></h2>
+  <p>Botón redondo de añadir. Siempre va con su tamaño: <code>--large</code> (platos) o <code>--small</code> (comensales).</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="add-button, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="cluster">
+<figure class="showcase__specimen">
+<button type="button" class="add-button add-button--large" aria-label="Añadir plato"><img src="img/btn-add.svg" alt="" class="add-button__icon"></button>
+<figcaption class="showcase__label">--large</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="add-button add-button--small" aria-label="Añadir comensal"><img src="img/btn-add.svg" alt="" class="add-button__icon"></button>
+<figcaption class="showcase__label">--small</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="add-button add-button--large" data-state="hover" aria-label="Añadir plato"><img src="img/btn-add.svg" alt="" class="add-button__icon"></button>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="add-button add-button--large" data-state="focus" aria-label="Añadir plato"><img src="img/btn-add.svg" alt="" class="add-button__icon"></button>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="add-button add-button--large" data-state="active" aria-label="Añadir plato"><img src="img/btn-add.svg" alt="" class="add-button__icon"></button>
+<figcaption class="showcase__label">Pulsado</figcaption>
+</figure>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="add-button, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="cluster">
+<figure class="showcase__specimen">
+<button type="button" class="add-button add-button--large" aria-label="Añadir plato"><img src="img/btn-add.svg" alt="" class="add-button__icon"></button>
+<figcaption class="showcase__label">--large</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="add-button add-button--small" aria-label="Añadir comensal"><img src="img/btn-add.svg" alt="" class="add-button__icon"></button>
+<figcaption class="showcase__label">--small</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="add-button add-button--large" data-state="hover" aria-label="Añadir plato"><img src="img/btn-add.svg" alt="" class="add-button__icon"></button>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="add-button add-button--large" data-state="focus" aria-label="Añadir plato"><img src="img/btn-add.svg" alt="" class="add-button__icon"></button>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="add-button add-button--large" data-state="active" aria-label="Añadir plato"><img src="img/btn-add.svg" alt="" class="add-button__icon"></button>
+<figcaption class="showcase__label">Pulsado</figcaption>
+</figure>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-button">
+  <h2 id="c-button"><code>button</code></h2>
+  <p>Botón de texto. Sin modificador es el principal; variantes <code>--secondary</code> (Ayuda) y <code>--small</code> (Añadir del selector de platos, que se desactiva cuando no se puede añadir).</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="button, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="cluster">
+<figure class="showcase__specimen">
+<button type="button" class="button">Acceder</button>
+<figcaption class="showcase__label">Principal: por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button" data-state="hover">Acceder</button>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button" data-state="focus">Acceder</button>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button" data-state="active">Acceder</button>
+<figcaption class="showcase__label">Pulsado</figcaption>
+</figure>
+</div>
+<div class="cluster">
+<figure class="showcase__specimen">
+<button type="button" class="button button--secondary">Ayuda</button>
+<figcaption class="showcase__label">--secondary: por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button button--secondary" data-state="hover">Ayuda</button>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button button--secondary" data-state="focus">Ayuda</button>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button button--secondary" data-state="active">Ayuda</button>
+<figcaption class="showcase__label">Pulsado</figcaption>
+</figure>
+</div>
+<div class="cluster">
+<figure class="showcase__specimen">
+<button type="button" class="button button--small">Añadir</button>
+<figcaption class="showcase__label">--small</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button button--small" disabled>Añadir</button>
+<figcaption class="showcase__label">--small desactivado (plato que ya no se puede añadir)</figcaption>
+</figure>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="button, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="cluster">
+<figure class="showcase__specimen">
+<button type="button" class="button">Acceder</button>
+<figcaption class="showcase__label">Principal: por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button" data-state="hover">Acceder</button>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button" data-state="focus">Acceder</button>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button" data-state="active">Acceder</button>
+<figcaption class="showcase__label">Pulsado</figcaption>
+</figure>
+</div>
+<div class="cluster">
+<figure class="showcase__specimen">
+<button type="button" class="button button--secondary">Ayuda</button>
+<figcaption class="showcase__label">--secondary: por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button button--secondary" data-state="hover">Ayuda</button>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button button--secondary" data-state="focus">Ayuda</button>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button button--secondary" data-state="active">Ayuda</button>
+<figcaption class="showcase__label">Pulsado</figcaption>
+</figure>
+</div>
+<div class="cluster">
+<figure class="showcase__specimen">
+<button type="button" class="button button--small">Añadir</button>
+<figcaption class="showcase__label">--small</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button button--small" disabled>Añadir</button>
+<figcaption class="showcase__label">--small desactivado (plato que ya no se puede añadir)</figcaption>
+</figure>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-field">
+  <h2 id="c-field"><code>field</code></h2>
+  <p>Campo de formulario: <code>field__label</code> y <code>field__input</code> (también en <code>&lt;select&gt;</code>). El error se marca con <code>aria-invalid="true"</code> y el mensaje va en <code>form__error</code>.</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="field, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="cluster cluster--start">
+<figure class="showcase__specimen">
+<div class="field">
+  <label for="campo-normal-claro" class="field__label">Buscar plato</label>
+  <input type="search" id="campo-normal-claro" class="field__input" placeholder="Nombre, sitio, etiqueta...">
+</div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="field">
+  <label for="campo-hover-claro" class="field__label">Buscar plato</label>
+  <input type="search" id="campo-hover-claro" class="field__input" placeholder="Nombre, sitio, etiqueta..." data-state="hover">
+</div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="field">
+  <label for="campo-foco-claro" class="field__label">Buscar plato</label>
+  <input type="search" id="campo-foco-claro" class="field__input" placeholder="Nombre, sitio, etiqueta..." data-state="focus">
+</div>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="field">
+  <label for="campo-error-claro" class="field__label">Buscar plato</label>
+  <input type="search" id="campo-error-claro" class="field__input" placeholder="Nombre, sitio, etiqueta..." aria-invalid="true" aria-describedby="error-campo-error-claro">
+  <span id="error-campo-error-claro" class="form__error">Escribe al menos 3 letras.</span>
+</div>
+<figcaption class="showcase__label">Error</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="field">
+  <label for="campo-select-claro" class="field__label">Tipo</label>
+  <select id="campo-select-claro" class="field__input"><option value="">Todos los tipos</option><option value="italiana">Italiana</option></select>
+</div>
+<figcaption class="showcase__label">Desplegable</figcaption>
+</figure>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="field, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="cluster cluster--start">
+<figure class="showcase__specimen">
+<div class="field">
+  <label for="campo-normal-oscuro" class="field__label">Buscar plato</label>
+  <input type="search" id="campo-normal-oscuro" class="field__input" placeholder="Nombre, sitio, etiqueta...">
+</div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="field">
+  <label for="campo-hover-oscuro" class="field__label">Buscar plato</label>
+  <input type="search" id="campo-hover-oscuro" class="field__input" placeholder="Nombre, sitio, etiqueta..." data-state="hover">
+</div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="field">
+  <label for="campo-foco-oscuro" class="field__label">Buscar plato</label>
+  <input type="search" id="campo-foco-oscuro" class="field__input" placeholder="Nombre, sitio, etiqueta..." data-state="focus">
+</div>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="field">
+  <label for="campo-error-oscuro" class="field__label">Buscar plato</label>
+  <input type="search" id="campo-error-oscuro" class="field__input" placeholder="Nombre, sitio, etiqueta..." aria-invalid="true" aria-describedby="error-campo-error-oscuro">
+  <span id="error-campo-error-oscuro" class="form__error">Escribe al menos 3 letras.</span>
+</div>
+<figcaption class="showcase__label">Error</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="field">
+  <label for="campo-select-oscuro" class="field__label">Tipo</label>
+  <select id="campo-select-oscuro" class="field__input"><option value="">Todos los tipos</option><option value="italiana">Italiana</option></select>
+</div>
+<figcaption class="showcase__label">Desplegable</figcaption>
+</figure>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-field-pill">
+  <h2 id="c-field-pill"><code>field--pill</code></h2>
+  <p>Variante píldora de <code>field</code> (login y registro): <code>field__control</code>, <code>field__icon</code> con <code>--user</code>, <code>--email</code>, <code>--lock</code>, <code>--repeat</code> y <code>--calendar</code>, <code>field__input--pill</code>, <code>field--wide</code> y <code>field__checkbox</code>.</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="field--pill, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<form class="form form--two-columns" action="#" aria-label="Ejemplo de campos píldora (modo claro)">
+  <div class="field field--pill">
+    <label for="pill-usuario-claro" class="field__label">Nombre de usuario</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--user" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="text" id="pill-usuario-claro" placeholder="¿Cómo te llamamos?">
+    </div>
+  </div>
+  <div class="field field--pill">
+    <label for="pill-email-claro" class="field__label">Correo electrónico</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--email" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="email" id="pill-email-claro" value="pepe@correo" aria-invalid="true" aria-describedby="error-pill-email-claro">
+    </div>
+    <span id="error-pill-email-claro" class="form__error">El correo no tiene un formato válido.</span>
+  </div>
+  <div class="field field--pill">
+    <label for="pill-password-claro" class="field__label">Contraseña (hover)</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--lock" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="password" id="pill-password-claro" placeholder="Crea una contraseña" data-state="hover">
+    </div>
+  </div>
+  <div class="field field--pill">
+    <label for="pill-repetir-claro" class="field__label">Repetir contraseña (foco)</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--repeat" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="password" id="pill-repetir-claro" placeholder="Escríbela otra vez" data-state="focus">
+    </div>
+  </div>
+  <div class="field field--pill field--wide">
+    <label for="pill-fecha-claro" class="field__label">Fecha de nacimiento (field--wide)</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--calendar" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="date" id="pill-fecha-claro">
+    </div>
+  </div>
+  <div class="field field--wide">
+    <div class="field__checkbox">
+      <input type="checkbox" id="alergias-claro" name="alergias">
+      <label for="alergias-claro">Tengo alergias o intolerancias</label>
+    </div>
+  </div>
+</form>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="field--pill, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<form class="form form--two-columns" action="#" aria-label="Ejemplo de campos píldora (modo oscuro)">
+  <div class="field field--pill">
+    <label for="pill-usuario-oscuro" class="field__label">Nombre de usuario</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--user" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="text" id="pill-usuario-oscuro" placeholder="¿Cómo te llamamos?">
+    </div>
+  </div>
+  <div class="field field--pill">
+    <label for="pill-email-oscuro" class="field__label">Correo electrónico</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--email" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="email" id="pill-email-oscuro" value="pepe@correo" aria-invalid="true" aria-describedby="error-pill-email-oscuro">
+    </div>
+    <span id="error-pill-email-oscuro" class="form__error">El correo no tiene un formato válido.</span>
+  </div>
+  <div class="field field--pill">
+    <label for="pill-password-oscuro" class="field__label">Contraseña (hover)</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--lock" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="password" id="pill-password-oscuro" placeholder="Crea una contraseña" data-state="hover">
+    </div>
+  </div>
+  <div class="field field--pill">
+    <label for="pill-repetir-oscuro" class="field__label">Repetir contraseña (foco)</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--repeat" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="password" id="pill-repetir-oscuro" placeholder="Escríbela otra vez" data-state="focus">
+    </div>
+  </div>
+  <div class="field field--pill field--wide">
+    <label for="pill-fecha-oscuro" class="field__label">Fecha de nacimiento (field--wide)</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--calendar" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="date" id="pill-fecha-oscuro">
+    </div>
+  </div>
+  <div class="field field--wide">
+    <div class="field__checkbox">
+      <input type="checkbox" id="alergias-oscuro" name="alergias">
+      <label for="alergias-oscuro">Tengo alergias o intolerancias</label>
+    </div>
+  </div>
+</form>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-form">
+  <h2 id="c-form"><code>form</code></h2>
+  <p>Formulario: <code>form--two-columns</code>, <code>form__error</code>, <code>form__status</code> y <code>form__submit</code>.</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="form, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<form class="form form--two-columns" action="#" aria-label="Ejemplo de formulario (modo claro)">
+  <div class="field field--pill">
+    <label for="pill-f-usuario-claro" class="field__label">Nombre de usuario</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--user" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="text" id="pill-f-usuario-claro" placeholder="¿Cómo te llamamos?">
+    </div>
+  </div>
+  <div class="field field--pill">
+    <label for="pill-f-email-claro" class="field__label">Correo electrónico</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--email" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="email" id="pill-f-email-claro" value="pepe@correo" aria-invalid="true" aria-describedby="error-pill-f-email-claro">
+    </div>
+    <span id="error-pill-f-email-claro" class="form__error">El correo no tiene un formato válido.</span>
+  </div>
+  <button type="button" class="button form__submit">Crear cuenta</button>
+  <p class="form__status" role="status">Cuenta creada. Ya puedes iniciar sesión.</p>
+</form>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="form, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<form class="form form--two-columns" action="#" aria-label="Ejemplo de formulario (modo oscuro)">
+  <div class="field field--pill">
+    <label for="pill-f-usuario-oscuro" class="field__label">Nombre de usuario</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--user" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="text" id="pill-f-usuario-oscuro" placeholder="¿Cómo te llamamos?">
+    </div>
+  </div>
+  <div class="field field--pill">
+    <label for="pill-f-email-oscuro" class="field__label">Correo electrónico</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--email" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="email" id="pill-f-email-oscuro" value="pepe@correo" aria-invalid="true" aria-describedby="error-pill-f-email-oscuro">
+    </div>
+    <span id="error-pill-f-email-oscuro" class="form__error">El correo no tiene un formato válido.</span>
+  </div>
+  <button type="button" class="button form__submit">Crear cuenta</button>
+  <p class="form__status" role="status">Cuenta creada. Ya puedes iniciar sesión.</p>
+</form>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-filter-bar">
+  <h2 id="c-filter-bar"><code>filter-bar</code></h2>
+  <p>Barra de filtros del pedido: agrupa varios <code>field</code>.</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="filter-bar, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="filter-bar" role="search" aria-label="Filtrar platos (modo claro)">
+  <div class="field">
+  <label for="campo-fb-buscar-claro" class="field__label">Buscar plato</label>
+  <input type="search" id="campo-fb-buscar-claro" class="field__input" placeholder="Nombre, sitio, etiqueta...">
+</div>
+  <div class="field">
+  <label for="campo-fb-tipo-claro" class="field__label">Tipo</label>
+  <select id="campo-fb-tipo-claro" class="field__input"><option value="">Todos los tipos</option><option value="italiana">Italiana</option></select>
+</div>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="filter-bar, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="filter-bar" role="search" aria-label="Filtrar platos (modo oscuro)">
+  <div class="field">
+  <label for="campo-fb-buscar-oscuro" class="field__label">Buscar plato</label>
+  <input type="search" id="campo-fb-buscar-oscuro" class="field__input" placeholder="Nombre, sitio, etiqueta...">
+</div>
+  <div class="field">
+  <label for="campo-fb-tipo-oscuro" class="field__label">Tipo</label>
+  <select id="campo-fb-tipo-oscuro" class="field__input"><option value="">Todos los tipos</option><option value="italiana">Italiana</option></select>
+</div>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-filter">
+  <h2 id="c-filter"><code>filter</code></h2>
+  <p>Filtro en línea de Mis colecciones (<code>filter__label</code>, <code>filter__input</code>).</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="filter, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="cluster">
+<figure class="showcase__specimen">
+<div class="filter">
+  <label for="filtro-normal-claro" class="filter__label">Añadir filtro:</label>
+  <input type="search" id="filtro-normal-claro" class="filter__input" placeholder="Buscar...">
+</div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="filter">
+  <label for="filtro-hover-claro" class="filter__label">Añadir filtro:</label>
+  <input type="search" id="filtro-hover-claro" class="filter__input" placeholder="Buscar..." data-state="hover">
+</div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="filter">
+  <label for="filtro-focus-claro" class="filter__label">Añadir filtro:</label>
+  <input type="search" id="filtro-focus-claro" class="filter__input" placeholder="Buscar..." data-state="focus">
+</div>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="filter, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="cluster">
+<figure class="showcase__specimen">
+<div class="filter">
+  <label for="filtro-normal-oscuro" class="filter__label">Añadir filtro:</label>
+  <input type="search" id="filtro-normal-oscuro" class="filter__input" placeholder="Buscar...">
+</div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="filter">
+  <label for="filtro-hover-oscuro" class="filter__label">Añadir filtro:</label>
+  <input type="search" id="filtro-hover-oscuro" class="filter__input" placeholder="Buscar..." data-state="hover">
+</div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="filter">
+  <label for="filtro-focus-oscuro" class="filter__label">Añadir filtro:</label>
+  <input type="search" id="filtro-focus-oscuro" class="filter__input" placeholder="Buscar..." data-state="focus">
+</div>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-chip">
+  <h2 id="c-chip"><code>chip y chip-list</code></h2>
+  <p>Etiqueta (<code>chip</code>) y lista de etiquetas (<code>chip-list</code>).</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="chip y chip-list, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<figure class="showcase__specimen">
+<ul class="chip-list" aria-label="Filtros activos">
+  <li class="chip">#compartir</li>
+  <li class="chip">#pizza</li>
+  <li class="chip">#picante</li>
+</ul>
+<figcaption class="showcase__label">chip-list con tres chip</figcaption>
+</figure>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="chip y chip-list, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<figure class="showcase__specimen">
+<ul class="chip-list" aria-label="Filtros activos">
+  <li class="chip">#compartir</li>
+  <li class="chip">#pizza</li>
+  <li class="chip">#picante</li>
+</ul>
+<figcaption class="showcase__label">chip-list con tres chip</figcaption>
+</figure>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-status">
+  <h2 id="c-status"><code>status y help-panel</code></h2>
+  <p>Mensaje de estado (<code>status</code>, se oculta vacío) y panel de ayuda (<code>help-panel</code>).</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="status y help-panel, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<figure class="showcase__specimen">
+<p class="status" role="status">Plato añadido al pedido.</p>
+<figcaption class="showcase__label">status</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<pre class="help-panel">Pulsa + para añadir un plato al pedido.
+Usa los filtros para buscar por nombre o tipo.</pre>
+<figcaption class="showcase__label">help-panel</figcaption>
+</figure>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="status y help-panel, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<figure class="showcase__specimen">
+<p class="status" role="status">Plato añadido al pedido.</p>
+<figcaption class="showcase__label">status</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<pre class="help-panel">Pulsa + para añadir un plato al pedido.
+Usa los filtros para buscar por nombre o tipo.</pre>
+<figcaption class="showcase__label">help-panel</figcaption>
+</figure>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-order-card">
+  <h2 id="c-order-card"><code>order-card</code></h2>
+  <p>Tarjeta de plato del pedido dentro de <code>order-grid</code> (la misma que crea <code>js/ui.js</code>). Partes: <code>__media</code>, <code>__img</code>, <code>__body</code>, <code>__title</code>, <code>__meta</code>, <code>__toggle</code> y <code>__quantity</code>.</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="order-card, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="order-grid"><article class="order-card">
+  <div class="order-card__media">
+    <img class="order-card__img" src="img/fotos/11.jpg" alt="" loading="lazy">
+  </div>
+  <div class="order-card__body">
+    <h3 class="order-card__title">Ramen Tonkotsu Especial</h3>
+    <p class="order-card__meta">Japonesa · Ramen Ramon</p>
+    <p class="order-card__meta">Para: Grupo</p>
+    <button type="button" class="order-card__toggle">Mostrar más</button>
+  </div>
+  <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x1</p>
+</article></div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="order-grid"><article class="order-card" data-state="hover">
+  <div class="order-card__media">
+    <img class="order-card__img" src="img/fotos/7.jpg" alt="" loading="lazy">
+  </div>
+  <div class="order-card__body">
+    <h3 class="order-card__title">Pizza Trufa y Champiñones</h3>
+    <p class="order-card__meta">Italiana · La Trattoria</p>
+    <p class="order-card__meta">Para: User 1</p>
+    <button type="button" class="order-card__toggle">Mostrar más</button>
+  </div>
+  <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x2</p>
+</article></div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<div class="cluster cluster--start">
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="order-grid"><article class="order-card">
+  <div class="order-card__media">
+    <img class="order-card__img" src="img/fotos/6.jpg" alt="" loading="lazy">
+  </div>
+  <div class="order-card__body">
+    <h3 class="order-card__title">Tacos al Pastor</h3>
+    <p class="order-card__meta">Mexicana · Cantina Norte</p>
+    <p class="order-card__meta">Para: User 2</p>
+    <button type="button" class="order-card__toggle" data-state="hover">Mostrar más</button>
+  </div>
+  <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x1</p>
+</article></div>
+<figcaption class="showcase__label">order-card__toggle: hover</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="order-grid"><article class="order-card">
+  <div class="order-card__media">
+    <img class="order-card__img" src="img/fotos/3.jpg" alt="" loading="lazy">
+  </div>
+  <div class="order-card__body">
+    <h3 class="order-card__title">Poke Bowl de Salmón</h3>
+    <p class="order-card__meta">Hawaiana · Aloha Bowl</p>
+    <p class="order-card__meta">Para: User 3</p>
+    <button type="button" class="order-card__toggle" data-state="focus">Mostrar más</button>
+  </div>
+  <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x1</p>
+</article></div>
+<figcaption class="showcase__label">order-card__toggle: foco</figcaption>
+</figure>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="order-card, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="order-grid"><article class="order-card">
+  <div class="order-card__media">
+    <img class="order-card__img" src="img/fotos/11.jpg" alt="" loading="lazy">
+  </div>
+  <div class="order-card__body">
+    <h3 class="order-card__title">Ramen Tonkotsu Especial</h3>
+    <p class="order-card__meta">Japonesa · Ramen Ramon</p>
+    <p class="order-card__meta">Para: Grupo</p>
+    <button type="button" class="order-card__toggle">Mostrar más</button>
+  </div>
+  <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x1</p>
+</article></div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="order-grid"><article class="order-card" data-state="hover">
+  <div class="order-card__media">
+    <img class="order-card__img" src="img/fotos/7.jpg" alt="" loading="lazy">
+  </div>
+  <div class="order-card__body">
+    <h3 class="order-card__title">Pizza Trufa y Champiñones</h3>
+    <p class="order-card__meta">Italiana · La Trattoria</p>
+    <p class="order-card__meta">Para: User 1</p>
+    <button type="button" class="order-card__toggle">Mostrar más</button>
+  </div>
+  <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x2</p>
+</article></div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<div class="cluster cluster--start">
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="order-grid"><article class="order-card">
+  <div class="order-card__media">
+    <img class="order-card__img" src="img/fotos/6.jpg" alt="" loading="lazy">
+  </div>
+  <div class="order-card__body">
+    <h3 class="order-card__title">Tacos al Pastor</h3>
+    <p class="order-card__meta">Mexicana · Cantina Norte</p>
+    <p class="order-card__meta">Para: User 2</p>
+    <button type="button" class="order-card__toggle" data-state="hover">Mostrar más</button>
+  </div>
+  <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x1</p>
+</article></div>
+<figcaption class="showcase__label">order-card__toggle: hover</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="order-grid"><article class="order-card">
+  <div class="order-card__media">
+    <img class="order-card__img" src="img/fotos/3.jpg" alt="" loading="lazy">
+  </div>
+  <div class="order-card__body">
+    <h3 class="order-card__title">Poke Bowl de Salmón</h3>
+    <p class="order-card__meta">Hawaiana · Aloha Bowl</p>
+    <p class="order-card__meta">Para: User 3</p>
+    <button type="button" class="order-card__toggle" data-state="focus">Mostrar más</button>
+  </div>
+  <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x1</p>
+</article></div>
+<figcaption class="showcase__label">order-card__toggle: foco</figcaption>
+</figure>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-dish-selector">
+  <h2 id="c-dish-selector"><code>dish-selector</code></h2>
+  <p>Lista de platos para añadir al pedido (la que crea <code>js/ui.js</code>): <code>__list</code>, <code>__item</code> y <code>__name</code>.</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="dish-selector, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="dish-selector">
+  <ul class="dish-selector__list">
+    <li class="dish-selector__item"><span class="dish-selector__name">Ramen Tonkotsu Especial</span><button type="button" class="button button--small">Añadir</button></li>
+    <li class="dish-selector__item"><span class="dish-selector__name">Pizza Trufa y Champiñones</span><button type="button" class="button button--small" data-state="hover">Añadir</button></li>
+    <li class="dish-selector__item"><span class="dish-selector__name">Tacos al Pastor</span><button type="button" class="button button--small" disabled>Añadir</button></li>
+  </ul>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="dish-selector, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="dish-selector">
+  <ul class="dish-selector__list">
+    <li class="dish-selector__item"><span class="dish-selector__name">Ramen Tonkotsu Especial</span><button type="button" class="button button--small">Añadir</button></li>
+    <li class="dish-selector__item"><span class="dish-selector__name">Pizza Trufa y Champiñones</span><button type="button" class="button button--small" data-state="hover">Añadir</button></li>
+    <li class="dish-selector__item"><span class="dish-selector__name">Tacos al Pastor</span><button type="button" class="button button--small" disabled>Añadir</button></li>
+  </ul>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-diners">
+  <h2 id="c-diners"><code>diners y diner</code></h2>
+  <p>Columna de comensales: <code>diners</code> (<code>__list</code>, <code>__code</code>) y cada <code>diner</code> (<code>__data</code>, <code>__name</code>, <code>__lines</code>, <code>__remove</code>).</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="diners y diner, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="diners">
+  <div class="diner">
+    <div class="diner__data">
+      <h3 class="diner__name">Grupo</h3>
+      <ul class="diner__lines">
+        <li>Platos: 3</li>
+        <li>Precio total: 41,10 €</li>
+        <li>Precio por persona: 13,70 €</li>
+      </ul>
+    </div>
+  </div>
+  <ul class="diners__list">
+  <li class="diner">
+    <div class="diner__data">
+      <h3 class="diner__name">User 1</h3>
+      <ul class="diner__lines">
+        <li>Platos: 2</li>
+        <li>Precio individual: 12,50 €</li>
+        <li>Precio + grupo: 18,20 €</li>
+      </ul>
+    </div>
+    <button type="button" class="diner__remove" aria-label="Quitar a User 1 del pedido">✕</button>
+  </li>
+  <li class="diner">
+    <div class="diner__data">
+      <h3 class="diner__name">User 2 (hover en ✕)</h3>
+      <ul class="diner__lines">
+        <li>Platos: 2</li>
+        <li>Precio individual: 12,50 €</li>
+        <li>Precio + grupo: 18,20 €</li>
+      </ul>
+    </div>
+    <button type="button" class="diner__remove" data-state="hover" aria-label="Quitar a User 2 (hover en ✕) del pedido">✕</button>
+  </li>
+  <li class="diner">
+    <div class="diner__data">
+      <h3 class="diner__name">User 3 (foco en ✕)</h3>
+      <ul class="diner__lines">
+        <li>Platos: 2</li>
+        <li>Precio individual: 12,50 €</li>
+        <li>Precio + grupo: 18,20 €</li>
+      </ul>
+    </div>
+    <button type="button" class="diner__remove" data-state="focus" aria-label="Quitar a User 3 (foco en ✕) del pedido">✕</button>
+  </li>
+  </ul>
+  <button type="button" class="add-button add-button--small" aria-label="Añadir comensal"><img src="img/btn-add.svg" alt="" class="add-button__icon"></button>
+  <p class="diners__code">Código grupo: <strong>asd123?!</strong></p>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="diners y diner, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="diners">
+  <div class="diner">
+    <div class="diner__data">
+      <h3 class="diner__name">Grupo</h3>
+      <ul class="diner__lines">
+        <li>Platos: 3</li>
+        <li>Precio total: 41,10 €</li>
+        <li>Precio por persona: 13,70 €</li>
+      </ul>
+    </div>
+  </div>
+  <ul class="diners__list">
+  <li class="diner">
+    <div class="diner__data">
+      <h3 class="diner__name">User 1</h3>
+      <ul class="diner__lines">
+        <li>Platos: 2</li>
+        <li>Precio individual: 12,50 €</li>
+        <li>Precio + grupo: 18,20 €</li>
+      </ul>
+    </div>
+    <button type="button" class="diner__remove" aria-label="Quitar a User 1 del pedido">✕</button>
+  </li>
+  <li class="diner">
+    <div class="diner__data">
+      <h3 class="diner__name">User 2 (hover en ✕)</h3>
+      <ul class="diner__lines">
+        <li>Platos: 2</li>
+        <li>Precio individual: 12,50 €</li>
+        <li>Precio + grupo: 18,20 €</li>
+      </ul>
+    </div>
+    <button type="button" class="diner__remove" data-state="hover" aria-label="Quitar a User 2 (hover en ✕) del pedido">✕</button>
+  </li>
+  <li class="diner">
+    <div class="diner__data">
+      <h3 class="diner__name">User 3 (foco en ✕)</h3>
+      <ul class="diner__lines">
+        <li>Platos: 2</li>
+        <li>Precio individual: 12,50 €</li>
+        <li>Precio + grupo: 18,20 €</li>
+      </ul>
+    </div>
+    <button type="button" class="diner__remove" data-state="focus" aria-label="Quitar a User 3 (foco en ✕) del pedido">✕</button>
+  </li>
+  </ul>
+  <button type="button" class="add-button add-button--small" aria-label="Añadir comensal"><img src="img/btn-add.svg" alt="" class="add-button__icon"></button>
+  <p class="diners__code">Código grupo: <strong>asd123?!</strong></p>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-dish-detail">
+  <h2 id="c-dish-detail"><code>modal y dish-detail</code></h2>
+  <p>Ficha del plato que abre <code>js/ui.js</code> en Organizar pedido: el diálogo <code>dish-detail</code> (<code>__close</code>, <code>__img</code>, <code>__title</code>, <code>__meta</code>, <code>__price</code>, <code>__text</code>, <code>__tags</code>). En la aplicación va dentro de <code>modal</code>, el velo oscuro que tapa toda la pantalla (<code>position: fixed</code>); aquí se enseña la ficha sola para que no tape la página. El botón cerrar se enseña en hover y con foco.</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="modal y dish-detail, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="dish-detail" role="group" aria-labelledby="ficha-claro-1">
+  <button type="button" class="dish-detail__close" data-state="hover" aria-label="Cerrar ficha del plato (ejemplo)">×</button>
+  <img class="dish-detail__img" src="img/fotos/7.jpg" alt="">
+  <h3 id="ficha-claro-1" class="dish-detail__title">Pizza Trufa y Champiñones</h3>
+  <p class="dish-detail__meta">La Trattoria · Italiana</p>
+  <p class="dish-detail__price">Precio: 14.50 €</p>
+  <p class="dish-detail__text">Masa fermentada 48 horas con mozzarella, crema de trufa y portobello.</p>
+  <div class="dish-detail__tags"><span class="chip">#pizza</span><span class="chip">#trufa</span></div>
+</div>
+<figcaption class="showcase__label">dish-detail, con __close en hover</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="dish-detail" role="group" aria-labelledby="ficha-claro-2">
+  <button type="button" class="dish-detail__close" data-state="focus" aria-label="Cerrar ficha del plato (ejemplo)">×</button>
+  <img class="dish-detail__img" src="img/fotos/7.jpg" alt="">
+  <h3 id="ficha-claro-2" class="dish-detail__title">Pizza Trufa y Champiñones</h3>
+  <p class="dish-detail__meta">La Trattoria · Italiana</p>
+  <p class="dish-detail__price">Precio: 14.50 €</p>
+  <p class="dish-detail__text">Masa fermentada 48 horas con mozzarella, crema de trufa y portobello.</p>
+  <div class="dish-detail__tags"><span class="chip">#pizza</span><span class="chip">#trufa</span></div>
+</div>
+<figcaption class="showcase__label">__close con foco</figcaption>
+</figure>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="modal y dish-detail, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="dish-detail" role="group" aria-labelledby="ficha-oscuro-1">
+  <button type="button" class="dish-detail__close" data-state="hover" aria-label="Cerrar ficha del plato (ejemplo)">×</button>
+  <img class="dish-detail__img" src="img/fotos/7.jpg" alt="">
+  <h3 id="ficha-oscuro-1" class="dish-detail__title">Pizza Trufa y Champiñones</h3>
+  <p class="dish-detail__meta">La Trattoria · Italiana</p>
+  <p class="dish-detail__price">Precio: 14.50 €</p>
+  <p class="dish-detail__text">Masa fermentada 48 horas con mozzarella, crema de trufa y portobello.</p>
+  <div class="dish-detail__tags"><span class="chip">#pizza</span><span class="chip">#trufa</span></div>
+</div>
+<figcaption class="showcase__label">dish-detail, con __close en hover</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="dish-detail" role="group" aria-labelledby="ficha-oscuro-2">
+  <button type="button" class="dish-detail__close" data-state="focus" aria-label="Cerrar ficha del plato (ejemplo)">×</button>
+  <img class="dish-detail__img" src="img/fotos/7.jpg" alt="">
+  <h3 id="ficha-oscuro-2" class="dish-detail__title">Pizza Trufa y Champiñones</h3>
+  <p class="dish-detail__meta">La Trattoria · Italiana</p>
+  <p class="dish-detail__price">Precio: 14.50 €</p>
+  <p class="dish-detail__text">Masa fermentada 48 horas con mozzarella, crema de trufa y portobello.</p>
+  <div class="dish-detail__tags"><span class="chip">#pizza</span><span class="chip">#trufa</span></div>
+</div>
+<figcaption class="showcase__label">__close con foco</figcaption>
+</figure>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-collection-card">
+  <h2 id="c-collection-card"><code>collection-card y add-card</code></h2>
+  <p>Tarjeta de colección (<code>__img</code>, <code>__title</code>, <code>__tags</code>, <code>__link</code>) y tarjeta de crear colección (<code>add-card</code>) dentro de <code>collection-grid</code>.</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="collection-card y add-card, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="cluster cluster--start">
+<figure class="showcase__specimen">
+<div class="collection-grid"><article class="collection-card">
+  <img class="collection-card__img" src="img/fotos/5.jpg" alt="" loading="lazy">
+  <h3 class="collection-card__title">Hamburguesas</h3>
+  <p class="collection-card__tags">#hamburguesa #rápida</p>
+  <a href="mis-colecciones.html" class="collection-card__link" aria-label="Ver más de Hamburguesas">Ver más</a>
+</article></div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="collection-grid"><article class="collection-card" data-state="hover">
+  <img class="collection-card__img" src="img/fotos/13.jpg" alt="" loading="lazy">
+  <h3 class="collection-card__title">Noches de pizza</h3>
+  <p class="collection-card__tags">#pizza #compartir</p>
+  <a href="mis-colecciones.html" class="collection-card__link" aria-label="Ver más de Noches de pizza">Ver más</a>
+</article></div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="collection-grid"><article class="collection-card">
+  <img class="collection-card__img" src="img/fotos/7.jpg" alt="" loading="lazy">
+  <h3 class="collection-card__title">Italiano</h3>
+  <p class="collection-card__tags">#pasta #trufa</p>
+  <a href="mis-colecciones.html" class="collection-card__link" data-state="focus" aria-label="Ver más de Italiano">Ver más</a>
+</article></div>
+<figcaption class="showcase__label">__link: foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="collection-grid"><article class="collection-card">
+  <img class="collection-card__img" src="img/fotos/16.jpg" alt="" loading="lazy">
+  <h3 class="collection-card__title">Para picar</h3>
+  <p class="collection-card__tags">#entrante #picante</p>
+  <a href="mis-colecciones.html" class="collection-card__link" data-state="active" aria-label="Ver más de Para picar">Ver más</a>
+</article></div>
+<figcaption class="showcase__label">__link: pulsado</figcaption>
+</figure>
+</div>
+<div class="cluster cluster--start">
+<figure class="showcase__specimen">
+<div class="collection-grid"><button type="button" class="add-card" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<figcaption class="showcase__label">add-card: por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="collection-grid"><button type="button" class="add-card" data-state="hover" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="collection-grid"><button type="button" class="add-card" data-state="focus" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="collection-grid"><button type="button" class="add-card" data-state="active" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<figcaption class="showcase__label">Pulsado</figcaption>
+</figure>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="collection-card y add-card, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="cluster cluster--start">
+<figure class="showcase__specimen">
+<div class="collection-grid"><article class="collection-card">
+  <img class="collection-card__img" src="img/fotos/5.jpg" alt="" loading="lazy">
+  <h3 class="collection-card__title">Hamburguesas</h3>
+  <p class="collection-card__tags">#hamburguesa #rápida</p>
+  <a href="mis-colecciones.html" class="collection-card__link" aria-label="Ver más de Hamburguesas">Ver más</a>
+</article></div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="collection-grid"><article class="collection-card" data-state="hover">
+  <img class="collection-card__img" src="img/fotos/13.jpg" alt="" loading="lazy">
+  <h3 class="collection-card__title">Noches de pizza</h3>
+  <p class="collection-card__tags">#pizza #compartir</p>
+  <a href="mis-colecciones.html" class="collection-card__link" aria-label="Ver más de Noches de pizza">Ver más</a>
+</article></div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="collection-grid"><article class="collection-card">
+  <img class="collection-card__img" src="img/fotos/7.jpg" alt="" loading="lazy">
+  <h3 class="collection-card__title">Italiano</h3>
+  <p class="collection-card__tags">#pasta #trufa</p>
+  <a href="mis-colecciones.html" class="collection-card__link" data-state="focus" aria-label="Ver más de Italiano">Ver más</a>
+</article></div>
+<figcaption class="showcase__label">__link: foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="collection-grid"><article class="collection-card">
+  <img class="collection-card__img" src="img/fotos/16.jpg" alt="" loading="lazy">
+  <h3 class="collection-card__title">Para picar</h3>
+  <p class="collection-card__tags">#entrante #picante</p>
+  <a href="mis-colecciones.html" class="collection-card__link" data-state="active" aria-label="Ver más de Para picar">Ver más</a>
+</article></div>
+<figcaption class="showcase__label">__link: pulsado</figcaption>
+</figure>
+</div>
+<div class="cluster cluster--start">
+<figure class="showcase__specimen">
+<div class="collection-grid"><button type="button" class="add-card" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<figcaption class="showcase__label">add-card: por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="collection-grid"><button type="button" class="add-card" data-state="hover" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="collection-grid"><button type="button" class="add-card" data-state="focus" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<div class="collection-grid"><button type="button" class="add-card" data-state="active" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<figcaption class="showcase__label">Pulsado</figcaption>
+</figure>
+</div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-auth-card">
+  <h2 id="c-auth-card"><code>auth-card y color-block</code></h2>
+  <p>Tarjeta de login y registro (<code>__form-side</code>, <code>__title</code>, <code>__subtitle</code>, <code>__link-text</code>, <code>__link</code>, <code>__color-blocks</code>, <code>__badge-side</code>, <code>__badge</code>) con los <code>color-block</code> <code>--red</code>, <code>--blue</code> y <code>--orange</code>. Por debajo de 60rem (container query) se oculta la insignia. El bloque <code>auth</code> es la plantilla de página de login y registro (va en <code>&lt;body&gt;</code>).</p>
+  <div class="stack">
+<section class="showcase stack" data-theme="light" aria-label="auth-card y color-block, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<section class="auth-card" aria-labelledby="auth-claro">
+  <div class="auth-card__form-side">
+    <h3 class="auth-card__title" id="auth-claro">Inicia sesión</h3>
+    <p class="auth-card__subtitle">Vuelve a tus platos favoritos.</p>
+    <form class="form" action="#" aria-label="Ejemplo de inicio de sesión (modo claro)">
+      <div class="field field--pill">
+    <label for="pill-a-usuario-claro" class="field__label">Nombre de usuario</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--user" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="text" id="pill-a-usuario-claro" placeholder="¿Cómo te llamamos?">
+    </div>
+  </div>
+      <div class="field field--pill">
+    <label for="pill-a-password-claro" class="field__label">Contraseña</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--lock" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="password" id="pill-a-password-claro" placeholder="Tu contraseña">
+    </div>
+  </div>
+      <button type="button" class="button form__submit">Acceder</button>
+    </form>
+    <p class="auth-card__link-text">¿No tienes cuenta? <a href="registro.html" class="auth-card__link">Regístrate</a> · <a href="registro.html" class="auth-card__link" data-state="hover">enlace en hover</a> · <a href="registro.html" class="auth-card__link" data-state="focus">enlace con foco</a></p>
+    <div class="auth-card__color-blocks" aria-hidden="true">
+      <span class="color-block color-block--red"></span>
+      <span class="color-block color-block--blue"></span>
+      <span class="color-block color-block--orange"></span>
+    </div>
+  </div>
+  <div class="auth-card__badge-side" aria-hidden="true">
+    <div class="auth-card__badge"></div>
+  </div>
+</section>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="auth-card y color-block, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<section class="auth-card" aria-labelledby="auth-oscuro">
+  <div class="auth-card__form-side">
+    <h3 class="auth-card__title" id="auth-oscuro">Inicia sesión</h3>
+    <p class="auth-card__subtitle">Vuelve a tus platos favoritos.</p>
+    <form class="form" action="#" aria-label="Ejemplo de inicio de sesión (modo oscuro)">
+      <div class="field field--pill">
+    <label for="pill-a-usuario-oscuro" class="field__label">Nombre de usuario</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--user" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="text" id="pill-a-usuario-oscuro" placeholder="¿Cómo te llamamos?">
+    </div>
+  </div>
+      <div class="field field--pill">
+    <label for="pill-a-password-oscuro" class="field__label">Contraseña</label>
+    <div class="field__control">
+      <span class="field__icon field__icon--lock" aria-hidden="true"></span>
+      <input class="field__input field__input--pill" type="password" id="pill-a-password-oscuro" placeholder="Tu contraseña">
+    </div>
+  </div>
+      <button type="button" class="button form__submit">Acceder</button>
+    </form>
+    <p class="auth-card__link-text">¿No tienes cuenta? <a href="registro.html" class="auth-card__link">Regístrate</a> · <a href="registro.html" class="auth-card__link" data-state="hover">enlace en hover</a> · <a href="registro.html" class="auth-card__link" data-state="focus">enlace con foco</a></p>
+    <div class="auth-card__color-blocks" aria-hidden="true">
+      <span class="color-block color-block--red"></span>
+      <span class="color-block color-block--blue"></span>
+      <span class="color-block color-block--orange"></span>
+    </div>
+  </div>
+  <div class="auth-card__badge-side" aria-hidden="true">
+    <div class="auth-card__badge"></div>
+  </div>
+</section>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-order-layout">
+  <h2 id="c-order-layout"><code>order-layout</code></h2>
+  <p>Plantilla de dos columnas de Decidir comida y Organizar pedido (<code>__main</code> y <code>__aside</code>). Por debajo de 60rem (container query) la columna de comensales baja.</p>
+  <div class="stack">
+<section class="showcase stack" data-theme="light" aria-label="order-layout, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="order-layout">
+  <div class="order-layout__main"><p class="showcase__box">order-layout__main (9 columnas)</p></div>
+  <div class="order-layout__aside"><p class="showcase__box">order-layout__aside (3 columnas)</p></div>
+</div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="order-layout, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<figure class="showcase__specimen showcase__specimen--wide">
+<div class="order-layout">
+  <div class="order-layout__main"><p class="showcase__box">order-layout__main (9 columnas)</p></div>
+  <div class="order-layout__aside"><p class="showcase__box">order-layout__aside (3 columnas)</p></div>
+</div>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+</section>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p class="footer__text">Política de cookies</p>
+    <p class="footer__text">© 2026 Cádiz</p>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

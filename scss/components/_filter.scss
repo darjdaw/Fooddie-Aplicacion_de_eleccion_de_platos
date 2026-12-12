@@ -9,6 +9,7 @@
   // Tokens de componente
   --filter-bg: var(--color-search);
   --filter-fg: var(--color-on-search);
+  --filter-placeholder-opacity: var(--opacity-opaque);
 
   display: flex;
   flex-wrap: wrap;
@@ -35,14 +36,14 @@
 
   &::placeholder {
     color: var(--filter-fg);
-    opacity: 1;
+    opacity: var(--filter-placeholder-opacity);
   }
 
-  &:hover {
+  @include hover {
     border-color: var(--filter-fg);
   }
 
-  &:focus-visible {
+  @include focus-visible {
     @include focus-ring;
   }
 }

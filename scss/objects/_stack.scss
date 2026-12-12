@@ -4,9 +4,13 @@
 // ==========================================================================
 
 .stack {
+  // El valor por defecto se declara en cada .stack: si se dejara como
+  // respaldo de var(), una pila dentro de .stack--page heredaría sus 80px.
+  --stack-gap: var(--space-group-gap);
+
   display: flex;
   flex-direction: column;
-  gap: var(--stack-gap, var(--space-group-gap));
+  gap: var(--stack-gap);
 }
 
 .stack--tight {

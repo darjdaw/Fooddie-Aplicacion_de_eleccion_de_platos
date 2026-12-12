@@ -27,6 +27,7 @@
   @include meta.load-css("objects/container");
   @include meta.load-css("objects/stack");
   @include meta.load-css("objects/grid");
+  @include meta.load-css("objects/cluster");
 }
 
 @layer components {

@@ -8,3 +8,33 @@
   outline: var(--focus-ring-width) solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
 }
+
+// --------------------------------------------------------------------------
+// Estados interactivos
+// Cada mixin escribe el estado real (:hover, :focus-visible, :active) y,
+// con la misma regla, el atributo data-state que usa componentes.html para
+// enseñar el estado fijo sin tener que pasar el ratón o tabular.
+// Así el estado de muestra nunca se separa del real: es el mismo bloque.
+// El atributo tiene la misma especificidad que la pseudoclase (0,1,0).
+// --------------------------------------------------------------------------
+
+@mixin hover {
+  &:hover,
+  &[data-state~="hover"] {
+    @content;
+  }
+}
+
+@mixin focus-visible {
+  &:focus-visible,
+  &[data-state~="focus"] {
+    @content;
+  }
+}
+
+@mixin active {
+  &:active,
+  &[data-state~="active"] {
+    @content;
+  }
+}

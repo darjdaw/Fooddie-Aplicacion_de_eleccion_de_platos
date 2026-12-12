@@ -16,39 +16,39 @@
 <header class="header">
   <div class="header__inner">
     <a href="index.html" class="header__logo">
-      <img src="src/img/fooddie.svg" alt="fooddie" class="header__logo-img">
+      <img src="img/fooddie.svg" alt="fooddie" class="header__logo-img">
     </a>
 
-    <div class="search">
+    <div class="search header__search">
       <input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones">
     </div>
 
     <div class="header__actions">
       <button type="button" class="icon-button">
-        <img src="src/img/icon-share.svg" alt="Compartir" class="icon-button__icon">
+        <img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon">
       </button>
       <button type="button" class="icon-button">
-        <img src="src/img/icon-history.svg" alt="Historial" class="icon-button__icon">
+        <img src="img/icon-history.svg" alt="Historial" class="icon-button__icon">
       </button>
       <button type="button" class="icon-button">
-        <img src="src/img/icon-notifications.svg" alt="Avisos" class="icon-button__icon">
+        <img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon">
       </button>
       <button type="button" class="icon-button icon-button--theme" aria-pressed="false">
-        <img src="src/img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon">
+        <img src="img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon">
       </button>
     </div>
 
     <div class="header__user">
       <span class="header__welcome">Bienvenido, usuario/a</span>
-      <img src="src/img/profile-avatar.svg" alt="Foto de perfil" class="header__avatar">
+      <img src="img/profile-avatar.svg" alt="Foto de perfil" class="header__avatar">
       <button type="button" class="icon-button icon-button--menu" aria-expanded="false" aria-controls="menu-hamburguesa">
-        <img src="src/img/burger.svg" alt="Menú" class="icon-button__icon">
+        <img src="img/burger.svg" alt="Menú" class="icon-button__icon">
       </button>
 
       <nav id="menu-hamburguesa" class="menu" aria-label="Menú principal" hidden>
         <ul class="menu__list">
           <li class="menu__item"><a class="menu__link" href="index.html">Inicio</a></li>
-          <li class="menu__item"><a class="menu__link" href="decidir-comida.html">Decidir comida</a></li>
+          <li class="menu__item"><a class="menu__link" href="decidir-comida.html" aria-current="page">Decidir comida</a></li>
           <li class="menu__item"><a class="menu__link" href="organizar-pedido.html">Organizar pedido</a></li>
           <li class="menu__item"><a class="menu__link" href="mis-colecciones.html">Mis colecciones</a></li>
           <li class="menu__item"><a class="menu__link" href="usuarios.html">Usuarios</a></li>
@@ -73,7 +73,7 @@
       <div class="order-grid">
         <article class="order-card">
           <div class="order-card__media">
-            <img class="order-card__img" src="src/img/fotos/11.jpg" alt="" loading="lazy">
+            <img class="order-card__img" src="img/fotos/11.jpg" alt="" loading="lazy">
           </div>
           <div class="order-card__body">
             <h3 class="order-card__title">Ramen Tonkotsu Especial</h3>
@@ -85,7 +85,7 @@
 
         <article class="order-card">
           <div class="order-card__media">
-            <img class="order-card__img" src="src/img/fotos/7.jpg" alt="" loading="lazy">
+            <img class="order-card__img" src="img/fotos/7.jpg" alt="" loading="lazy">
           </div>
           <div class="order-card__body">
             <h3 class="order-card__title">Pizza Trufa y Champiñones</h3>
@@ -97,7 +97,7 @@
 
         <article class="order-card">
           <div class="order-card__media">
-            <img class="order-card__img" src="src/img/fotos/6.jpg" alt="" loading="lazy">
+            <img class="order-card__img" src="img/fotos/6.jpg" alt="" loading="lazy">
           </div>
           <div class="order-card__body">
             <h3 class="order-card__title">Tacos al Pastor (3 uds)</h3>
@@ -109,7 +109,7 @@
 
         <article class="order-card">
           <div class="order-card__media">
-            <img class="order-card__img" src="src/img/fotos/3.jpg" alt="" loading="lazy">
+            <img class="order-card__img" src="img/fotos/3.jpg" alt="" loading="lazy">
           </div>
           <div class="order-card__body">
             <h3 class="order-card__title">Poke Bowl de Salmón y Mango</h3>
@@ -121,7 +121,7 @@
       </div>
 
       <button type="button" class="add-button add-button--large" aria-label="Añadir una idea al sorteo">
-        <img src="src/img/btn-add.svg" alt="" class="add-button__icon">
+        <img src="img/btn-add.svg" alt="" class="add-button__icon">
       </button>
     </section>
 
@@ -157,7 +157,7 @@
         </ul>
 
         <button type="button" class="add-button add-button--small" aria-label="Añadir comensal">
-          <img src="src/img/btn-add.svg" alt="" class="add-button__icon">
+          <img src="img/btn-add.svg" alt="" class="add-button__icon">
         </button>
 
         <p class="diners__code">Código grupo: <strong>asd123?!</strong></p>
@@ -170,7 +170,7 @@
       
       <div class="card-grid">
         <article class="food-card">
-          <img class="food-card__media" src="src/img/fotos/1.jpg" alt="" loading="lazy">
+          <img class="food-card__media" src="img/fotos/1.jpg" alt="" loading="lazy">
           <div class="food-card__body">
             <h3 class="food-card__title">Entrecot al Vino Tinto</h3>
             <p class="food-card__text">Entrecot de ternera con reducción de vino tinto y espárragos trigueros. Brasa Sur.</p>
@@ -178,7 +178,7 @@
         </article>
 
         <article class="food-card">
-          <img class="food-card__media" src="src/img/fotos/4.jpg" alt="" loading="lazy">
+          <img class="food-card__media" src="img/fotos/4.jpg" alt="" loading="lazy">
           <div class="food-card__body">
             <h3 class="food-card__title">Buddha Bowl de Garbanzos</h3>
             <p class="food-card__text">Garbanzos especiados, aguacate, boniato asado y verduras crudas. Vegano, de Verde Cocina.</p>
@@ -186,7 +186,7 @@
         </article>
 
         <article class="food-card">
-          <img class="food-card__media" src="src/img/fotos/15.jpg" alt="" loading="lazy">
+          <img class="food-card__media" src="img/fotos/15.jpg" alt="" loading="lazy">
           <div class="food-card__body">
             <h3 class="food-card__title">Menú Degustación</h3>
             <p class="food-card__text">Cinco pases pequeños para probar un poco de todo. Bistró Mar, ideal para celebraciones.</p>
@@ -194,7 +194,7 @@
         </article>
 
         <article class="food-card">
-          <img class="food-card__media" src="src/img/fotos/12.jpg" alt="" loading="lazy">
+          <img class="food-card__media" src="img/fotos/12.jpg" alt="" loading="lazy">
           <div class="food-card__body">
             <h3 class="food-card__title">Limonada de Romero</h3>
             <p class="food-card__text">Limonada casera con romero fresco y mucho hielo para acompañar cualquier plato. Aloha Bowl.</p>
