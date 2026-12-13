@@ -31,7 +31,6 @@ Escribe el reset, los estilos de las etiquetas y los objetos (contenedor, pila, 
       de scss/components/_field.scss (url("../img/...")).
     - Se recompila css/main.css con npm run sass.
     - Comprobado: no queda ninguna ruta src/img y ninguna pantalla da errores 404 de imágenes.
-    Uso de IA: Claude ha hecho el cambio de rutas y la comprobación; el código lo he revisado y subido yo.
 
 
 ### Página de componentes (componentes.html) a partir de los tokens (12 dic)
@@ -64,17 +63,32 @@ Escribe el reset, los estilos de las etiquetas y los objetos (contenedor, pila, 
       marcado que parecía la página activa, desactivado de icon-button, add-button y campos,
       section__title--right) y su CSS y tokens. Se queda el foco de teclado: lo comprobé con Tab en
       cuatro pantallas y funciona en todo lo que se puede pulsar.
-    - Ficha del plato: se enseña sola, sin el velo .modal de pantalla completa, que tapaba la página.
     - Menú hamburguesa (cambia en todas las pantallas):
       - Hover con el color principal: red-350 con texto gray-950 en oscuro (6,05:1); en claro red-900 con
         texto blanco (13,5:1), porque con red-500 ningún texto llega a 4,5:1.
       - Foco: red-900 en claro y mostaza en oscuro (6,0:1), además del anillo.
       - Sombra paralela mostaza en oscuro: la de antes era del mismo color que el menú y no se veía.
-      - Página actual: aria-current="page" en el enlace de cada pantalla, con el mismo color que la
-        sombra del menú para que parezca ya pulsado (navy con texto crema 11,15:1 en claro, mostaza con
-        texto navy 6,0:1 en oscuro).
-      - Tokens nuevos: --color-primary-strong, --color-on-primary-strong, --color-menu-shadow,
-        --color-on-menu-shadow, --color-menu-focus, --color-on-menu-focus y --elevation-menu.
+
+### Comensales, usuarios, responsive y botones de móvil (13 dic)
+    Prompt: varias peticiones cortas, una por cambio y cada una en su zip. Las principales:
+    "vamos a añadir ahora funcionalidad de añadir comensales, pudiendo agregar a los usuarios registrados",
+    "vamos a darle estilo a la pantalla de usuarios", "claude hazme el responsive, sin fallos (pero no te
+    flipes, poca cosa)", "en vista de movil vamos a ocultar la barra de busqueda y la vamos a hacer
+    desplegable", "aplica una version muy muy poco opaca de este patron al background" e "implementa un
+    boton fijo que vuelva la vista a la parte superior solo en vista movil".
+
+    Cambios realizados (en el orden de las entregas):
+    - Comensales en decidir comida y organizar pedido (js/comensales.js, colección comensales): se añaden
+      usuarios registrados con un desplegable (diner-picker) y se quitan con la X. El Grupo es un comensal
+      genérico que se queda con los platos compartidos; cada comensal ve sus platos, lo que le cuesta y
+      su parte del grupo.
+    - Pantalla de usuarios con tarjetas basadas en order-card (--text-only), máximo 3 columnas de span 2
+      (user-grid, con container query) y el botón de registrar centrado debajo.
+    - Cabecera en móvil: en una línea, sin compartir, historial ni avisos, y el buscador se pliega tras
+    - Fondo con el patrón de formas rosas al 6 % (img/pattern.svg, pasado a vector desde la imagen).
+      Primero iba como máscara y no se veía al abrir la página con file://; ahora es imagen de fondo.
+    - Botón fijo para volver arriba solo en móvil (back-to-top): enlace a #top sin JS; el desplazamiento
+      suave respeta prefers-reduced-motion.
 
 # DWEC
 
