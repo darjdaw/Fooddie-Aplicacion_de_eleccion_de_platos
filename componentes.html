@@ -6,7 +6,7 @@
    <title>Componentes · Fooddie</title>
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&amp;family=Montserrat:wght@500;600;700&amp;display=swap">
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&amp;family=Montserrat:wght@300;500;600;700&amp;display=swap">
    <script src="js/tema-inicial.js"></script>
    <link rel="stylesheet" href="css/main.css">
 </head>
@@ -791,7 +791,7 @@
 
 <section class="stack" aria-labelledby="c-button">
   <h2 id="c-button"><code>button</code></h2>
-  <p>Botón de texto. Sin modificador es el principal; variantes <code>--secondary</code> (Ayuda) y <code>--small</code> (Añadir del selector de platos, que se desactiva cuando no se puede añadir).</p>
+  <p>Botón de texto. Sin modificador es el principal (turquesa); variantes <code>--primary</code> (rojo de la marca, Acceder del login; la etiqueta sube a 20px para cumplir el contraste de texto grande), <code>--secondary</code> (Ayuda) y <code>--small</code> (Añadir del selector de platos, que se desactiva cuando no se puede añadir).</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="button, modo claro">
 <p class="showcase__mode">Modo claro</p>
@@ -810,6 +810,24 @@
 </figure>
 <figure class="showcase__specimen">
 <button type="button" class="button" data-state="active">Acceder</button>
+<figcaption class="showcase__label">Pulsado</figcaption>
+</figure>
+</div>
+<div class="cluster">
+<figure class="showcase__specimen">
+<button type="button" class="button button--primary">Acceder</button>
+<figcaption class="showcase__label">--primary: por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button button--primary" data-state="hover">Acceder</button>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button button--primary" data-state="focus">Acceder</button>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button button--primary" data-state="active">Acceder</button>
 <figcaption class="showcase__label">Pulsado</figcaption>
 </figure>
 </div>
@@ -859,6 +877,24 @@
 </figure>
 <figure class="showcase__specimen">
 <button type="button" class="button" data-state="active">Acceder</button>
+<figcaption class="showcase__label">Pulsado</figcaption>
+</figure>
+</div>
+<div class="cluster">
+<figure class="showcase__specimen">
+<button type="button" class="button button--primary">Acceder</button>
+<figcaption class="showcase__label">--primary: por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button button--primary" data-state="hover">Acceder</button>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button button--primary" data-state="focus">Acceder</button>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="button button--primary" data-state="active">Acceder</button>
 <figcaption class="showcase__label">Pulsado</figcaption>
 </figure>
 </div>
@@ -1289,7 +1325,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
 
 <section class="stack" aria-labelledby="c-order-card">
   <h2 id="c-order-card"><code>order-card</code></h2>
-  <p>Tarjeta de plato del pedido dentro de <code>order-grid</code> (la misma que crea <code>js/ui.js</code>). Partes: <code>__media</code>, <code>__img</code>, <code>__body</code>, <code>__title</code>, <code>__meta</code>, <code>__toggle</code> y <code>__quantity</code>.</p>
+  <p>Tarjeta de plato del pedido dentro de <code>order-grid</code> (la misma que crea <code>js/ui.js</code>). Partes: <code>__media</code>, <code>__img</code>, <code>__body</code>, <code>__title</code>, <code>__meta</code>, <code>__toggle</code> y <code>__quantity</code>. El botón Eliminar es el componente <code>button</code> con <code>--secondary</code> y <code>--small</code>.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="order-card, modo claro">
 <p class="showcase__mode">Modo claro</p>
@@ -1303,6 +1339,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
     <p class="order-card__meta">Japonesa · Ramen Ramon</p>
     <p class="order-card__meta">Para: Grupo</p>
     <button type="button" class="order-card__toggle">Mostrar más</button>
+    <button type="button" class="button button--secondary button--small" aria-label="Eliminar Ramen Tonkotsu Especial del pedido">Eliminar</button>
   </div>
   <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x1</p>
 </article></div>
@@ -1318,6 +1355,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
     <p class="order-card__meta">Italiana · La Trattoria</p>
     <p class="order-card__meta">Para: User 1</p>
     <button type="button" class="order-card__toggle">Mostrar más</button>
+    <button type="button" class="button button--secondary button--small" aria-label="Eliminar Pizza Trufa y Champiñones del pedido">Eliminar</button>
   </div>
   <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x2</p>
 </article></div>
@@ -1334,6 +1372,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
     <p class="order-card__meta">Mexicana · Cantina Norte</p>
     <p class="order-card__meta">Para: User 2</p>
     <button type="button" class="order-card__toggle" data-state="hover">Mostrar más</button>
+    <button type="button" class="button button--secondary button--small" aria-label="Eliminar Tacos al Pastor del pedido">Eliminar</button>
   </div>
   <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x1</p>
 </article></div>
@@ -1349,6 +1388,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
     <p class="order-card__meta">Hawaiana · Aloha Bowl</p>
     <p class="order-card__meta">Para: User 3</p>
     <button type="button" class="order-card__toggle" data-state="focus">Mostrar más</button>
+    <button type="button" class="button button--secondary button--small" aria-label="Eliminar Poke Bowl de Salmón del pedido">Eliminar</button>
   </div>
   <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x1</p>
 </article></div>
@@ -1368,6 +1408,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
     <p class="order-card__meta">Japonesa · Ramen Ramon</p>
     <p class="order-card__meta">Para: Grupo</p>
     <button type="button" class="order-card__toggle">Mostrar más</button>
+    <button type="button" class="button button--secondary button--small" aria-label="Eliminar Ramen Tonkotsu Especial del pedido">Eliminar</button>
   </div>
   <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x1</p>
 </article></div>
@@ -1383,6 +1424,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
     <p class="order-card__meta">Italiana · La Trattoria</p>
     <p class="order-card__meta">Para: User 1</p>
     <button type="button" class="order-card__toggle">Mostrar más</button>
+    <button type="button" class="button button--secondary button--small" aria-label="Eliminar Pizza Trufa y Champiñones del pedido">Eliminar</button>
   </div>
   <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x2</p>
 </article></div>
@@ -1399,6 +1441,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
     <p class="order-card__meta">Mexicana · Cantina Norte</p>
     <p class="order-card__meta">Para: User 2</p>
     <button type="button" class="order-card__toggle" data-state="hover">Mostrar más</button>
+    <button type="button" class="button button--secondary button--small" aria-label="Eliminar Tacos al Pastor del pedido">Eliminar</button>
   </div>
   <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x1</p>
 </article></div>
@@ -1414,6 +1457,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
     <p class="order-card__meta">Hawaiana · Aloha Bowl</p>
     <p class="order-card__meta">Para: User 3</p>
     <button type="button" class="order-card__toggle" data-state="focus">Mostrar más</button>
+    <button type="button" class="button button--secondary button--small" aria-label="Eliminar Poke Bowl de Salmón del pedido">Eliminar</button>
   </div>
   <p class="order-card__quantity"><span class="visually-hidden">Cantidad: </span>x1</p>
 </article></div>
@@ -1750,13 +1794,12 @@ Usa los filtros para buscar por nombre o tipo.</pre>
 
 <section class="stack" aria-labelledby="c-auth-card">
   <h2 id="c-auth-card"><code>auth-card y color-block</code></h2>
-  <p>Tarjeta de login y registro (<code>__form-side</code>, <code>__title</code>, <code>__subtitle</code>, <code>__link-text</code>, <code>__link</code>, <code>__color-blocks</code>, <code>__badge-side</code>, <code>__badge</code>) con los <code>color-block</code> <code>--red</code>, <code>--blue</code> y <code>--orange</code>. Por debajo de 60rem (container query) se oculta la insignia. El bloque <code>auth</code> es la plantilla de página de login y registro (va en <code>&lt;body&gt;</code>).</p>
+  <p>Tarjeta de login y registro (<code>__title</code>, <code>__subtitle</code>, <code>__link-text</code>, <code>__link</code>, <code>__color-blocks</code>) con los <code>color-block</code> <code>--red</code>, <code>--blue</code> y <code>--orange</code>. En la página ocupa 6 de las 12 columnas de la retícula, centrada, y con <code>--narrow</code> (login) 4 columnas a partir de 80rem, con el título a 40px; por debajo de 60rem (container query) ocupa todo el ancho. El bloque <code>auth</code> es la plantilla de página de login y registro (va en <code>&lt;body&gt;</code>).</p>
   <div class="stack">
 <section class="showcase stack" data-theme="light" aria-label="auth-card y color-block, modo claro">
 <p class="showcase__mode">Modo claro</p>
 <figure class="showcase__specimen showcase__specimen--wide">
 <section class="auth-card" aria-labelledby="auth-claro">
-  <div class="auth-card__form-side">
     <h3 class="auth-card__title" id="auth-claro">Inicia sesión</h3>
     <p class="auth-card__subtitle">Vuelve a tus platos favoritos.</p>
     <form class="form" action="#" aria-label="Ejemplo de inicio de sesión (modo claro)">
@@ -1782,10 +1825,6 @@ Usa los filtros para buscar por nombre o tipo.</pre>
       <span class="color-block color-block--blue"></span>
       <span class="color-block color-block--orange"></span>
     </div>
-  </div>
-  <div class="auth-card__badge-side" aria-hidden="true">
-    <div class="auth-card__badge"></div>
-  </div>
 </section>
 <figcaption class="showcase__label">Por defecto</figcaption>
 </figure>
@@ -1794,7 +1833,6 @@ Usa los filtros para buscar por nombre o tipo.</pre>
 <p class="showcase__mode">Modo oscuro</p>
 <figure class="showcase__specimen showcase__specimen--wide">
 <section class="auth-card" aria-labelledby="auth-oscuro">
-  <div class="auth-card__form-side">
     <h3 class="auth-card__title" id="auth-oscuro">Inicia sesión</h3>
     <p class="auth-card__subtitle">Vuelve a tus platos favoritos.</p>
     <form class="form" action="#" aria-label="Ejemplo de inicio de sesión (modo oscuro)">
@@ -1820,10 +1858,6 @@ Usa los filtros para buscar por nombre o tipo.</pre>
       <span class="color-block color-block--blue"></span>
       <span class="color-block color-block--orange"></span>
     </div>
-  </div>
-  <div class="auth-card__badge-side" aria-hidden="true">
-    <div class="auth-card__badge"></div>
-  </div>
 </section>
 <figcaption class="showcase__label">Por defecto</figcaption>
 </figure>

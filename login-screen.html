@@ -6,19 +6,21 @@
    <title>Iniciar Sesión - Fooddie</title>
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&amp;family=Montserrat:wght@500;600;700&amp;display=swap">
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&amp;family=Montserrat:wght@300;500;600;700&amp;display=swap">
    <script src="js/tema-inicial.js"></script>
    <link rel="stylesheet" href="css/main.css">
 </head>
 
 <body class="auth">
 
-  <main class="auth__main container">
-    <div class="auth-card">
-      <div class="auth-card__form-side">
+  <main class="auth__main container grid">
+    <div class="auth-card auth-card--split">
+      <div class="auth-card__intro">
         <h1 class="auth-card__title">Bienvenido<br>a Fooddie</h1>
         <p class="auth-card__subtitle">Organizad el pedido del grupo, sortead qué comer y repartid la cuenta sin discusiones.</p>
+      </div>
 
+      <div class="auth-card__body">
         <form id="form-login" class="form" novalidate>
           <div class="field field--pill">
             <label for="usuario" class="visually-hidden">Nombre de usuario</label>
@@ -45,17 +47,7 @@
           <button type="submit" class="button button--primary form__submit">Acceder</button>
         </form>
 
-        <div class="auth-card__color-blocks" aria-hidden="true">
-          <span class="color-block color-block--red"></span>
-          <span class="color-block color-block--blue"></span>
-          <span class="color-block color-block--orange"></span>
-        </div>
-
         <p class="auth-card__link-text">¿No tienes cuenta? <a href="registro.html" class="auth-card__link">Regístrate</a></p>
-      </div>
-
-      <div class="auth-card__badge-side" aria-hidden="true">
-        <div class="auth-card__badge"></div>
       </div>
     </div>
   </main>

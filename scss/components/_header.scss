@@ -20,9 +20,11 @@
   // esquinas, así que se queda con un radio de tarjeta y el relleno normal.
   --header-radius-narrow: var(--radius-16);
   --header-inset-inline-narrow: var(--space-card-inset);
+  // Separación con el borde superior de la pantalla
+  --header-offset-top: var(--space-12);
 
   container: header / inline-size;
-  margin-block-start: var(--space-6);
+  margin-block-start: var(--header-offset-top);
   margin-inline: var(--grid-margin);
   color: var(--header-fg);
 }

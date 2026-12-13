@@ -2,6 +2,7 @@
 //   COMPONENTS — _auth.scss
 //   Plantilla de las pantallas sin cabecera (login y registro):
 //   el contenido ocupa la altura disponible y el pie queda abajo.
+//   .auth__main lleva el objeto .grid: la retícula de 12 columnas.
 // ==========================================================================
 
 .auth {
@@ -11,7 +12,7 @@
 }
 
 .auth__main {
-  display: grid;
+  container: auth / inline-size;
   align-items: center;
   padding-block: var(--space-section-gap);
 }

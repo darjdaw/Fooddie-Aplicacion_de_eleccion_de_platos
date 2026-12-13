@@ -67,6 +67,19 @@
   grid-column: 1 / -1;
 }
 
+// Campo centrado: ocupa las dos columnas (1 / -1, no «span 2», que en
+// móvil, con una sola columna, crearía una columna de más) pero solo mide
+// lo que una de ellas, sin bajar de 14rem, y queda en el centro.
+// Es el campo de alergias del registro.
+.field--centered {
+  --field-centered-size: 50%;
+  --field-centered-min: var(--size-56);
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  inline-size: min(100%, max(var(--field-centered-size), var(--field-centered-min)));
+}
+
 // Control con icono: círculo rojo con el icono + caja del texto
 .field__control {
   display: flex;
@@ -128,7 +141,7 @@
 // Variante píldora turquesa (login y registro): el icono se monta encima del borde.
 // turquoise-200 en los dos modos (como el avatar): en oscuro el panel es
 // turquoise-900 y un fondo que cambiase con light-dark() desaparecería.
-// navy-800 sobre turquoise-200: 8.87:1
+// navy-800 sobre turquoise-200: 12.11:1
 .field--pill {
   --field-bg: var(--color-field-pill);
   --field-fg: var(--color-on-field-pill);

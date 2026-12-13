@@ -35,7 +35,7 @@
   --mustard-200: #fbe0c8;
 
   // Neutros
-  --navy-800: #1d3557; // azul noche
+  --navy-800: #0f1d33; // azul noche (antes #1d3557: más oscuro, sin llegar al negro)
   --cream-50: #f4f3f2; // blanco crema
   --white: #ffffff;
   --gray-950: #1d1b20; // tinta
@@ -48,6 +48,7 @@
   --space-6: 1.5rem; // 24px
   --space-8: 2rem; // 32px
   --space-10: 2.5rem; // 40px
+  --space-12: 3rem; // 48px
   --space-16: 4rem; // 64px
   --space-20: 5rem; // 80px
   --space-28: 7rem; // 112px
@@ -56,6 +57,7 @@
   --font-family-monoton: "Monoton", system-ui, sans-serif;
   --font-family-montserrat: "Montserrat", system-ui, sans-serif;
 
+  --font-weight-300: 300;
   --font-weight-400: 400;
   --font-weight-500: 500;
   --font-weight-600: 600;
@@ -101,6 +103,7 @@
   --duration-200: 200ms;
 
   // --- Desplazamiento de sombra y grosores -------------------------------
+  --shadow-offset-4: 0.25rem;
   --shadow-offset-8: 0.5rem;
   --border-width-1: 0.0625rem; // 1px
   --border-width-2: 0.125rem; // 2px
@@ -128,13 +131,17 @@
 
   // Marca y acciones
   // primary solo en tamaño grande (títulos ≥ 24px, iconos, rellenos):
-  // 3.76:1 sobre cream-50 / 4.38:1 sobre navy-800
+  // 3.76:1 sobre cream-50 / 5.98:1 sobre navy-800
   --color-primary: light-dark(var(--red-500), var(--red-350));
   --color-on-primary: light-dark(var(--white), var(--navy-800));
   // Fondo principal con texto pequeño encima (hover del menú). red-500 no llega
   // a 4.5:1 con ningún texto (blanco 4.17:1), así que en claro se usa red-900.
   // Claro: white sobre red-900 13.5:1 · Oscuro: gray-950 sobre red-350 6.05:1
   --color-primary-strong: light-dark(var(--red-900), var(--red-350));
+  // Hover y pulsado del botón rojo. En oscuro primary-strong es igual que
+  // primary, así que el estado no se vería: sube a red-200.
+  // Claro: white sobre red-900 13.14:1 · Oscuro: navy-800 sobre red-200 9.52:1
+  --color-primary-hover: light-dark(var(--red-900), var(--red-200));
   --color-on-primary-strong: light-dark(var(--white), var(--gray-950));
   --color-secondary: light-dark(var(--turquoise-500), var(--turquoise-500));
   --color-on-secondary: light-dark(var(--navy-800), var(--navy-800));
@@ -149,29 +156,35 @@
   --color-surface-raised: light-dark(var(--turquoise-200), var(--turquoise-900));
   --color-on-surface-raised: light-dark(var(--navy-800), var(--cream-50));
   // Texto rojo pequeño (pies de tarjeta, «Código grupo»): AA en los dos modos
-  // 11.85:1 sobre cream-50 / 6.97:1 sobre navy-800
+  // 11.85:1 sobre cream-50 / 9.52:1 sobre navy-800
   --color-on-surface-accent: light-dark(var(--red-900), var(--red-200));
   // Hueco de imagen mientras no carga (miniaturas de las tarjetas)
   --color-placeholder: light-dark(var(--turquoise-900), var(--turquoise-200));
   // Texto sobre fotografía con capa roja: blanco en los dos modos
   --color-on-image: light-dark(var(--white), var(--white));
+  // Títulos de sección: blanco en oscuro (16.88:1 sobre navy-800).
+  // En claro el fondo es blanco, así que van en azul noche (16.88:1).
+  --color-title: light-dark(var(--navy-800), var(--white));
   --color-image-overlay: color-mix(in srgb, var(--red-500) 60%, transparent);
 
   // Tarjeta de plato del pedido (rosa) y su cantidad
-  // navy-800 sobre red-200: 6.97:1 · turquoise-900 sobre red-200: 6.43:1
+  // navy-800 sobre red-200: 9.52:1 · turquoise-900 sobre red-200: 6.43:1
   --color-card-highlight: light-dark(var(--red-200), var(--red-200));
   --color-on-card-highlight: light-dark(var(--navy-800), var(--navy-800));
-  --color-quantity: light-dark(var(--turquoise-900), var(--turquoise-900));
+  // Cantidad del plato, ya sin fondo rosa: sobre el fondo de la página.
+  // turquoise-900 sobre blanco 11.4:1 · turquoise-500 sobre navy-800 7.19:1
+  --color-quantity: light-dark(var(--turquoise-900), var(--turquoise-500));
   // Velo detrás de los diálogos
   --color-scrim: color-mix(in srgb, var(--navy-800) 70%, transparent);
 
   // Panel de login y registro: crema en claro, turquesa oscuro en oscuro
   --color-panel: light-dark(var(--cream-50), var(--turquoise-900));
   --color-on-panel: light-dark(var(--navy-800), var(--cream-50));
-  // Texto secundario del panel: mostaza solo en oscuro (5.53:1); en claro azul noche
+  // Texto secundario del panel: mostaza solo en oscuro (8.19:1); en claro azul noche
   --color-on-panel-muted: light-dark(var(--navy-800), var(--mustard-500));
-  // Enlaces sueltos: 10.29:1 sobre crema / 4.86:1 sobre turquoise-900
-  --color-link: light-dark(var(--turquoise-900), var(--turquoise-500));
+  // Enlaces sueltos en mostaza. mustard-500 sobre blanco da 2.06:1, así que en
+  // claro se usa mustard-700: 4.98:1 sobre blanco / 8.19:1 mustard-500 sobre navy-800
+  --color-link: light-dark(var(--mustard-700), var(--mustard-500));
 
   // Estados
   --color-error: light-dark(var(--red-900), var(--red-200));
@@ -184,7 +197,7 @@
   --color-error-fixed: light-dark(var(--red-900), var(--red-900));
 
   // Campo píldora de login y registro: turquoise-200 en los dos modos, porque
-  // en oscuro el panel es turquoise-900. navy-800 sobre turquoise-200: 8.87:1
+  // en oscuro el panel es turquoise-900. navy-800 sobre turquoise-200: 12.11:1
   --color-field-pill: light-dark(var(--turquoise-200), var(--turquoise-200));
   --color-on-field-pill: light-dark(var(--navy-800), var(--navy-800));
 
@@ -201,17 +214,18 @@
   // color que el menú y no se veía, así que pasa a mostaza
   --color-menu-shadow: light-dark(var(--navy-800), var(--mustard-500));
   // Texto sobre el color de la sombra (enlace de la página actual).
-  // Claro: cream-50 sobre navy-800 11.15:1 · Oscuro: navy-800 sobre mustard-500 6.0:1
+  // Claro: cream-50 sobre navy-800 15.23:1 · Oscuro: navy-800 sobre mustard-500 8.19:1
   --color-on-menu-shadow: light-dark(var(--cream-50), var(--navy-800));
   // Foco de los enlaces del menú. Claro: white sobre red-900 13.5:1 ·
-  // Oscuro: navy-800 sobre mustard-500 6.0:1 (mostaza contra el menú 5.53:1)
+  // Oscuro: navy-800 sobre mustard-500 8.19:1 (mostaza contra el menú 5.53:1)
   --color-menu-focus: light-dark(var(--red-900), var(--mustard-500));
   --color-on-menu-focus: light-dark(var(--white), var(--navy-800));
   --color-search: light-dark(var(--turquoise-900), var(--turquoise-200));
   // En oscuro el rojo sobre turquoise-200 daba 2.99:1 → red-900 da 9.43:1
   --color-on-search: light-dark(var(--mustard-500), var(--red-900));
   --color-toggle-active: light-dark(var(--red-500), var(--mustard-500));
-  --color-shadow: light-dark(var(--navy-800), var(--turquoise-900));
+  // Sombra paralela: azul noche en claro, rojo de la marca en oscuro
+  --color-shadow: light-dark(var(--navy-800), var(--red-500));
 
   // ========================================================================
   // 3. SEMÁNTICOS — TIPOGRAFÍA (un rol por estilo de texto de Figma)
@@ -224,6 +238,9 @@
   --font-weight-body: var(--font-weight-500);
   --font-weight-heading: var(--font-weight-600);
   --font-weight-strong: var(--font-weight-700);
+  // Título de sección en Montserrat: ligero (300) para que el tamaño
+  // display no pese tanto. Es el único texto que usa este peso.
+  --font-weight-title: var(--font-weight-300);
 
   --font-size-display: var(--font-size-64);
   --font-size-title: var(--font-size-40);
@@ -270,6 +287,7 @@
 
   --radius-control: var(--radius-full); // buscador, botones píldora
   --radius-dashed: var(--radius-8); // tarjeta «añadir colección»
+  --radius-card: var(--radius-8); // tarjeta de plato del pedido (radio mínimo)
 
   // light-dark() solo acepta colores: el modo oscuro cambia --color-shadow.
   --elevation-card: var(--shadow-offset-8) var(--shadow-offset-8) 0 0 var(--color-shadow);

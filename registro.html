@@ -6,116 +6,105 @@
    <title>Crear cuenta - Fooddie</title>
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&amp;family=Montserrat:wght@500;600;700&amp;display=swap">
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&amp;family=Montserrat:wght@300;500;600;700&amp;display=swap">
    <script src="js/tema-inicial.js"></script>
    <link rel="stylesheet" href="css/main.css">
 </head>
 
 <body class="auth">
-   <main class="auth__main container">
-      <section class="auth-card" aria-labelledby="titulo-formulario">
-         <div class="auth-card__form-side">
-            <h1 class="auth-card__title" id="titulo-formulario">Crea tu cuenta</h1>
-            <p class="auth-card__subtitle">
-               Únete a Fooddie y guarda tus platos favoritos, comparte ideas y decide qué comer.
-            </p>
+   <main class="auth__main container grid">
+      <section class="auth-card auth-card--narrow" aria-labelledby="titulo-formulario">
+         <h1 class="auth-card__title" id="titulo-formulario">Crea tu cuenta</h1>
+         <p class="auth-card__subtitle">
+            Únete a Fooddie y guarda tus platos favoritos, comparte ideas y decide qué comer.
+         </p>
 
-            <form id="form-registro" class="form form--two-columns" novalidate>
-               <div class="field field--pill">
-                  <label for="usuario" class="field__label">Nombre de usuario</label>
-                  <div class="field__control">
-                     <span class="field__icon field__icon--user" aria-hidden="true"></span>
-                     <input class="field__input field__input--pill" type="text" id="usuario" name="usuario"
-                            required maxlength="20" autocomplete="username"
-                            placeholder="¿Cómo te llamamos?" aria-describedby="error-usuario">
-                  </div>
-                  <span id="error-usuario" class="form__error" aria-live="polite"></span>
+         <form id="form-registro" class="form form--two-columns" novalidate>
+            <div class="field field--pill field--wide">
+               <label for="usuario" class="field__label">Nombre de usuario</label>
+               <div class="field__control">
+                  <span class="field__icon field__icon--user" aria-hidden="true"></span>
+                  <input class="field__input field__input--pill" type="text" id="usuario" name="usuario"
+                         required maxlength="20" autocomplete="username"
+                         placeholder="¿Cómo te llamamos?" aria-describedby="error-usuario">
                </div>
-
-               <div class="field field--pill">
-                  <label for="email" class="field__label">Correo electrónico</label>
-                  <div class="field__control">
-                     <span class="field__icon field__icon--email" aria-hidden="true"></span>
-                     <input class="field__input field__input--pill" type="email" id="email" name="email"
-                            required maxlength="100" autocomplete="email"
-                            placeholder="nombre@correo.com" aria-describedby="error-email">
-                  </div>
-                  <span id="error-email" class="form__error" aria-live="polite"></span>
-               </div>
-
-               <div class="field field--pill">
-                  <label for="password" class="field__label">Contraseña</label>
-                  <div class="field__control">
-                     <span class="field__icon field__icon--lock" aria-hidden="true"></span>
-                     <input class="field__input field__input--pill" type="password" id="password" name="password"
-                            required autocomplete="new-password" placeholder="Crea una contraseña"
-                            aria-describedby="error-password">
-                  </div>
-                  <span id="error-password" class="form__error" aria-live="polite"></span>
-               </div>
-
-               <div class="field field--pill">
-                  <label for="repetir-password" class="field__label">Repetir contraseña</label>
-                  <div class="field__control">
-                     <span class="field__icon field__icon--repeat" aria-hidden="true"></span>
-                     <input class="field__input field__input--pill" type="password" id="repetir-password" name="repetir-password"
-                            required autocomplete="new-password" placeholder="Escríbela otra vez"
-                            aria-describedby="error-repetir-password">
-                  </div>
-                  <span id="error-repetir-password" class="form__error" aria-live="polite"></span>
-               </div>
-
-               <div class="field field--pill field--wide">
-                  <label for="fecha-nacimiento" class="field__label">Fecha de nacimiento</label>
-                  <div class="field__control">
-                     <span class="field__icon field__icon--calendar" aria-hidden="true"></span>
-                     <input class="field__input field__input--pill" type="date" id="fecha-nacimiento" name="fecha-nacimiento"
-                            required min="1900-01-01" autocomplete="bday"
-                            aria-describedby="error-fecha-nacimiento">
-                  </div>
-                  <span id="error-fecha-nacimiento" class="form__error" aria-live="polite"></span>
-               </div>
-
-               <div class="field field--wide">
-                  <div class="field__checkbox">
-                     <input type="checkbox" id="tiene-alergias" name="tiene-alergias">
-                     <label for="tiene-alergias">Tengo alergias o intolerancias</label>
-                  </div>
-               </div>
-
-               <div class="field field--pill field--wide" id="campo-alergias" hidden>
-                  <label for="alergias" class="field__label">¿Qué alergias tienes?</label>
-                  <div class="field__control">
-                     <input class="field__input field__input--pill" type="text" id="alergias" name="alergias"
-                           maxlength="100" aria-describedby="error-alergias">
-                  </div>
-                  <span id="error-alergias" class="form__error" aria-live="polite"></span>
-               </div>
-
-               <div class="field field--wide field--conditions">
-                  <div class="field__checkbox">
-                     <input type="checkbox" id="condiciones" name="condiciones" required
-                            aria-describedby="error-condiciones">
-                     <label for="condiciones">Acepto las condiciones de uso</label>
-                  </div>
-                  <span id="error-condiciones" class="form__error" aria-live="polite"></span>
-               </div>
-
-               <button type="submit" id="btn-guardar" class="button button--primary form__submit">Crear cuenta</button>
-               <p id="estado-formulario" class="form__status" role="status" aria-live="polite"></p>
-            </form>
-
-            <p class="auth-card__link-text">¿Ya tienes cuenta? <a href="login-screen.html" class="auth-card__link">Inicia sesión</a></p>
-            <div class="auth-card__color-blocks" aria-hidden="true">
-               <span class="color-block color-block--red"></span>
-               <span class="color-block color-block--blue"></span>
-               <span class="color-block color-block--orange"></span>
+               <span id="error-usuario" class="form__error" aria-live="polite"></span>
             </div>
-         </div>
 
-         <div class="auth-card__badge-side" aria-hidden="true">
-            <div class="auth-card__badge"></div>
-         </div>
+            <div class="field field--pill">
+               <label for="fecha-nacimiento" class="field__label">Fecha de nacimiento</label>
+               <div class="field__control">
+                  <span class="field__icon field__icon--calendar" aria-hidden="true"></span>
+                  <input class="field__input field__input--pill" type="date" id="fecha-nacimiento" name="fecha-nacimiento"
+                         required min="1900-01-01" autocomplete="bday"
+                         aria-describedby="error-fecha-nacimiento">
+               </div>
+               <span id="error-fecha-nacimiento" class="form__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field field--pill">
+               <label for="email" class="field__label">Correo electrónico</label>
+               <div class="field__control">
+                  <span class="field__icon field__icon--email" aria-hidden="true"></span>
+                  <input class="field__input field__input--pill" type="email" id="email" name="email"
+                         required maxlength="100" autocomplete="email"
+                         placeholder="nombre@correo.com" aria-describedby="error-email">
+               </div>
+               <span id="error-email" class="form__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field field--pill">
+               <label for="password" class="field__label">Contraseña</label>
+               <div class="field__control">
+                  <span class="field__icon field__icon--lock" aria-hidden="true"></span>
+                  <input class="field__input field__input--pill" type="password" id="password" name="password"
+                         required autocomplete="new-password" placeholder="Crea una contraseña"
+                         aria-describedby="error-password">
+               </div>
+               <span id="error-password" class="form__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field field--pill">
+               <label for="repetir-password" class="field__label">Repetir contraseña</label>
+               <div class="field__control">
+                  <span class="field__icon field__icon--repeat" aria-hidden="true"></span>
+                  <input class="field__input field__input--pill" type="password" id="repetir-password" name="repetir-password"
+                         required autocomplete="new-password" placeholder="Escríbela otra vez"
+                         aria-describedby="error-repetir-password">
+               </div>
+               <span id="error-repetir-password" class="form__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field field--wide">
+               <div class="field__checkbox">
+                  <input type="checkbox" id="tiene-alergias" name="tiene-alergias">
+                  <label for="tiene-alergias">Tengo alergias o intolerancias</label>
+               </div>
+            </div>
+
+            <div class="field field--pill field--centered" id="campo-alergias" hidden>
+               <label for="alergias" class="field__label">¿Qué alergias tienes?</label>
+               <div class="field__control">
+                  <input class="field__input" type="text" id="alergias" name="alergias"
+                        maxlength="100" aria-describedby="error-alergias">
+               </div>
+               <span id="error-alergias" class="form__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field field--wide field--conditions">
+               <div class="field__checkbox">
+                  <input type="checkbox" id="condiciones" name="condiciones" required
+                         aria-describedby="error-condiciones">
+                  <label for="condiciones">Acepto las condiciones de uso</label>
+               </div>
+               <span id="error-condiciones" class="form__error" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" id="btn-guardar" class="button button--primary form__submit">Crear cuenta</button>
+            <p id="estado-formulario" class="form__status" role="status" aria-live="polite"></p>
+         </form>
+
+         <p class="auth-card__link-text">¿Ya tienes cuenta? <a href="login-screen.html" class="auth-card__link">Inicia sesión</a></p>
       </section>
    </main>
 

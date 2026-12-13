@@ -124,7 +124,7 @@ export function pintarMensajes(lista, mensajes, motivos) {
 
 // ---------- Pedido ----------
 
-export function pintarComandas(contenedor, comandas, alMostrarMas) {
+export function pintarComandas(contenedor, comandas, alMostrarMas, alEliminar) {
    vaciar(contenedor);
 
    if (comandas.length === 0) {
@@ -171,6 +171,15 @@ export function pintarComandas(contenedor, comandas, alMostrarMas) {
       botonMas.textContent = "Mostrar más";
       botonMas.addEventListener("click", () => alMostrarMas(comanda));
 
+      // Botón de eliminar: reutiliza el componente button (variantes
+      // --secondary y --small). El aria-label dice qué plato se quita.
+      const botonEliminar = document.createElement("button");
+      botonEliminar.type = "button";
+      botonEliminar.className = "button button--secondary button--small";
+      botonEliminar.textContent = "Eliminar";
+      botonEliminar.setAttribute("aria-label", "Eliminar " + plato.nombre + " del pedido");
+      botonEliminar.addEventListener("click", () => alEliminar(comanda));
+
       const cantidad = document.createElement("p");
       cantidad.className = "order-card__quantity";
       cantidad.setAttribute("aria-label", "Cantidad: " + comanda.cantidad);
@@ -180,6 +189,7 @@ export function pintarComandas(contenedor, comandas, alMostrarMas) {
       cuerpo.appendChild(meta);
       cuerpo.appendChild(usuario);
       cuerpo.appendChild(botonMas);
+      cuerpo.appendChild(botonEliminar);
       tarjeta.appendChild(media);
       tarjeta.appendChild(cuerpo);
       tarjeta.appendChild(cantidad);
@@ -208,7 +218,7 @@ export function pintarMenuPlatos(selector, platos, alAnadir, puedeAnadir) {
 
       const botonSeleccionar = document.createElement("button");
       botonSeleccionar.type = "button";
-      botonSeleccionar.className = "button button--primary button--small";
+      botonSeleccionar.className = "button button--small";
       botonSeleccionar.textContent = "Añadir";
       botonSeleccionar.disabled = !puedeAnadir;
       botonSeleccionar.title = puedeAnadir ? "" : "Inicia sesión para añadir platos";

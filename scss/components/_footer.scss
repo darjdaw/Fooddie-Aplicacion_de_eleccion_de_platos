@@ -5,8 +5,9 @@
 
 .footer {
   // Tokens de componente
-  --footer-bg: var(--color-footer);
-  --footer-fg: var(--color-on-footer);
+  // Mostaza en los dos modos (tertiary). navy-800 sobre mustard-500: 8.19:1
+  --footer-bg: var(--color-tertiary);
+  --footer-fg: var(--color-on-tertiary);
 
   margin-block-start: var(--space-page-gap);
   background-color: var(--footer-bg);

@@ -26,9 +26,10 @@
 
 .menu__link {
   // Tokens del enlace (en el elemento, para poder enseñarlo suelto en componentes.html)
-  // Hover: color principal (en claro su versión oscura, por contraste)
-  --menu-link-bg-hover: var(--color-primary-strong);
-  --menu-link-fg-hover: var(--color-on-primary-strong);
+  // Hover: mostaza (tertiary) en los dos modos. navy-800 sobre mustard-500:
+  // 8.19:1. Además del fondo, el texto se subraya.
+  --menu-link-bg-hover: var(--color-tertiary);
+  --menu-link-fg-hover: var(--color-on-tertiary);
   --menu-link-bg-focus: var(--color-menu-focus);
   --menu-link-fg-focus: var(--color-on-menu-focus);
   // Página actual (aria-current="page"): mismo color que la sombra paralela

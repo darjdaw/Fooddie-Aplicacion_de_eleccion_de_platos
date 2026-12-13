@@ -10,10 +10,19 @@
   gap: var(--space-control-gap);
 }
 
+// Como mucho dos columnas: cada una mide al menos 14rem y al menos la mitad
+// del ancho menos el hueco, así nunca caben tres aunque sobre espacio
+// (con la letra al 200 % o la tarjeta a todo el ancho salían tres).
 .form--two-columns {
+  --form-column-gap: var(--space-card-inset);
+  --form-column-min: var(--size-56);
+
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-56)), 1fr));
-  gap: var(--space-control-gap) var(--space-card-inset);
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, max(var(--form-column-min), (100% - var(--form-column-gap)) / 2)), 1fr)
+  );
+  gap: var(--space-control-gap) var(--form-column-gap);
 }
 
 // Mensaje de error: píldora rosa con texto granate, igual en los dos modos,

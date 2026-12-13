@@ -1,7 +1,7 @@
 // ==========================================================================
 //   COMPONENTS — _button.scss
 //   Botón de texto. Sin modificador es el botón principal (turquesa);
-//   variantes: --secondary (borde) y --small. Estados: hover, foco, pulsado y desactivado.
+//   variantes: --primary (rojo de la marca), --secondary (borde) y --small. Estados: hover, foco, pulsado y desactivado.
 // ==========================================================================
 
 @use "../tools/mixins" as *;
@@ -16,6 +16,8 @@
   --button-fg-hover: var(--color-on-tertiary);
   --button-bg-active: var(--color-surface-raised);
   --button-padding-inline: var(--space-6);
+  --button-font-size: var(--font-size-menu);
+  --button-line-height: var(--line-height-menu);
   --button-min-size: var(--size-target);
   --button-opacity-disabled: var(--opacity-disabled);
 
@@ -28,9 +30,9 @@
   border-radius: var(--radius-control);
   background-color: var(--button-bg);
   color: var(--button-fg);
-  font-size: var(--font-size-menu);
+  font-size: var(--button-font-size);
   font-weight: var(--font-weight-strong);
-  line-height: var(--line-height-menu);
+  line-height: var(--button-line-height);
   text-transform: uppercase;
   transition: background-color var(--transition-fast), color var(--transition-fast);
 
@@ -53,6 +55,21 @@
     background-color: var(--button-bg);
     color: var(--button-fg);
   }
+}
+
+// Rojo primario. El blanco sobre red-500 da 4.17:1 en claro (en oscuro,
+// navy-800 sobre red-350, 5.98:1): no llega a 4.5:1 con texto de 14px, así que
+// la etiqueta sube a 20px en negrita, que es texto grande (mínimo 3:1).
+// Hover y pulsado en --color-primary-hover con el mismo texto:
+// 13.14:1 en claro y 9.52:1 en oscuro.
+.button--primary {
+  --button-bg: var(--color-primary);
+  --button-fg: var(--color-on-primary);
+  --button-bg-hover: var(--color-primary-hover);
+  --button-fg-hover: var(--color-on-primary);
+  --button-bg-active: var(--color-primary-hover);
+  --button-font-size: var(--font-size-element-name);
+  --button-line-height: var(--line-height-element-name);
 }
 
 .button--secondary {

@@ -1,18 +1,24 @@
 // ==========================================================================
 //   COMPONENTS — _order-card.scss
-//   Tarjeta rosa de un plato del pedido. La crea ui.js (pintarComandas).
+//   Tarjeta de un plato del pedido. La crea ui.js (pintarComandas).
+//   Sin fondo ni sombra: en hover aparece un borde mostaza de 2px, como el
+//   del resto de controles, con las esquinas un poco redondeadas.
 // ==========================================================================
 
 @use "../tools/mixins" as *;
 
 .order-card {
   // Tokens de componente
-  --order-card-bg: var(--color-card-highlight);
-  --order-card-fg: var(--color-on-card-highlight);
+  // El texto va sobre el fondo de la página: on-surface en los dos modos
+  --order-card-fg: var(--color-on-surface);
   --order-card-media-bg: var(--color-placeholder);
-  --order-card-shadow: var(--elevation-card);
-  --order-card-shadow-hover: var(--elevation-card-hover);
   --order-card-inset: var(--space-3);
+  // Borde transparente en reposo y mostaza (tertiary) en hover. Está siempre
+  // ahí, así que la tarjeta no se mueve al aparecer.
+  --order-card-border: transparent;
+  --order-card-border-hover: var(--color-tertiary);
+  --order-card-border-width: var(--border-width-2);
+  --order-card-radius: var(--radius-card);
   --order-card-toggle-underline-hover: var(--border-width-2);
 
   position: relative;
@@ -20,14 +26,13 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--order-card-inset);
   padding: var(--order-card-inset);
-  background-color: var(--order-card-bg);
+  border: var(--order-card-border-width) solid var(--order-card-border);
+  border-radius: var(--order-card-radius);
   color: var(--order-card-fg);
-  box-shadow: var(--order-card-shadow);
-  transition: box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast);
 
-  // Igual que .action-card: la sombra se vuelve mostaza, sin mover la tarjeta
   @include hover {
-    --order-card-shadow: var(--order-card-shadow-hover);
+    --order-card-border: var(--order-card-border-hover);
   }
 }
 

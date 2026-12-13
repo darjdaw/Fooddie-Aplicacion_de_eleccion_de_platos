@@ -1,4 +1,4 @@
-import { obtenerTodos, crear } from "./almacen.js";
+import { obtenerTodos, crear, borrar } from "./almacen.js";
 import {
    vaciar,
    mostrarEstado,
@@ -34,7 +34,7 @@ async function cargarComandas() {
    }
 
    mostrarEstado(estado, "");
-   pintarComandas(contenedorComandas, comandas, abrirFichaPlato);
+   pintarComandas(contenedorComandas, comandas, abrirFichaPlato, eliminarDelPedido);
 }
 
 async function anadirAlPedido(plato) {
@@ -57,11 +57,33 @@ async function anadirAlPedido(plato) {
 
       comandas.push(nuevaComanda);
       mostrarEstado(estado, "");
-      pintarComandas(contenedorComandas, comandas, abrirFichaPlato);
+      pintarComandas(contenedorComandas, comandas, abrirFichaPlato, eliminarDelPedido);
       vaciar(selectorPlatos);
    } catch (error) {
       mostrarEstado(estado, "No se pudo añadir el plato. Inténtalo de nuevo.");
    }
+}
+
+async function eliminarDelPedido(comanda) {
+   const sesion = leerSesion();
+
+   if (sesion === null) {
+      mostrarEstado(estado, "Inicia sesión para quitar platos del pedido.");
+      return;
+   }
+
+   try {
+      await borrar("comandas", comanda.id);
+   } catch (error) {
+      mostrarEstado(estado, "No se pudo eliminar el plato. Inténtalo de nuevo.");
+      return;
+   }
+
+   comandas = comandas.filter((otra) => otra.id !== comanda.id);
+   pintarComandas(contenedorComandas, comandas, abrirFichaPlato, eliminarDelPedido);
+   // El aviso va en la zona de estado (role="status"): el lector de pantalla
+   // lo anuncia aunque el botón pulsado ya no exista.
+   mostrarEstado(estado, comanda.plato.nombre + " eliminado del pedido.");
 }
 
 async function cargarPlatos() {

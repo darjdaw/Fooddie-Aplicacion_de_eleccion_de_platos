@@ -33,6 +33,49 @@ Escribe el reset, los estilos de las etiquetas y los objetos (contenedor, pila, 
     - Comprobado: no queda ninguna ruta src/img y ninguna pantalla da errores 404 de imágenes.
     Uso de IA: Claude ha hecho el cambio de rutas y la comprobación; el código lo he revisado y subido yo.
 
+
+### Página de componentes (componentes.html) a partir de los tokens (12 dic)
+    Prompt: Vamos crear componentes.html con todos los componentes, sus
+    variantes y sus estados en modo claro y oscuro, usando solo los objetos y componentes que ya hay.
+    Después, varias peticiones cortas sobre lo que veía en la página, una por cambio, cada una en su zip.
+
+    Respuesta: una página en la raíz con la misma plantilla que el resto de pantallas (header, page-main,
+    footer). Todo sale de los tokens del proyecto.
+    - Cada componente aparece dos veces, en un panel con data-theme="light" y otro con data-theme="dark".
+      Como los colores semánticos usan light-dark(), fijar color-scheme en el panel pinta todo lo de
+      dentro en ese modo. Para eso la regla de data-theme de settings/_tokens.scss deja de limitarse a :root.
+    - Hover, foco y pulsado se ven fijos con el atributo data-state. Los mixins hover, focus-visible y
+      active de tools/_mixins.scss escriben la pseudoclase y el atributo en la misma regla, así que lo que
+      se ve es el estado real. Desactivado, error, abierto, activado y página actual usan los atributos de
+      verdad (disabled, aria-invalid, aria-expanded, aria-pressed, aria-current).
+    - Objetos: se enseñan container, stack, grid y el objeto nuevo cluster (fila que baja de línea).
+      grid tiene la variante --auto para poner los dos modos lado a lado.
+    - Componente nuevo showcase (solo para esta página): panel, nombre del modo, figura con su pie y
+      marco para el menú desplegable, con sus propios tokens de componente.
+    - Validada en el W3C (vnu) sin errores ni avisos.
+
+    Cambios realizados (en el orden de las entregas):
+    - Antes de la página, restos del bloque 3: el buscador lleva la mezcla BEM header__search, así la
+      cabecera ya no da estilo a .search; _page.scss pasa a _page-main.scss; se quita .button--primary,
+      que repetía .button (sin modificador es el botón principal).
+    - stack: el hueco por defecto se declara en cada .stack; antes una pila dentro de .stack--page
+      heredaba sus 80px.
+    - Estados reales: se quitan de la página los que no existen en la aplicación (menú con un enlace
+      marcado que parecía la página activa, desactivado de icon-button, add-button y campos,
+      section__title--right) y su CSS y tokens. Se queda el foco de teclado: lo comprobé con Tab en
+      cuatro pantallas y funciona en todo lo que se puede pulsar.
+    - Ficha del plato: se enseña sola, sin el velo .modal de pantalla completa, que tapaba la página.
+    - Menú hamburguesa (cambia en todas las pantallas):
+      - Hover con el color principal: red-350 con texto gray-950 en oscuro (6,05:1); en claro red-900 con
+        texto blanco (13,5:1), porque con red-500 ningún texto llega a 4,5:1.
+      - Foco: red-900 en claro y mostaza en oscuro (6,0:1), además del anillo.
+      - Sombra paralela mostaza en oscuro: la de antes era del mismo color que el menú y no se veía.
+      - Página actual: aria-current="page" en el enlace de cada pantalla, con el mismo color que la
+        sombra del menú para que parezca ya pulsado (navy con texto crema 11,15:1 en claro, mostaza con
+        texto navy 6,0:1 en oscuro).
+      - Tokens nuevos: --color-primary-strong, --color-on-primary-strong, --color-menu-shadow,
+        --color-on-menu-shadow, --color-menu-focus, --color-on-menu-focus y --elevation-menu.
+
 # DWEC
 
 ### Entidades plato y comanda
