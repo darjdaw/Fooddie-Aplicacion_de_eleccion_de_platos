@@ -13,6 +13,7 @@ import { init as initSorteo, destroy as destroySorteo } from "./views/sorteo.js"
 import { init as initUsuarios, destroy as destroyUsuarios } from "./views/usuarios.js";
 import { init as initMensajes, destroy as destroyMensajes } from "./views/mensajes.js";
 import { init as initContacto, destroy as destroyContacto } from "./views/contacto.js";
+import { init as initColecciones, destroy as destroyColecciones } from "./views/colecciones.js";
 
 const contenedor = document.getElementById("app");
 
@@ -64,6 +65,12 @@ const RUTAS = {
     destroy: destroyContacto,
     requiereSesion: true,
     titulo: "Contacto - Fooddie"
+  },
+  "/colecciones": {
+    init: initColecciones,
+    destroy: destroyColecciones,
+    requiereSesion: false,
+    titulo: "Mis colecciones - Fooddie"
   }
 };
 
@@ -78,6 +85,18 @@ function redirigirLogin() {
   sessionStorage.setItem("fooddie-ruta-origen", window.location.pathname);
   history.pushState(null, "", "/login");
   render("/login");
+}
+
+function actualizarMenuActivo(pathname) {
+  const enlaces = document.querySelectorAll(".menu__link");
+  enlaces.forEach((enlace) => {
+    const href = enlace.getAttribute("href");
+    if (href === pathname) {
+      enlace.setAttribute("aria-current", "page");
+    } else {
+      enlace.removeAttribute("aria-current");
+    }
+  });
 }
 
 async function render(pathname) {
@@ -114,6 +133,9 @@ async function render(pathname) {
 
   // Pintar sesión en cabecera (header es fijo en el shell)
   pintarSesion(leerSesion());
+
+  // Marcar el enlace activo del menú hamburguesa
+  actualizarMenuActivo(pathname);
 }
 
 function manejarClicEnlace(evento) {

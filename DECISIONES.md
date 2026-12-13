@@ -63,3 +63,27 @@
 - Variables de entorno: JWT_SECRET (valor por defecto solo en desarrollo; error si falta en
   producción) y JWT_EXPIRES_IN (por defecto 1d), documentados en server/.env.example sin valores
   reales.
+
+2026-12-14 · Hito 4 · Conversión a SPA (Fooddie)
+
+- Se convierte la aplicación multipágina en una Single Page Application con un único `index.html` que actúa como shell.
+- Enrutador propio con History API (`pushState`/`popstate`) sin dependencias nuevas (`js/router.js`).
+- Las vistas que requieren sesión (`/pedido`, `/sorteo`, `/usuarios`, `/mensajes`, `/contacto`) redirigen a `/login` si no hay sesión válida y vuelven a la vista de origen tras iniciar sesión.
+- Todas las vistas se montan con `document.createElement` y exponen `init(contenedor)` / `destroy(contenedor)`.
+- Se conserva el CSS existente de `scss/` y `css/main.css` y se mantiene `json-server` como backend durante el desarrollo.
+- Se añade pausa de 2 segundos tras login/registro para mostrar mensaje de éxito antes de navegar.
+- Se elimina el botón "Añadir" del selector de platos: clicar en un plato lo añade directamente.
+- Se cierra el menú hamburguesa al hacer clic fuera y el selector de platos al hacer clic fuera.
+- Se añade botón "Sortear aleatorio" en `/sorteo` que elige una idea al azar y la muestra en overlay (ficha de plato).
+- Vistas sin sesión: `/`, `/login`, `/registro`, `/colecciones`. `/componentes` queda como vitrina aislada fuera del flujo SPA.
+
+Trabajo con el agente (Opencode):
+- Qué se le pidió al agente: convertir la MPA estática en SPA con un solo `index.html`, enrutador con History API, vistas montadas con `document.createElement`, y todas las pantallas del mapa funcionando dentro de la SPA.
+- Qué cambió el usuario (estudiante): decisiones de alcance (quedarse en Fooddie/Vanilla JS, sin React), corrección de errores previos (título de `usuarios.html`, IDs de `comandas`, enlaces rotos), matices de UX (pausa de 2s tras login/registro, redirección a última vista visitada, cierre de menú al clic fuera, hover mostaza, eliminar botón "Añadir" y clic directo en plato).
+- Por qué: cumplir el enunciado del Hito 4 manteniendo la pila actual y sin dependencias nuevas.
+
+Características de POO de JavaScript reconocidas al escribir las clases de vista:
+- **Encapsulación**: variables privadas de módulo (`ideas`, `comensales`, `estado`) accesibles solo desde funciones exportadas (`montar`, `desmontar`, `sortearAleatorio`).
+- **Polimorfismo**: todas las vistas comparten la misma interfaz `init(contenedor)` / `destroy(contenedor)`, permitiendo que el trato al router sea uniforme sin importar la vista concreta.
+- **Composición**: el router orquesta vistas, y las vistas orquestan módulos de lógica (`pedido.js`, `comensales.js`, `usuarios.js`, etc.), separando la presentación de la lógica de negocio.
+- **Herencia de prototipos**: implícita en el uso de objetos DOM (`CustomEvent`, `history`, `sessionStorage`) y en la reutilización de métodos comunes a través de módulos.
