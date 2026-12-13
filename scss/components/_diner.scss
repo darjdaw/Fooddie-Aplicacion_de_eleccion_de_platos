@@ -1,15 +1,16 @@
 // ==========================================================================
 //   COMPONENTS — _diner.scss
 //   Una persona del pedido (o el grupo, con el modificador --group).
+//   El botón de quitar es el componente .close-button.
 // ==========================================================================
 
 @use "../tools/mixins" as *;
 
 .diner {
   // Tokens de componente
-  --diner-name-fg: var(--color-on-surface-accent);
-  --diner-remove-bg-hover: var(--color-tertiary);
-  --diner-remove-fg-hover: var(--color-on-tertiary);
+  --diner-name-fg: var(--color-on-surface);
+  --diner-name-size: var(--font-size-element-name);
+  --diner-name-line-height: var(--line-height-element-name);
 
   display: flex;
   align-items: flex-start;
@@ -23,12 +24,12 @@
   gap: var(--space-1);
 }
 
+// Mismo estilo que .food-card__title: 20px, negrita, sin mayúsculas
 .diner__name {
   color: var(--diner-name-fg);
-  font-size: var(--font-size-body);
+  font-size: var(--diner-name-size);
   font-weight: var(--font-weight-strong);
-  line-height: var(--line-height-body);
-  text-transform: uppercase;
+  line-height: var(--diner-name-line-height);
 }
 
 .diner__lines {
@@ -36,22 +37,4 @@
   font-weight: var(--font-weight-strong);
   line-height: var(--line-height-notification);
   text-transform: uppercase;
-}
-
-.diner__remove {
-  display: inline-grid;
-  place-items: center;
-  min-inline-size: var(--size-target);
-  min-block-size: var(--size-target);
-  border: var(--border-width-2) solid currentColor;
-  color: inherit;
-
-  @include hover {
-    background-color: var(--diner-remove-bg-hover);
-    color: var(--diner-remove-fg-hover);
-  }
-
-  @include focus-visible {
-    @include focus-ring;
-  }
 }

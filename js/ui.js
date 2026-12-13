@@ -124,12 +124,131 @@ export function pintarMensajes(lista, mensajes, motivos) {
 
 // ---------- Pedido ----------
 
-export function pintarComandas(contenedor, comandas, alMostrarMas, alEliminar) {
+// Textos por defecto: los de Organizar pedido. Decidir comida pasa los suyos
+// ("del sorteo") en el último parámetro, así las dos pantallas comparten la tarjeta.
+const TEXTOS_PEDIDO = {
+   vacio: "Todavía no hay platos en el pedido.",
+   lista: "del pedido",
+   mostrarCantidad: true,
+   // Comensales a los que se puede asignar un plato (además de "Grupo")
+   comensales: [],
+   alAsignar: null
+};
+
+// ---------- Píldora de comensal (owner-menu) ----------
+// Patrón de divulgación: botón con aria-expanded + lista de botones.
+// Solo puede haber un desplegable abierto; se cierra con Escape, al elegir
+// o al pulsar fuera.
+
+let menuAbierto = null;
+
+function cerrarMenuComensal(devolverFoco) {
+   if (menuAbierto === null) {
+      return;
+   }
+
+   const { boton, lista } = menuAbierto;
+   lista.hidden = true;
+   boton.setAttribute("aria-expanded", "false");
+   if (devolverFoco) {
+      boton.focus();
+   }
+   menuAbierto = null;
+}
+
+document.addEventListener("click", (evento) => {
+   if (menuAbierto !== null && !menuAbierto.raiz.contains(evento.target)) {
+      cerrarMenuComensal(false);
+   }
+});
+
+document.addEventListener("keydown", (evento) => {
+   if (evento.key === "Escape" && menuAbierto !== null) {
+      cerrarMenuComensal(true);
+   }
+});
+
+function crearMenuComensal(comanda, comensales, alAsignar) {
+   const nombreActual = comanda.esCompartido ? "Grupo" : (comanda.nombreUsuario || String(comanda.usuarioId));
+   const idLista = "comensal-plato-" + comanda.id;
+
+   const raiz = document.createElement("div");
+   raiz.className = "owner-menu";
+
+   const boton = document.createElement("button");
+   boton.type = "button";
+   boton.className = "owner-menu__toggle";
+   boton.setAttribute("aria-expanded", "false");
+   boton.setAttribute("aria-controls", idLista);
+   // El nombre visible va primero en el nombre accesible (WCAG 2.5.3)
+   boton.setAttribute("aria-label", nombreActual + ": cambiar a quién se asigna " + comanda.plato.nombre);
+
+   const textoBoton = document.createElement("span");
+   textoBoton.textContent = nombreActual;
+   const flecha = document.createElement("span");
+   flecha.setAttribute("aria-hidden", "true");
+   flecha.textContent = "▾";
+   boton.appendChild(textoBoton);
+   boton.appendChild(flecha);
+
+   const lista = document.createElement("ul");
+   lista.className = "owner-menu__list";
+   lista.id = idLista;
+   lista.hidden = true;
+
+   // "Grupo" siempre está; después, los comensales de la lista.
+   const opciones = [{ nombre: "Grupo", destino: null, elegida: Boolean(comanda.esCompartido) }].concat(
+      comensales.map((comensal) => ({
+         nombre: comensal.usuario,
+         destino: comensal,
+         elegida: !comanda.esCompartido && String(comensal.usuarioId) === String(comanda.usuarioId)
+      }))
+   );
+
+   opciones.forEach((opcion) => {
+      const item = document.createElement("li");
+      const botonOpcion = document.createElement("button");
+      botonOpcion.type = "button";
+      botonOpcion.className = "owner-menu__option";
+      botonOpcion.textContent = opcion.nombre;
+      if (opcion.elegida) {
+         botonOpcion.setAttribute("aria-current", "true");
+      }
+      botonOpcion.addEventListener("click", () => {
+         cerrarMenuComensal(true);
+         if (!opcion.elegida && alAsignar) {
+            alAsignar(comanda, opcion.destino);
+         }
+      });
+      item.appendChild(botonOpcion);
+      lista.appendChild(item);
+   });
+
+   boton.addEventListener("click", () => {
+      const estabaAbierto = menuAbierto !== null && menuAbierto.lista === lista;
+      cerrarMenuComensal(false);
+
+      if (!estabaAbierto) {
+         lista.hidden = false;
+         boton.setAttribute("aria-expanded", "true");
+         menuAbierto = { raiz, boton, lista };
+         lista.querySelector("button").focus();
+      }
+   });
+
+   raiz.appendChild(boton);
+   raiz.appendChild(lista);
+   return raiz;
+}
+
+export function pintarComandas(contenedor, comandas, alMostrarMas, alEliminar, textos = {}) {
+   const { vacio: textoVacio, lista, mostrarCantidad, comensales, alAsignar } = { ...TEXTOS_PEDIDO, ...textos };
+   menuAbierto = null;
    vaciar(contenedor);
 
    if (comandas.length === 0) {
       const vacio = document.createElement("p");
-      vacio.textContent = "Todavía no hay platos en el pedido.";
+      vacio.textContent = textoVacio;
       contenedor.appendChild(vacio);
       return;
    }
@@ -160,24 +279,19 @@ export function pintarComandas(contenedor, comandas, alMostrarMas, alEliminar) {
       meta.className = "order-card__meta";
       meta.textContent = [plato.tipo, plato.sitio].filter(Boolean).join(" · ");
 
-      const usuario = document.createElement("p");
-      usuario.className = "order-card__meta";
-      const destino = comanda.esCompartido ? "Grupo" : (comanda.nombreUsuario || comanda.usuarioId);
-      usuario.textContent = "Para: " + destino;
-
       const botonMas = document.createElement("button");
       botonMas.type = "button";
       botonMas.className = "order-card__toggle";
       botonMas.textContent = "Mostrar más";
       botonMas.addEventListener("click", () => alMostrarMas(comanda));
 
-      // Botón de eliminar: reutiliza el componente button (variantes
-      // --secondary y --small). El aria-label dice qué plato se quita.
+      // Botón de eliminar: el componente close-button (✕), el mismo que
+      // quita comensales. El aria-label dice qué plato se quita.
       const botonEliminar = document.createElement("button");
       botonEliminar.type = "button";
-      botonEliminar.className = "button button--secondary button--small";
-      botonEliminar.textContent = "Eliminar";
-      botonEliminar.setAttribute("aria-label", "Eliminar " + plato.nombre + " del pedido");
+      botonEliminar.className = "close-button order-card__close";
+      botonEliminar.textContent = "✕";
+      botonEliminar.setAttribute("aria-label", "Eliminar " + plato.nombre + " " + lista);
       botonEliminar.addEventListener("click", () => alEliminar(comanda));
 
       const cantidad = document.createElement("p");
@@ -187,12 +301,18 @@ export function pintarComandas(contenedor, comandas, alMostrarMas, alEliminar) {
 
       cuerpo.appendChild(titulo);
       cuerpo.appendChild(meta);
-      cuerpo.appendChild(usuario);
       cuerpo.appendChild(botonMas);
-      cuerpo.appendChild(botonEliminar);
       tarjeta.appendChild(media);
       tarjeta.appendChild(cuerpo);
-      tarjeta.appendChild(cantidad);
+      // Esquina inferior derecha: cantidad (si se muestra) y píldora del comensal
+      const esquina = document.createElement("div");
+      esquina.className = "order-card__corner";
+      if (mostrarCantidad) {
+         esquina.appendChild(cantidad);
+      }
+      esquina.appendChild(crearMenuComensal(comanda, comensales, alAsignar));
+      tarjeta.appendChild(esquina);
+      tarjeta.appendChild(botonEliminar);
       contenedor.appendChild(tarjeta);
    });
 }
@@ -226,6 +346,121 @@ export function pintarMenuPlatos(selector, platos, alAnadir, puedeAnadir) {
 
       item.appendChild(nombre);
       item.appendChild(botonSeleccionar);
+      lista.appendChild(item);
+   });
+
+   selector.appendChild(lista);
+}
+
+// ---------- Comensales ----------
+
+const formatoEuros = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+
+function euros(cantidad) {
+   return cantidad === null ? "—" : formatoEuros.format(cantidad);
+}
+
+// Líneas de datos (platos y precios) bajo el nombre de un comensal o del grupo.
+function pintarLineas(lista, lineas) {
+   vaciar(lista);
+
+   lineas.forEach((texto) => {
+      const linea = document.createElement("li");
+      linea.textContent = texto;
+      lista.appendChild(linea);
+   });
+}
+
+export function pintarResumenGrupo(lista, grupo) {
+   pintarLineas(lista, [
+      "Platos: " + grupo.platos,
+      "Precio total: " + euros(grupo.total),
+      "Precio por persona: " + euros(grupo.porPersona)
+   ]);
+}
+
+// Lista de comensales de la columna lateral. Cada uno lleva su ✕ (close-button)
+// con un aria-label que dice a quién se quita y de dónde ("del pedido", "del sorteo").
+export function pintarComensales(lista, comensales, alQuitar, destino, resumenes) {
+   vaciar(lista);
+
+   if (comensales.length === 0) {
+      const vacio = document.createElement("li");
+      vacio.className = "diners__empty";
+      vacio.textContent = "Todavía no hay comensales. Añádelos con el botón +.";
+      lista.appendChild(vacio);
+      return;
+   }
+
+   comensales.forEach((comensal) => {
+      const fila = document.createElement("li");
+      fila.className = "diner";
+
+      const datos = document.createElement("div");
+      datos.className = "diner__data";
+
+      const nombre = document.createElement("h3");
+      nombre.className = "diner__name";
+      nombre.textContent = comensal.usuario;
+
+      const botonQuitar = document.createElement("button");
+      botonQuitar.type = "button";
+      botonQuitar.className = "close-button";
+      botonQuitar.textContent = "✕";
+      botonQuitar.setAttribute("aria-label", "Quitar a " + comensal.usuario + " " + destino);
+      botonQuitar.addEventListener("click", () => alQuitar(comensal));
+
+      const lineas = document.createElement("ul");
+      lineas.className = "diner__lines";
+      const resumen = resumenes.get(comensal.id);
+      pintarLineas(lineas, [
+         "Platos: " + resumen.platos,
+         "Precio individual: " + euros(resumen.individual),
+         "Precio + grupo: " + euros(resumen.conGrupo)
+      ]);
+
+      datos.appendChild(nombre);
+      datos.appendChild(lineas);
+      fila.appendChild(datos);
+      fila.appendChild(botonQuitar);
+      lista.appendChild(fila);
+   });
+}
+
+// Desplegable con los usuarios registrados que aún no son comensales.
+export function pintarSelectorUsuarios(selector, usuarios, alAnadir, puedeAnadir) {
+   vaciar(selector);
+
+   if (usuarios.length === 0) {
+      const aviso = document.createElement("p");
+      aviso.className = "diner-picker__empty";
+      aviso.textContent = "Todos los usuarios registrados ya están en la lista.";
+      selector.appendChild(aviso);
+      return;
+   }
+
+   const lista = document.createElement("ul");
+   lista.className = "diner-picker__list";
+
+   usuarios.forEach((usuario) => {
+      const item = document.createElement("li");
+      item.className = "diner-picker__item";
+
+      const nombre = document.createElement("span");
+      nombre.className = "diner-picker__name";
+      nombre.textContent = usuario.usuario;
+
+      const botonAnadir = document.createElement("button");
+      botonAnadir.type = "button";
+      botonAnadir.className = "button button--small";
+      botonAnadir.textContent = "Añadir";
+      botonAnadir.setAttribute("aria-label", "Añadir a " + usuario.usuario);
+      botonAnadir.disabled = !puedeAnadir;
+      botonAnadir.title = puedeAnadir ? "" : "Inicia sesión para añadir comensales";
+      botonAnadir.addEventListener("click", () => alAnadir(usuario));
+
+      item.appendChild(nombre);
+      item.appendChild(botonAnadir);
       lista.appendChild(item);
    });
 

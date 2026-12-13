@@ -20,6 +20,8 @@
   --order-card-border-width: var(--border-width-2);
   --order-card-radius: var(--radius-card);
   --order-card-toggle-underline-hover: var(--border-width-2);
+  // Alto de la esquina inferior (píldora del comensal): el cuerpo deja ese hueco
+  --order-card-corner-space: calc(var(--size-target) + var(--space-2));
 
   position: relative;
   display: grid;
@@ -52,8 +54,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  // Hueco a la derecha para que el título no pase por debajo del botón ✕
+  padding-inline-end: var(--size-target);
   gap: var(--space-1);
-  padding-block-end: var(--space-6);
+  padding-block-end: var(--order-card-corner-space);
 }
 
 .order-card__title {
@@ -84,13 +88,27 @@
   }
 }
 
-.order-card__quantity {
+// Esquina inferior derecha: cantidad + píldora del comensal (.owner-menu)
+.order-card__corner {
   position: absolute;
   inset-block-end: var(--order-card-inset);
   inset-inline-end: var(--order-card-inset);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.order-card__quantity {
   color: var(--color-quantity);
   font-size: var(--font-size-notification);
   font-weight: var(--font-weight-strong);
   line-height: var(--line-height-notification);
   text-decoration: underline;
+}
+
+// Botón ✕ (componente .close-button) en la esquina superior derecha
+.order-card__close {
+  position: absolute;
+  inset-block-start: var(--order-card-inset);
+  inset-inline-end: var(--order-card-inset);
 }

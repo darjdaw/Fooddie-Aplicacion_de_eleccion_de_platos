@@ -104,59 +104,25 @@
     </section>
 
     <aside class="section order-layout__aside" aria-labelledby="titulo-comensales">
-      <h2 id="titulo-comensales" class="section__title section__title--left">Comensales</h2>
+      <h2 id="titulo-comensales" class="section__title section__title--left section__title--small">Comensales</h2>
 
-      <div class="diners">
+      <div class="diners" data-lista="pedido">
         <div class="diner diner--group">
           <div class="diner__data">
             <h3 class="diner__name">Grupo</h3>
-            <ul class="diner__lines">
-              <li>Platos:</li>
-              <li>Precio total</li>
-              <li>Precio por persona</li>
-            </ul>
+            <ul id="resumen-grupo" class="diner__lines"></ul>
           </div>
         </div>
 
-        <ul class="diners__list">
-          <li class="diner">
-            <div class="diner__data">
-              <h3 class="diner__name">User 1</h3>
-              <ul class="diner__lines">
-                <li>Platos:</li>
-                <li>Precio individual</li>
-                <li>Precio + grupo</li>
-              </ul>
-            </div>
-            <button type="button" class="diner__remove" aria-label="Quitar a User 1 del pedido">✕</button>
-          </li>
-          <li class="diner">
-            <div class="diner__data">
-              <h3 class="diner__name">User 2</h3>
-              <ul class="diner__lines">
-                <li>Platos:</li>
-                <li>Precio individual</li>
-                <li>Precio + grupo</li>
-              </ul>
-            </div>
-            <button type="button" class="diner__remove" aria-label="Quitar a User 2 del pedido">✕</button>
-          </li>
-          <li class="diner">
-            <div class="diner__data">
-              <h3 class="diner__name">User 3</h3>
-              <ul class="diner__lines">
-                <li>Platos:</li>
-                <li>Precio individual</li>
-                <li>Precio + grupo</li>
-              </ul>
-            </div>
-            <button type="button" class="diner__remove" aria-label="Quitar a User 3 del pedido">✕</button>
-          </li>
-        </ul>
+        <p id="estado-comensales" class="status" role="status" aria-live="polite"></p>
 
-        <button type="button" class="add-button add-button--small" aria-label="Añadir comensal">
+        <ul id="listado-comensales" class="diners__list"></ul>
+
+        <button id="btn-anadir-comensal" type="button" class="add-button add-button--small" aria-label="Añadir comensal" aria-controls="selector-comensales" aria-expanded="false">
           <img src="img/btn-add.svg" alt="" class="add-button__icon">
         </button>
+
+        <div id="selector-comensales" class="diner-picker"></div>
 
         <p class="diners__code">Código grupo: <strong>asd123?!</strong></p>
       </div>
@@ -211,6 +177,7 @@
 </footer>
 
 <script type="module" src="./js/pedido.js"></script>
+<script type="module" src="js/comensales.js"></script>
 <script type="module" src="js/main.js"></script>
 
 

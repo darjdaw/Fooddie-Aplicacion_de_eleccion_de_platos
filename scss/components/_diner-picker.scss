@@ -1,0 +1,41 @@
+// ==========================================================================
+//   COMPONENTS — _diner-picker.scss
+//   Desplegable de usuarios registrados para añadir como comensales.
+//   Lo crea ui.js (pintarSelectorUsuarios). Mismo aspecto que .dish-selector,
+//   pero en una sola columna porque vive en la columna lateral.
+// ==========================================================================
+
+.diner-picker {
+  // Tokens de componente
+  --diner-picker-bg: var(--color-surface-raised);
+  --diner-picker-fg: var(--color-on-surface-raised);
+
+  // Cerrado (vacío) no ocupa sitio ni suma el gap de .diners
+  &:empty {
+    display: none;
+  }
+}
+
+.diner-picker__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.diner-picker__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-control-gap);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  background-color: var(--diner-picker-bg);
+  color: var(--diner-picker-fg);
+}
+
+.diner-picker__name,
+.diner-picker__empty {
+  font-size: var(--font-size-notification);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-notification);
+}

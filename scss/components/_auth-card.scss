@@ -88,12 +88,6 @@
   line-height: var(--line-height-element-name);
 }
 
-.auth-card__color-blocks {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-card-inset);
-}
-
 .auth-card__link-text {
   color: var(--auth-card-muted);
   font-size: var(--font-size-notification);

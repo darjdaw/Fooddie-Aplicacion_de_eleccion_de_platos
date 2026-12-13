@@ -191,17 +191,18 @@
   "comandas": [
     {
       "plato": {
-        "id": "plato_002",
-        "nombre": "Gyozas a la Plancha (6 uds)",
-        "descripcion": "Empanadillas japonesas rellenas de cerdo y verduras con salsa de soja y jengibre.",
-        "imagenUrl": "img/fotos/15.jpg",
-        "precio": 6.52331232321,
-        "tipo": "Entrante",
-        "sitio": "Ramen Ramon",
+        "id": "plato_009",
+        "nombre": "Poke Bowl de Salmón y Mango",
+        "descripcion": "Base de arroz de sushi con salmón marinado, aguacate, mango, edamame y sésamo.",
+        "imagenUrl": "img/fotos/3.jpg",
+        "precio": 12.9,
+        "tipo": "Hawaiana",
+        "sitio": "Aloha Bowl",
         "etiquetas": [
-          "entrante",
-          "compartir",
-          "japonesa"
+          "poke",
+          "saludable",
+          "salmon",
+          "fresco"
         ]
       },
       "cantidad": 1,
@@ -234,18 +235,17 @@
     },
     {
       "plato": {
-        "id": "plato_004",
-        "nombre": "Burrata con Tomate Seco",
-        "descripcion": "Queso burrata fresco acompañado de tomates cherry confitados, albahaca y aceite de oliva.",
-        "imagenUrl": "img/fotos/10.jpg",
-        "precio": 9.5,
+        "id": "plato_002",
+        "nombre": "Gyozas a la Plancha (6 uds)",
+        "descripcion": "Empanadillas japonesas rellenas de cerdo y verduras con salsa de soja y jengibre.",
+        "imagenUrl": "img/fotos/15.jpg",
+        "precio": 6.52331232321,
         "tipo": "Entrante",
-        "sitio": "La Trattoria",
+        "sitio": "Ramen Ramon",
         "etiquetas": [
           "entrante",
-          "queso",
-          "vegetariana",
-          "compartir"
+          "compartir",
+          "japonesa"
         ]
       },
       "cantidad": 1,
@@ -275,6 +275,224 @@
       "nombreUsuario": "Pepe",
       "esCompartido": false,
       "id": 4
+    },
+    {
+      "plato": {
+        "id": "plato_001",
+        "nombre": "Ramen Tonkotsu Especial",
+        "descripcion": "Caldo de cerdo cocinado a fuego lento con fideos artesanales, huevo marinado y chashu.",
+        "imagenUrl": "img/fotos/11.jpg",
+        "precio": 13.5,
+        "tipo": "Japonesa",
+        "sitio": "Ramen Ramon",
+        "etiquetas": [
+          "ramen",
+          "noodles",
+          "caliente",
+          "novedad"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 5
+    },
+    {
+      "plato": {
+        "id": "plato_003",
+        "nombre": "Pizza Trufa y Champiñones",
+        "descripcion": "Masa fermentada 48h con base de mozzarella fior di latte, crema de trufa y portobello.",
+        "imagenUrl": "img/fotos/7.jpg",
+        "precio": 14,
+        "tipo": "Italiana",
+        "sitio": "La Trattoria",
+        "etiquetas": [
+          "pizza",
+          "trufa",
+          "vegetariana",
+          "compartir"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 6
+    },
+    {
+      "plato": {
+        "id": "plato_005",
+        "nombre": "Smash Burger Doble Bacon",
+        "descripcion": "Doble carne de vaca madurada a la plancha, cheddar fundido, bacon crujiente y salsa house.",
+        "imagenUrl": "img/fotos/5.jpg",
+        "precio": 12.8,
+        "tipo": "Americana",
+        "sitio": "Burger Queen",
+        "etiquetas": [
+          "hamburguesa",
+          "bacon",
+          "rapida",
+          "novedad"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 7
+    },
+    {
+      "plato": {
+        "id": "plato_007",
+        "nombre": "Tacos al Pastor (3 uds)",
+        "descripcion": "Tortillas de maíz con cerdo adobado en axiote, piña asada, cilantro y cebolla.",
+        "imagenUrl": "img/fotos/6.jpg",
+        "precio": 10.5,
+        "tipo": "Mexicana",
+        "sitio": "Cantina Norte",
+        "etiquetas": [
+          "tacos",
+          "mexicana",
+          "pina"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 8
+    },
+    {
+      "plato": {
+        "id": "plato_004",
+        "nombre": "Burrata con Tomate Seco",
+        "descripcion": "Queso burrata fresco acompañado de tomates cherry confitados, albahaca y aceite de oliva.",
+        "imagenUrl": "img/fotos/10.jpg",
+        "precio": 9.5,
+        "tipo": "Entrante",
+        "sitio": "La Trattoria",
+        "etiquetas": [
+          "entrante",
+          "queso",
+          "vegetariana",
+          "compartir"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 9
+    },
+    {
+      "plato": {
+        "id": "plato_003",
+        "nombre": "Pizza Trufa y Champiñones",
+        "descripcion": "Masa fermentada 48h con base de mozzarella fior di latte, crema de trufa y portobello.",
+        "imagenUrl": "img/fotos/7.jpg",
+        "precio": 14,
+        "tipo": "Italiana",
+        "sitio": "La Trattoria",
+        "etiquetas": [
+          "pizza",
+          "trufa",
+          "vegetariana",
+          "compartir"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 10
+    },
+    {
+      "plato": {
+        "id": "plato_003",
+        "nombre": "Pizza Trufa y Champiñones",
+        "descripcion": "Masa fermentada 48h con base de mozzarella fior di latte, crema de trufa y portobello.",
+        "imagenUrl": "img/fotos/7.jpg",
+        "precio": 14,
+        "tipo": "Italiana",
+        "sitio": "La Trattoria",
+        "etiquetas": [
+          "pizza",
+          "trufa",
+          "vegetariana",
+          "compartir"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 11
+    }
+  ],
+  "ideas": [
+    {
+      "plato": {
+        "id": "plato_001",
+        "nombre": "Ramen Tonkotsu Especial",
+        "descripcion": "Caldo de cerdo cocinado a fuego lento con fideos artesanales, huevo marinado y chashu.",
+        "imagenUrl": "img/fotos/11.jpg",
+        "precio": 13.5,
+        "tipo": "Japonesa",
+        "sitio": "Ramen Ramon",
+        "etiquetas": [
+          "ramen",
+          "noodles",
+          "caliente",
+          "novedad"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 1
+    },
+    {
+      "plato": {
+        "id": "plato_002",
+        "nombre": "Gyozas a la Plancha (6 uds)",
+        "descripcion": "Empanadillas japonesas rellenas de cerdo y verduras con salsa de soja y jengibre.",
+        "imagenUrl": "img/fotos/15.jpg",
+        "precio": 6.52331232321,
+        "tipo": "Entrante",
+        "sitio": "Ramen Ramon",
+        "etiquetas": [
+          "entrante",
+          "compartir",
+          "japonesa"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": true,
+      "id": 2
+    }
+  ],
+  "comensales": [
+    {
+      "usuarioId": 1,
+      "usuario": "Ana",
+      "lista": "sorteo",
+      "id": 1
+    },
+    {
+      "usuarioId": 2,
+      "usuario": "Pepe",
+      "lista": "sorteo",
+      "id": 2
+    },
+    {
+      "usuarioId": 3,
+      "usuario": "Lexinad",
+      "lista": "sorteo",
+      "id": 3
     }
   ]
 }

@@ -1,4 +1,4 @@
-import { obtenerTodos, crear, borrar } from "./almacen.js";
+import { obtenerTodos, crear, borrar, actualizar } from "./almacen.js";
 import {
    vaciar,
    mostrarEstado,
@@ -22,6 +22,17 @@ const filtroTipo = document.getElementById("filtro-tipo");
 const orden = document.getElementById("orden-platos");
 
 let comandas = [];
+// Comensales de la columna lateral: llegan de comensales.js.
+let comensales = [];
+
+function pintarPedido() {
+   pintarComandas(contenedorComandas, comandas, abrirFichaPlato, eliminarDelPedido, {
+      comensales,
+      alAsignar: asignarPlato
+   });
+   // comensales.js recalcula platos y precios de cada comensal y del grupo.
+   document.dispatchEvent(new CustomEvent("platos-cambiados", { detail: comandas }));
+}
 
 async function cargarComandas() {
    mostrarEstado(estado, "Cargando pedido...");
@@ -34,7 +45,7 @@ async function cargarComandas() {
    }
 
    mostrarEstado(estado, "");
-   pintarComandas(contenedorComandas, comandas, abrirFichaPlato, eliminarDelPedido);
+   pintarPedido();
 }
 
 async function anadirAlPedido(plato) {
@@ -57,7 +68,7 @@ async function anadirAlPedido(plato) {
 
       comandas.push(nuevaComanda);
       mostrarEstado(estado, "");
-      pintarComandas(contenedorComandas, comandas, abrirFichaPlato, eliminarDelPedido);
+      pintarPedido();
       vaciar(selectorPlatos);
    } catch (error) {
       mostrarEstado(estado, "No se pudo añadir el plato. Inténtalo de nuevo.");
@@ -80,11 +91,45 @@ async function eliminarDelPedido(comanda) {
    }
 
    comandas = comandas.filter((otra) => otra.id !== comanda.id);
-   pintarComandas(contenedorComandas, comandas, abrirFichaPlato, eliminarDelPedido);
+   pintarPedido();
    // El aviso va en la zona de estado (role="status"): el lector de pantalla
    // lo anuncia aunque el botón pulsado ya no exista.
    mostrarEstado(estado, comanda.plato.nombre + " eliminado del pedido.");
 }
+
+// Cambia a quién se asigna un plato. destino null = Grupo (plato compartido).
+async function asignarPlato(elemento, destino) {
+   if (leerSesion() === null) {
+      mostrarEstado(estado, "Inicia sesión para asignar platos.");
+      return;
+   }
+
+   const cambios = destino === null
+      ? { esCompartido: true }
+      : { esCompartido: false, usuarioId: destino.usuarioId, nombreUsuario: destino.usuario };
+
+   try {
+      const actualizado = await actualizar("comandas", elemento.id, cambios);
+      comandas = comandas.map((otro) => (otro.id === actualizado.id ? actualizado : otro));
+   } catch (error) {
+      mostrarEstado(estado, "No se pudo cambiar el comensal del plato. Inténtalo de nuevo.");
+      return;
+   }
+
+   mostrarEstado(estado, "");
+   pintarPedido();
+   // La tarjeta se ha vuelto a pintar: el foco vuelve a su píldora, que
+   // ya anuncia el comensal nuevo.
+   const pildora = document.querySelector('[aria-controls="comensal-plato-' + elemento.id + '"]');
+   if (pildora !== null) {
+      pildora.focus();
+   }
+}
+
+document.addEventListener("comensales-cambiados", (evento) => {
+   comensales = evento.detail;
+   pintarPedido();
+});
 
 async function cargarPlatos() {
    const parametros = new URLSearchParams();

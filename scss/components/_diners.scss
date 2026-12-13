@@ -15,6 +15,12 @@
   gap: var(--space-card-inset);
 }
 
+// Aviso de lista vacía (lo pinta ui.js)
+.diners__empty {
+  font-size: var(--font-size-notification);
+  line-height: var(--line-height-notification);
+}
+
 // Código del grupo: texto rojo pequeño → token de acento con contraste AA
 .diners__code {
   color: var(--color-on-surface-accent);
