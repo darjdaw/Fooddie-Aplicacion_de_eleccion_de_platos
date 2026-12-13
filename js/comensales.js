@@ -1,7 +1,3 @@
-// Comensales: columna lateral de Organizar pedido y de Decidir comida.
-// Se añaden usuarios registrados (colección "usuarios") y se guardan en la
-// colección "comensales" de json-server. Cada pantalla tiene su propia lista,
-// que se lee del atributo data-lista del bloque .diners ("pedido" o "sorteo").
 import { obtenerTodos, crear, borrar } from "./almacen.js";
 import { vaciar, mostrarEstado, pintarComensales, pintarSelectorUsuarios, pintarResumenGrupo } from "./ui.js";
 import { leerSesion } from "./sesion.js";
@@ -67,11 +63,8 @@ function iniciarComensales(bloque) {
    const resumenGrupo = document.getElementById("resumen-grupo");
 
    let comensales = [];
-   // Platos de la pantalla (comandas o ideas). Llegan con el evento
-   // "platos-cambiados" que lanzan pedido.js y sorteo.js.
    let platos = [];
 
-   // pedido.js y sorteo.js necesitan la lista para el desplegable de cada plato.
    function avisarCambio() {
       document.dispatchEvent(new CustomEvent("comensales-cambiados", { detail: comensales }));
    }
@@ -106,8 +99,6 @@ function iniciarComensales(bloque) {
          mostrarEstado(estado, "No se pudieron cargar los usuarios.");
          return;
       }
-
-      // Solo los que aún no están en la lista.
       const libres = usuarios.filter(
          (usuario) => !comensales.some((comensal) => String(comensal.usuarioId) === String(usuario.id))
       );
@@ -170,7 +161,6 @@ function iniciarComensales(bloque) {
       pintar();
       avisarCambio();
 
-      // Si el desplegable está abierto, el usuario quitado vuelve a aparecer.
       if (selector.firstChild) {
          mostrarUsuarios();
       }

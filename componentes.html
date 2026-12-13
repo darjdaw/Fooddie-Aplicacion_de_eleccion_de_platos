@@ -19,18 +19,19 @@
       <img src="img/fooddie.svg" alt="fooddie" class="header__logo-img">
     </a>
 
-    <div class="search header__search">
+    <div id="buscador-cabecera-1" class="search header__search">
       <input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones">
     </div>
 
     <div class="header__actions">
-      <button type="button" class="icon-button">
+      <button type="button" class="search-toggle header__search-toggle" aria-expanded="false" aria-controls="buscador-cabecera-1" aria-label="Mostrar el buscador"></button>
+      <button type="button" class="icon-button header__extra-action">
         <img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon">
       </button>
-      <button type="button" class="icon-button">
+      <button type="button" class="icon-button header__extra-action">
         <img src="img/icon-history.svg" alt="Historial" class="icon-button__icon">
       </button>
-      <button type="button" class="icon-button">
+      <button type="button" class="icon-button header__extra-action">
         <img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon">
       </button>
       <button type="button" class="icon-button icon-button--theme" aria-pressed="false">
@@ -65,7 +66,7 @@
 
 <div class="stack">
   <h1>Componentes</h1>
-  <p>Todos los objetos y componentes de Fooddie, con sus variantes y estados, en modo claro y en modo oscuro. Cada panel fija su modo con <code>data-theme</code>, así que se ven los dos a la vez sea cual sea el tema de la página.</p>
+  <p>Todos los objetos y componentes de Fooddie, con sus variantes y estados, en modo claro y en modo oscuro. Cada panel fija su modo con <code>data-theme</code>, así que se ven los dos a la vez sea cual sea el tema de la página. El <code>&lt;main&gt;</code> de cada pantalla es <code>page-main</code> (solo el aire de arriba) con los objetos <code>container</code> y <code>stack--page</code>.</p>
   <p>Los estados que dependen del ratón o del teclado (hover, foco y pulsado) se enseñan fijos con el atributo <code>data-state</code>: el mixin de Sass que escribe cada estado (<code>tools/_mixins.scss</code>) aplica la misma regla a la pseudoclase y al atributo, así que lo que se ve aquí es exactamente el estado real. Solo se enseñan los estados que existen en la aplicación. Desactivado, error, abierto y activado usan los atributos reales (<code>disabled</code>, <code>aria-invalid</code>, <code>aria-expanded</code>, <code>aria-pressed</code>). Todos los ejemplos siguen funcionando con el ratón y el teclado.</p>
 </div>
 
@@ -123,8 +124,8 @@
 </section>
 
 <section class="stack" aria-labelledby="c-header">
-  <h2 id="c-header"><code>header</code></h2>
-  <p>Cabecera común: <code>header__logo</code>, <code>header__search</code> (mezcla con <code>search</code>), <code>header__actions</code>, <code>header__user</code>, <code>header__welcome</code>, <code>header__session</code> y <code>header__avatar</code>. Por debajo de 40rem de ancho del contenedor (container query) el buscador baja a su fila y se oculta el saludo.</p>
+  <h2 id="c-header">header</h2>
+  <p>Cabecera común: <code>header__logo</code>, <code>header__search</code> (mezcla con <code>search</code>), <code>header__actions</code>, <code>header__user</code>, <code>header__welcome</code>, <code>header__session</code> y <code>header__avatar</code>. Móvil primero: por debajo de 40rem de ancho del contenedor (<code>from($bp-sm, header)</code>, container query) todo va en una línea con controles de 32px, se ocultan el saludo y los iconos <code>header__extra-action</code> (compartir, historial y avisos), y el buscador se pliega tras la lupa <code>header__search-toggle</code> (componente <code>search-toggle</code>). Desde 40rem se ve todo en una fila con el buscador abierto.</p>
   <div class="stack">
 <section class="showcase stack" data-theme="light" aria-label="header, modo claro">
 <p class="showcase__mode">Modo claro</p>
@@ -134,13 +135,14 @@
     <a href="index.html" class="header__logo">
       <img src="img/fooddie.svg" alt="fooddie, ir al inicio" class="header__logo-img">
     </a>
-    <div class="search header__search">
+    <div id="buscador-cabecera-2" class="search header__search">
       <input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones">
     </div>
     <div class="header__actions">
-      <button type="button" class="icon-button"><img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon"></button>
-      <button type="button" class="icon-button"><img src="img/icon-history.svg" alt="Historial" class="icon-button__icon"></button>
-      <button type="button" class="icon-button"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+      <button type="button" class="search-toggle header__search-toggle" aria-expanded="false" aria-controls="buscador-cabecera-2" aria-label="Mostrar el buscador"></button>
+      <button type="button" class="icon-button header__extra-action"><img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon"></button>
+      <button type="button" class="icon-button header__extra-action"><img src="img/icon-history.svg" alt="Historial" class="icon-button__icon"></button>
+      <button type="button" class="icon-button header__extra-action"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
       <button type="button" class="icon-button" aria-pressed="false"><img src="img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon"></button>
     </div>
     <div class="header__user">
@@ -172,13 +174,14 @@
     <a href="index.html" class="header__logo">
       <img src="img/fooddie.svg" alt="fooddie, ir al inicio" class="header__logo-img">
     </a>
-    <div class="search header__search">
+    <div id="buscador-cabecera-3" class="search header__search">
       <input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones">
     </div>
     <div class="header__actions">
-      <button type="button" class="icon-button"><img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon"></button>
-      <button type="button" class="icon-button"><img src="img/icon-history.svg" alt="Historial" class="icon-button__icon"></button>
-      <button type="button" class="icon-button"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+      <button type="button" class="search-toggle header__search-toggle" aria-expanded="false" aria-controls="buscador-cabecera-3" aria-label="Mostrar el buscador"></button>
+      <button type="button" class="icon-button header__extra-action"><img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon"></button>
+      <button type="button" class="icon-button header__extra-action"><img src="img/icon-history.svg" alt="Historial" class="icon-button__icon"></button>
+      <button type="button" class="icon-button header__extra-action"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
       <button type="button" class="icon-button" aria-pressed="false"><img src="img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon"></button>
     </div>
     <div class="header__user">
@@ -227,13 +230,14 @@
     <a href="index.html" class="header__logo">
       <img src="img/fooddie.svg" alt="fooddie, ir al inicio" class="header__logo-img">
     </a>
-    <div class="search header__search">
+    <div id="buscador-cabecera-4" class="search header__search">
       <input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones">
     </div>
     <div class="header__actions">
-      <button type="button" class="icon-button"><img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon"></button>
-      <button type="button" class="icon-button"><img src="img/icon-history.svg" alt="Historial" class="icon-button__icon"></button>
-      <button type="button" class="icon-button"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+      <button type="button" class="search-toggle header__search-toggle" aria-expanded="false" aria-controls="buscador-cabecera-4" aria-label="Mostrar el buscador"></button>
+      <button type="button" class="icon-button header__extra-action"><img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon"></button>
+      <button type="button" class="icon-button header__extra-action"><img src="img/icon-history.svg" alt="Historial" class="icon-button__icon"></button>
+      <button type="button" class="icon-button header__extra-action"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
       <button type="button" class="icon-button" aria-pressed="false"><img src="img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon"></button>
     </div>
     <div class="header__user">
@@ -265,13 +269,14 @@
     <a href="index.html" class="header__logo">
       <img src="img/fooddie.svg" alt="fooddie, ir al inicio" class="header__logo-img">
     </a>
-    <div class="search header__search">
+    <div id="buscador-cabecera-5" class="search header__search">
       <input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar platos y colecciones">
     </div>
     <div class="header__actions">
-      <button type="button" class="icon-button"><img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon"></button>
-      <button type="button" class="icon-button"><img src="img/icon-history.svg" alt="Historial" class="icon-button__icon"></button>
-      <button type="button" class="icon-button"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
+      <button type="button" class="search-toggle header__search-toggle" aria-expanded="false" aria-controls="buscador-cabecera-5" aria-label="Mostrar el buscador"></button>
+      <button type="button" class="icon-button header__extra-action"><img src="img/icon-share.svg" alt="Compartir" class="icon-button__icon"></button>
+      <button type="button" class="icon-button header__extra-action"><img src="img/icon-history.svg" alt="Historial" class="icon-button__icon"></button>
+      <button type="button" class="icon-button header__extra-action"><img src="img/icon-notifications.svg" alt="Avisos" class="icon-button__icon"></button>
       <button type="button" class="icon-button" aria-pressed="false"><img src="img/icon-darkmode.svg" alt="Modo nocturno" class="icon-button__icon"></button>
     </div>
     <div class="header__user">
@@ -316,7 +321,7 @@
 </section>
 
 <section class="stack" aria-labelledby="c-search">
-  <h2 id="c-search"><code>search</code></h2>
+  <h2 id="c-search">search</h2>
   <p>Buscador en forma de píldora. Solo decide su aspecto; el ancho lo pone quien lo contiene (<code>header__search</code>).</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="search, modo claro">
@@ -356,8 +361,108 @@
   </div>
 </section>
 
+<section class="stack" aria-labelledby="c-search-toggle">
+  <h2 id="c-search-toggle">search-toggle</h2>
+  <p>Botón redondo con lupa que abre y cierra un buscador. Mismo aspecto que <code>field__icon</code> (el círculo rojo de los campos de login y registro), pero es un <code>&lt;button&gt;</code> con <code>aria-expanded</code>, <code>aria-controls</code> y <code>aria-label</code>. En la cabecera solo aparece en móvil (<code>header__search-toggle</code>) y lo maneja <code>js/main.js</code>. Hover y abierto en mostaza; foco visible.</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="search-toggle, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="cluster">
+<figure class="showcase__specimen">
+<button type="button" class="search-toggle" aria-expanded="false" aria-controls="buscador-demo-claro-1" aria-label="Mostrar el buscador (ejemplo)"></button>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="search-toggle" aria-expanded="false" aria-controls="buscador-demo-claro-2" aria-label="Mostrar el buscador (ejemplo)" data-state="hover"></button>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="search-toggle" aria-expanded="true" aria-controls="buscador-demo-claro-3" aria-label="Ocultar el buscador (ejemplo)"></button>
+<figcaption class="showcase__label">Abierto (aria-expanded="true")</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="search-toggle" aria-expanded="false" aria-controls="buscador-demo-claro-4" aria-label="Mostrar el buscador (ejemplo)" data-state="focus"></button>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+</div>
+<div id="buscador-demo-claro-3" class="search"><input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar (ejemplo, modo claro)"></div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="search-toggle, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="cluster">
+<figure class="showcase__specimen">
+<button type="button" class="search-toggle" aria-expanded="false" aria-controls="buscador-demo-oscuro-1" aria-label="Mostrar el buscador (ejemplo)"></button>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="search-toggle" aria-expanded="false" aria-controls="buscador-demo-oscuro-2" aria-label="Mostrar el buscador (ejemplo)" data-state="hover"></button>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="search-toggle" aria-expanded="true" aria-controls="buscador-demo-oscuro-3" aria-label="Ocultar el buscador (ejemplo)"></button>
+<figcaption class="showcase__label">Abierto (aria-expanded="true")</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<button type="button" class="search-toggle" aria-expanded="false" aria-controls="buscador-demo-oscuro-4" aria-label="Mostrar el buscador (ejemplo)" data-state="focus"></button>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+</div>
+<div id="buscador-demo-oscuro-3" class="search"><input type="search" class="search__input" placeholder="Buscar..." aria-label="Buscar (ejemplo, modo oscuro)"></div>
+</section>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="c-back-to-top">
+  <h2 id="c-back-to-top">back-to-top</h2>
+  <p>Botón fijo abajo a la derecha para volver arriba. Solo se ve en móvil: desde 40rem de ancho de ventana (<code>from($bp-sm)</code>) se oculta. Es un enlace a <code>#top</code> con <code>aria-label</code>, sin JS; el desplazamiento suave lo pone el reset solo si no se ha pedido menos movimiento (<code>prefers-reduced-motion</code>). Mismo círculo rojo que <code>search-toggle</code>, con sombra de tarjeta. Hover en mostaza, active sin sombra y foco visible. Aquí van con <code>back-to-top--demo</code> (en su sitio y visibles a cualquier ancho); el de verdad está en la esquina de esta página en móvil.</p>
+  <div class="grid grid--auto">
+<section class="showcase stack" data-theme="light" aria-label="back-to-top, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="cluster">
+<figure class="showcase__specimen">
+<a class="back-to-top back-to-top--demo" href="#top" aria-label="Volver arriba (ejemplo)"><svg class="back-to-top__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<a class="back-to-top back-to-top--demo" href="#top" aria-label="Volver arriba (ejemplo)" data-state="hover"><svg class="back-to-top__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<a class="back-to-top back-to-top--demo" href="#top" aria-label="Volver arriba (ejemplo)" data-state="active"><svg class="back-to-top__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<figcaption class="showcase__label">Active (sin sombra)</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<a class="back-to-top back-to-top--demo" href="#top" aria-label="Volver arriba (ejemplo)" data-state="focus"><svg class="back-to-top__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="back-to-top, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="cluster">
+<figure class="showcase__specimen">
+<a class="back-to-top back-to-top--demo" href="#top" aria-label="Volver arriba (ejemplo)"><svg class="back-to-top__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<figcaption class="showcase__label">Por defecto</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<a class="back-to-top back-to-top--demo" href="#top" aria-label="Volver arriba (ejemplo)" data-state="hover"><svg class="back-to-top__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<figcaption class="showcase__label">Hover</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<a class="back-to-top back-to-top--demo" href="#top" aria-label="Volver arriba (ejemplo)" data-state="active"><svg class="back-to-top__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<figcaption class="showcase__label">Active (sin sombra)</figcaption>
+</figure>
+<figure class="showcase__specimen">
+<a class="back-to-top back-to-top--demo" href="#top" aria-label="Volver arriba (ejemplo)" data-state="focus"><svg class="back-to-top__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<figcaption class="showcase__label">Foco</figcaption>
+</figure>
+</div>
+</section>
+  </div>
+</section>
+
 <section class="stack" aria-labelledby="c-icon-button">
-  <h2 id="c-icon-button"><code>icon-button</code></h2>
+  <h2 id="c-icon-button">icon-button</h2>
   <p>Botón de icono de la cabecera. Variantes: <code>--menu</code> (abierto con <code>aria-expanded="true"</code>) y <code>--theme</code> (activado con <code>aria-pressed="true"</code>).</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="icon-button, modo claro">
@@ -422,13 +527,13 @@
 </section>
 
 <section class="stack" aria-labelledby="c-menu">
-  <h2 id="c-menu"><code>menu</code></h2>
+  <h2 id="c-menu">menu</h2>
   <p>Menú desplegable de la cabecera (<code>menu__list</code>, <code>menu__item</code>, <code>menu__link</code>), abierto. El enlace de la página en la que estás lleva <code>aria-current="page"</code> (aquí, Inicio). Debajo, los estados de un enlace del menú: el hover es mostaza en los dos modos.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="menu, modo claro">
 <p class="showcase__mode">Modo claro</p>
 <figure class="showcase__specimen showcase__specimen--wide">
-<div class="showcase__frame"><div class="header__user"><nav id="menu-demo-claro-abierto" class="menu" aria-label="Menú principal (ejemplo, modo claro-abierto)">
+<div class="showcase__frame showcase__frame--end"><div class="header__user"><nav id="menu-demo-claro-abierto" class="menu" aria-label="Menú principal (ejemplo, modo claro-abierto)">
         <ul class="menu__list">
           <li class="menu__item"><a class="menu__link" href="index.html" aria-current="page">Inicio</a></li>
           <li class="menu__item"><a class="menu__link" href="decidir-comida.html">Decidir comida</a></li>
@@ -463,7 +568,7 @@
 <section class="showcase stack" data-theme="dark" aria-label="menu, modo oscuro">
 <p class="showcase__mode">Modo oscuro</p>
 <figure class="showcase__specimen showcase__specimen--wide">
-<div class="showcase__frame"><div class="header__user"><nav id="menu-demo-oscuro-abierto" class="menu" aria-label="Menú principal (ejemplo, modo oscuro-abierto)">
+<div class="showcase__frame showcase__frame--end"><div class="header__user"><nav id="menu-demo-oscuro-abierto" class="menu" aria-label="Menú principal (ejemplo, modo oscuro-abierto)">
         <ul class="menu__list">
           <li class="menu__item"><a class="menu__link" href="index.html" aria-current="page">Inicio</a></li>
           <li class="menu__item"><a class="menu__link" href="decidir-comida.html">Decidir comida</a></li>
@@ -499,7 +604,7 @@
 </section>
 
 <section class="stack" aria-labelledby="c-footer">
-  <h2 id="c-footer"><code>footer</code></h2>
+  <h2 id="c-footer">footer</h2>
   <p>Pie común (<code>footer__inner</code>, <code>footer__text</code>): fondo mostaza con el texto en azul noche en los dos modos y 16px de relleno arriba y abajo.</p>
   <div class="stack">
 <section class="showcase stack" data-theme="light" aria-label="footer, modo claro">
@@ -530,7 +635,7 @@
 </section>
 
 <section class="stack" aria-labelledby="c-section">
-  <h2 id="c-section"><code>section</code></h2>
+  <h2 id="c-section">section</h2>
   <p>Sección de pantalla: <code>section__title</code> (con <code>--left</code> y <code>--small</code>), <code>section__subtitle</code>, <code>section__header</code> y <code>section__heading-group</code>. El título es display en Montserrat 300, en azul noche en claro y blanco en oscuro; <code>--small</code> baja al tamaño de título (28 → 40px) con peso 500, para columnas estrechas como Comensales.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="section, modo claro">
@@ -587,7 +692,7 @@
 </section>
 
 <section class="stack" aria-labelledby="c-food-card">
-  <h2 id="c-food-card"><code>food-card</code></h2>
+  <h2 id="c-food-card">food-card</h2>
   <p>Tarjeta de plato o colección dentro de <code>card-grid</code>, con el título a 20px. No es interactiva: solo cambia en hover.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="food-card, modo claro">
@@ -644,7 +749,7 @@
 </section>
 
 <section class="stack" aria-labelledby="c-action-card">
-  <h2 id="c-action-card"><code>action-card</code></h2>
+  <h2 id="c-action-card">action-card</h2>
   <p>Tarjeta de acción de la portada (enlace) dentro de <code>action-grid</code>. La foto va sin capa (solo se tiñe de rojo al pulsar); el título es blanco, en peso 600, con 40px arriba y sombra paralela de 4px; el texto de debajo (<code>__caption</code>) va en peso 500 a 16px de la foto. La sombra de la tarjeta es azul noche en claro y roja en oscuro, y mostaza en hover.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="action-card, modo claro">
@@ -741,7 +846,7 @@
 </section>
 
 <section class="stack" aria-labelledby="c-add-button">
-  <h2 id="c-add-button"><code>add-button</code></h2>
+  <h2 id="c-add-button">add-button</h2>
   <p>Botón redondo de añadir. Siempre va con su tamaño: <code>--large</code> (platos) o <code>--small</code> (comensales).</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="add-button, modo claro">
@@ -798,7 +903,7 @@
 </section>
 
 <section class="stack" aria-labelledby="c-button">
-  <h2 id="c-button"><code>button</code></h2>
+  <h2 id="c-button">button</h2>
   <p>Botón de texto. Sin modificador es el principal (turquesa); variantes <code>--primary</code> (rojo de la marca, Acceder del login; la etiqueta sube a 20px para cumplir el contraste de texto grande), <code>--secondary</code> (Ayuda) y <code>--small</code> (Añadir del selector de platos, que se desactiva cuando no se puede añadir).</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="button, modo claro">
@@ -939,7 +1044,7 @@
 </section>
 
 <section class="stack" aria-labelledby="c-field">
-  <h2 id="c-field"><code>field</code></h2>
+  <h2 id="c-field">field</h2>
   <p>Campo de formulario: <code>field__label</code> y <code>field__input</code> (también en <code>&lt;select&gt;</code>). El error se marca con <code>aria-invalid="true"</code> y el mensaje va en <code>form__error</code>.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="field, modo claro">
@@ -1028,7 +1133,7 @@
 </section>
 
 <section class="stack" aria-labelledby="c-field-pill">
-  <h2 id="c-field-pill"><code>field--pill</code></h2>
+  <h2 id="c-field-pill">field--pill</h2>
   <p>Variante píldora de <code>field</code> (login y registro): <code>field__control</code>, <code>field__icon</code> con <code>--user</code>, <code>--email</code>, <code>--lock</code>, <code>--repeat</code> y <code>--calendar</code>, <code>field__input--pill</code>, <code>field--wide</code> y <code>field__checkbox</code>.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="field--pill, modo claro">
@@ -1129,7 +1234,7 @@
 </section>
 
 <section class="stack" aria-labelledby="c-form">
-  <h2 id="c-form"><code>form</code></h2>
+  <h2 id="c-form">form</h2>
   <p>Formulario: <code>form--two-columns</code>, <code>form__error</code>, <code>form__status</code> y <code>form__submit</code>.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="form, modo claro">
@@ -1180,7 +1285,7 @@
 </section>
 
 <section class="stack" aria-labelledby="c-filter-bar">
-  <h2 id="c-filter-bar"><code>filter-bar</code></h2>
+  <h2 id="c-filter-bar">filter-bar</h2>
   <p>Barra de filtros del pedido: agrupa varios <code>field</code>.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="filter-bar, modo claro">
@@ -1213,7 +1318,7 @@
 </section>
 
 <section class="stack" aria-labelledby="c-filter">
-  <h2 id="c-filter"><code>filter</code></h2>
+  <h2 id="c-filter">filter</h2>
   <p>Filtro en línea de Mis colecciones (<code>filter__label</code>, <code>filter__input</code>).</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="filter, modo claro">
@@ -1272,7 +1377,7 @@
 </section>
 
 <section class="stack" aria-labelledby="c-chip">
-  <h2 id="c-chip"><code>chip y chip-list</code></h2>
+  <h2 id="c-chip">chip y chip-list</h2>
   <p>Etiqueta (<code>chip</code>) y lista de etiquetas (<code>chip-list</code>).</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="chip y chip-list, modo claro">
@@ -1301,7 +1406,7 @@
 </section>
 
 <section class="stack" aria-labelledby="c-status">
-  <h2 id="c-status"><code>status y help-panel</code></h2>
+  <h2 id="c-status">status y help-panel</h2>
   <p>Mensaje de estado (<code>status</code>, se oculta vacío) y panel de ayuda (<code>help-panel</code>) en el rojo principal, con el texto a 20px en negrita para cumplir el contraste de texto grande.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="status y help-panel, modo claro">
@@ -1332,7 +1437,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
 </section>
 
 <section class="stack" aria-labelledby="c-order-card">
-  <h2 id="c-order-card"><code>order-card</code></h2>
+  <h2 id="c-order-card">order-card</h2>
   <p>Tarjeta de plato en <code>order-grid</code> (la misma que crea <code>js/ui.js</code> en Organizar pedido y en Decidir comida). Partes: <code>__media</code>, <code>__img</code>, <code>__body</code>, <code>__title</code>, <code>__meta</code>, <code>__toggle</code>, <code>__quantity</code> y <code>__corner</code>, la esquina inferior derecha con la cantidad y la píldora del comensal (<code>owner-menu</code>). El botón ✕ de arriba es el componente <code>close-button</code> colocado con <code>__close</code>. Sin fondo: en hover aparece un borde mostaza de 2px. En Decidir comida no se enseña la cantidad. La variante <code>--text-only</code> quita la imagen y deja una sola columna: es la tarjeta de cada usuario en Usuarios, con Editar en <code>__corner</code> y el ✕ para borrar.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="order-card, modo claro">
@@ -1669,7 +1774,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
 </section>
 
 <section class="stack" aria-labelledby="c-owner-menu">
-  <h2 id="c-owner-menu"><code>owner-menu</code></h2>
+  <h2 id="c-owner-menu">owner-menu</h2>
   <p>Píldora con el comensal al que está asignado el plato (o <strong>Grupo</strong>, para los platos compartidos) y su desplegable para cambiarlo. Patrón de divulgación con HTML nativo: <code>__toggle</code> es un <code>&lt;button&gt;</code> con <code>aria-expanded</code> y <code>aria-controls</code>; <code>__list</code> es un <code>&lt;ul hidden&gt;</code> de botones <code>__option</code>, y la opción elegida lleva <code>aria-current="true"</code> (subrayada). Se abre hacia arriba; Escape o un clic fuera lo cierran y el foco vuelve a la píldora. El nombre visible va primero en el <code>aria-label</code> y la flecha ▾ es <code>aria-hidden</code>.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="owner-menu, modo claro">
@@ -1836,7 +1941,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
 </section>
 
 <section class="stack" aria-labelledby="c-dish-selector">
-  <h2 id="c-dish-selector"><code>dish-selector</code></h2>
+  <h2 id="c-dish-selector">dish-selector</h2>
   <p>Lista de platos para añadir al pedido (la que crea <code>js/ui.js</code>): <code>__list</code>, <code>__item</code> y <code>__name</code>.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="dish-selector, modo claro">
@@ -1863,7 +1968,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
 </section>
 
 <section class="stack" aria-labelledby="c-diners">
-  <h2 id="c-diners"><code>diners, diner y diner-picker</code></h2>
+  <h2 id="c-diners">diners, diner y diner-picker</h2>
   <p>Columna de comensales: <code>diners</code> (<code>__list</code>, <code>__empty</code>, <code>__code</code>) y cada <code>diner</code> (<code>__data</code>, <code>__name</code>, <code>__lines</code>) con el botón <code>close-button</code> (✕) para quitarlo. El nombre usa el estilo de <code>food-card__title</code>. <strong>Grupo</strong> (<code>diner--group</code>) es un comensal fijo que no se puede quitar: tiene los platos compartidos, y su precio por persona se reparte entre los comensales (<em>Precio + grupo</em>). El + abre <code>diner-picker</code> (<code>__list</code>, <code>__item</code>, <code>__name</code>, <code>__empty</code>) con los usuarios registrados que aún no están; lo crea <code>js/ui.js</code>.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="diners y diner, modo claro">
@@ -2038,7 +2143,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
 </section>
 
 <section class="stack" aria-labelledby="c-dish-detail">
-  <h2 id="c-dish-detail"><code>modal y dish-detail</code></h2>
+  <h2 id="c-dish-detail">modal y dish-detail</h2>
   <p>Ficha del plato que abre <code>js/ui.js</code> en Organizar pedido: el diálogo <code>dish-detail</code> (<code>__close</code>, <code>__img</code>, <code>__title</code>, <code>__meta</code>, <code>__price</code>, <code>__text</code>, <code>__tags</code>). En la aplicación va dentro de <code>modal</code>, el velo oscuro que tapa toda la pantalla (<code>position: fixed</code>); aquí se enseña la ficha sola para que no tape la página. El botón cerrar se enseña en hover y con foco.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="modal y dish-detail, modo claro">
@@ -2099,123 +2204,123 @@ Usa los filtros para buscar por nombre o tipo.</pre>
 </section>
 
 <section class="stack" aria-labelledby="c-collection-card">
-  <h2 id="c-collection-card"><code>collection-card y add-card</code></h2>
-  <p>Tarjeta de colección (<code>__img</code>, <code>__title</code>, <code>__tags</code>, <code>__link</code>) y tarjeta de crear colección (<code>add-card</code>) dentro de <code>collection-grid</code>.</p>
-  <div class="grid grid--auto">
+  <h2 id="c-collection-card">collection-card y add-card</h2>
+  <p>Tarjeta de colección (<code>__img</code>, <code>__title</code>, <code>__tags</code>, <code>__link</code>) y tarjeta de crear colección (<code>add-card</code>) dentro de <code>collection-grid</code>, la rejilla de Mis colecciones, que les da el ancho (como mínimo 20rem).</p>
+  <div class="stack">
 <section class="showcase stack" data-theme="light" aria-label="collection-card y add-card, modo claro">
 <p class="showcase__mode">Modo claro</p>
-<div class="cluster cluster--start">
-<figure class="showcase__specimen">
-<div class="collection-grid"><article class="collection-card">
+<div class="collection-grid">
+<figure class="showcase__specimen showcase__specimen--wide">
+<article class="collection-card">
   <img class="collection-card__img" src="img/fotos/5.jpg" alt="" loading="lazy">
   <h3 class="collection-card__title">Hamburguesas</h3>
   <p class="collection-card__tags">#hamburguesa #rápida</p>
   <a href="mis-colecciones.html" class="collection-card__link" aria-label="Ver más de Hamburguesas">Ver más</a>
-</article></div>
+</article>
 <figcaption class="showcase__label">Por defecto</figcaption>
 </figure>
-<figure class="showcase__specimen">
-<div class="collection-grid"><article class="collection-card" data-state="hover">
+<figure class="showcase__specimen showcase__specimen--wide">
+<article class="collection-card" data-state="hover">
   <img class="collection-card__img" src="img/fotos/13.jpg" alt="" loading="lazy">
   <h3 class="collection-card__title">Noches de pizza</h3>
   <p class="collection-card__tags">#pizza #compartir</p>
   <a href="mis-colecciones.html" class="collection-card__link" aria-label="Ver más de Noches de pizza">Ver más</a>
-</article></div>
+</article>
 <figcaption class="showcase__label">Hover</figcaption>
 </figure>
-<figure class="showcase__specimen">
-<div class="collection-grid"><article class="collection-card">
+<figure class="showcase__specimen showcase__specimen--wide">
+<article class="collection-card">
   <img class="collection-card__img" src="img/fotos/7.jpg" alt="" loading="lazy">
   <h3 class="collection-card__title">Italiano</h3>
   <p class="collection-card__tags">#pasta #trufa</p>
   <a href="mis-colecciones.html" class="collection-card__link" data-state="focus" aria-label="Ver más de Italiano">Ver más</a>
-</article></div>
+</article>
 <figcaption class="showcase__label">__link: foco</figcaption>
 </figure>
-<figure class="showcase__specimen">
-<div class="collection-grid"><article class="collection-card">
+<figure class="showcase__specimen showcase__specimen--wide">
+<article class="collection-card">
   <img class="collection-card__img" src="img/fotos/16.jpg" alt="" loading="lazy">
   <h3 class="collection-card__title">Para picar</h3>
   <p class="collection-card__tags">#entrante #picante</p>
   <a href="mis-colecciones.html" class="collection-card__link" data-state="active" aria-label="Ver más de Para picar">Ver más</a>
-</article></div>
+</article>
 <figcaption class="showcase__label">__link: pulsado</figcaption>
 </figure>
 </div>
-<div class="cluster cluster--start">
-<figure class="showcase__specimen">
-<div class="collection-grid"><button type="button" class="add-card" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<div class="collection-grid">
+<figure class="showcase__specimen showcase__specimen--wide">
+<button type="button" class="add-card" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button>
 <figcaption class="showcase__label">add-card: por defecto</figcaption>
 </figure>
-<figure class="showcase__specimen">
-<div class="collection-grid"><button type="button" class="add-card" data-state="hover" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<figure class="showcase__specimen showcase__specimen--wide">
+<button type="button" class="add-card" data-state="hover" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button>
 <figcaption class="showcase__label">Hover</figcaption>
 </figure>
-<figure class="showcase__specimen">
-<div class="collection-grid"><button type="button" class="add-card" data-state="focus" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<figure class="showcase__specimen showcase__specimen--wide">
+<button type="button" class="add-card" data-state="focus" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button>
 <figcaption class="showcase__label">Foco</figcaption>
 </figure>
-<figure class="showcase__specimen">
-<div class="collection-grid"><button type="button" class="add-card" data-state="active" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<figure class="showcase__specimen showcase__specimen--wide">
+<button type="button" class="add-card" data-state="active" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button>
 <figcaption class="showcase__label">Pulsado</figcaption>
 </figure>
 </div>
 </section>
 <section class="showcase stack" data-theme="dark" aria-label="collection-card y add-card, modo oscuro">
 <p class="showcase__mode">Modo oscuro</p>
-<div class="cluster cluster--start">
-<figure class="showcase__specimen">
-<div class="collection-grid"><article class="collection-card">
+<div class="collection-grid">
+<figure class="showcase__specimen showcase__specimen--wide">
+<article class="collection-card">
   <img class="collection-card__img" src="img/fotos/5.jpg" alt="" loading="lazy">
   <h3 class="collection-card__title">Hamburguesas</h3>
   <p class="collection-card__tags">#hamburguesa #rápida</p>
   <a href="mis-colecciones.html" class="collection-card__link" aria-label="Ver más de Hamburguesas">Ver más</a>
-</article></div>
+</article>
 <figcaption class="showcase__label">Por defecto</figcaption>
 </figure>
-<figure class="showcase__specimen">
-<div class="collection-grid"><article class="collection-card" data-state="hover">
+<figure class="showcase__specimen showcase__specimen--wide">
+<article class="collection-card" data-state="hover">
   <img class="collection-card__img" src="img/fotos/13.jpg" alt="" loading="lazy">
   <h3 class="collection-card__title">Noches de pizza</h3>
   <p class="collection-card__tags">#pizza #compartir</p>
   <a href="mis-colecciones.html" class="collection-card__link" aria-label="Ver más de Noches de pizza">Ver más</a>
-</article></div>
+</article>
 <figcaption class="showcase__label">Hover</figcaption>
 </figure>
-<figure class="showcase__specimen">
-<div class="collection-grid"><article class="collection-card">
+<figure class="showcase__specimen showcase__specimen--wide">
+<article class="collection-card">
   <img class="collection-card__img" src="img/fotos/7.jpg" alt="" loading="lazy">
   <h3 class="collection-card__title">Italiano</h3>
   <p class="collection-card__tags">#pasta #trufa</p>
   <a href="mis-colecciones.html" class="collection-card__link" data-state="focus" aria-label="Ver más de Italiano">Ver más</a>
-</article></div>
+</article>
 <figcaption class="showcase__label">__link: foco</figcaption>
 </figure>
-<figure class="showcase__specimen">
-<div class="collection-grid"><article class="collection-card">
+<figure class="showcase__specimen showcase__specimen--wide">
+<article class="collection-card">
   <img class="collection-card__img" src="img/fotos/16.jpg" alt="" loading="lazy">
   <h3 class="collection-card__title">Para picar</h3>
   <p class="collection-card__tags">#entrante #picante</p>
   <a href="mis-colecciones.html" class="collection-card__link" data-state="active" aria-label="Ver más de Para picar">Ver más</a>
-</article></div>
+</article>
 <figcaption class="showcase__label">__link: pulsado</figcaption>
 </figure>
 </div>
-<div class="cluster cluster--start">
-<figure class="showcase__specimen">
-<div class="collection-grid"><button type="button" class="add-card" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<div class="collection-grid">
+<figure class="showcase__specimen showcase__specimen--wide">
+<button type="button" class="add-card" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button>
 <figcaption class="showcase__label">add-card: por defecto</figcaption>
 </figure>
-<figure class="showcase__specimen">
-<div class="collection-grid"><button type="button" class="add-card" data-state="hover" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<figure class="showcase__specimen showcase__specimen--wide">
+<button type="button" class="add-card" data-state="hover" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button>
 <figcaption class="showcase__label">Hover</figcaption>
 </figure>
-<figure class="showcase__specimen">
-<div class="collection-grid"><button type="button" class="add-card" data-state="focus" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<figure class="showcase__specimen showcase__specimen--wide">
+<button type="button" class="add-card" data-state="focus" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button>
 <figcaption class="showcase__label">Foco</figcaption>
 </figure>
-<figure class="showcase__specimen">
-<div class="collection-grid"><button type="button" class="add-card" data-state="active" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button></div>
+<figure class="showcase__specimen showcase__specimen--wide">
+<button type="button" class="add-card" data-state="active" aria-label="Crear una colección nueva"><img src="img/btn-add.svg" alt="" class="add-card__icon"></button>
 <figcaption class="showcase__label">Pulsado</figcaption>
 </figure>
 </div>
@@ -2224,7 +2329,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
 </section>
 
 <section class="stack" aria-labelledby="c-auth-card">
-  <h2 id="c-auth-card"><code>auth-card</code></h2>
+  <h2 id="c-auth-card">auth-card</h2>
   <p>Formulario de login y registro, sin panel de fondo (<code>__intro</code>, <code>__body</code>, <code>__title</code>, <code>__subtitle</code>, <code>__link-text</code>, <code>__link</code>). Sin variante ocupa 6 de las 12 columnas de la retícula, centrada. <code>--split</code> (login): 6 columnas partidas en dos mitades de 3, con el texto a la izquierda y el formulario a la derecha; el título display se ajusta al ancho de su mitad (container query). <code>--narrow</code> (registro): 4 columnas. Entre 60 y 80rem se ensanchan (6 y 10 columnas) y por debajo de 60rem ocupan todo el ancho, con el texto encima del formulario. El enlace va en mostaza. El bloque <code>auth</code> es la plantilla de página de login y registro (va en <code>&lt;body&gt;</code>).</p>
   <div class="stack">
 <section class="showcase stack" data-theme="light" aria-label="auth-card, modo claro">
@@ -2256,7 +2361,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
     <p class="auth-card__link-text">¿No tienes cuenta? <a href="registro.html" class="auth-card__link">Regístrate</a> · <a href="registro.html" class="auth-card__link" data-state="hover">enlace en hover</a> · <a href="registro.html" class="auth-card__link" data-state="focus">enlace con foco</a></p>
   </div>
 </section>
-<figcaption class="showcase__label">--split (login): texto y formulario lado a lado</figcaption>
+<figcaption class="showcase__label">--split (login): en este panel, más estrecho que 60rem, el texto va encima del formulario; desde 60rem de contenedor «auth» van lado a lado</figcaption>
 </figure>
 </section>
 <section class="showcase stack" data-theme="dark" aria-label="auth-card, modo oscuro">
@@ -2288,14 +2393,117 @@ Usa los filtros para buscar por nombre o tipo.</pre>
     <p class="auth-card__link-text">¿No tienes cuenta? <a href="registro.html" class="auth-card__link">Regístrate</a> · <a href="registro.html" class="auth-card__link" data-state="hover">enlace en hover</a> · <a href="registro.html" class="auth-card__link" data-state="focus">enlace con foco</a></p>
   </div>
 </section>
-<figcaption class="showcase__label">--split (login): texto y formulario lado a lado</figcaption>
+<figcaption class="showcase__label">--split (login): en este panel, más estrecho que 60rem, el texto va encima del formulario; desde 60rem de contenedor «auth» van lado a lado</figcaption>
 </figure>
 </section>
   </div>
 </section>
 
+<section class="stack" aria-labelledby="c-user-grid">
+  <h2 id="c-user-grid">user-grid</h2>
+  <p>Listado de Usuarios sobre la retícula de 12 columnas: <code>__list</code> (con el objeto <code>grid</code>), <code>__item</code>, <code>__empty</code> y la acción centrada debajo. Responde a su propio ancho (container query, móvil primero): 1 por fila, 2 desde 30rem, 3 desde 48rem y, desde 72rem, 3 en span 2 centradas en las columnas 4 a 9. Cada usuario es una <code>order-card--text-only</code>. Cada panel ocupa todo el ancho de la página: en escritorio se ven 3 por fila centradas y, al estrechar la ventana, 3 más anchas, 2 y 1.</p>
+  <div class="stack">
+<section class="showcase stack" data-theme="light" aria-label="user-grid, modo claro">
+<p class="showcase__mode">Modo claro</p>
+<div class="user-grid">
+<ul class="grid user-grid__list">
+  <li class="user-grid__item"><article class="order-card order-card--text-only">
+    <div class="order-card__body">
+      <h3 class="order-card__title">Ana</h3>
+      <p class="order-card__meta">ana@ejemplo.es</p>
+      <p class="order-card__meta">Nacimiento: 12/12/1999</p>
+      <p class="order-card__meta">Alergias: ninguna</p>
+    </div>
+    <div class="order-card__corner"><button type="button" class="button button--secondary button--small" aria-label="Editar a Ana">Editar</button></div>
+    <button type="button" class="close-button order-card__close" aria-label="Borrar a Ana">✕</button>
+  </article></li>
+  <li class="user-grid__item"><article class="order-card order-card--text-only" data-state="hover">
+    <div class="order-card__body">
+      <h3 class="order-card__title">Pepe</h3>
+      <p class="order-card__meta">pepe@pepe.pepe</p>
+      <p class="order-card__meta">Nacimiento: 12/12/1999</p>
+      <p class="order-card__meta">Alergias: ninguna</p>
+    </div>
+    <div class="order-card__corner"><button type="button" class="button button--secondary button--small" aria-label="Editar a Pepe">Editar</button></div>
+    <button type="button" class="close-button order-card__close" aria-label="Borrar a Pepe">✕</button>
+  </article></li>
+  <li class="user-grid__item"><article class="order-card order-card--text-only">
+    <div class="order-card__body">
+      <h3 class="order-card__title">Lexinad</h3>
+      <p class="order-card__meta">lexinad@ejemplo.es</p>
+      <p class="order-card__meta">Nacimiento: 12/12/1999</p>
+      <p class="order-card__meta">Alergias: ninguna</p>
+    </div>
+    <div class="order-card__corner"><button type="button" class="button button--secondary button--small" aria-label="Editar a Lexinad">Editar</button></div>
+    <button type="button" class="close-button order-card__close" aria-label="Borrar a Lexinad">✕</button>
+  </article></li>
+  <li class="user-grid__item"><article class="order-card order-card--text-only">
+    <div class="order-card__body">
+      <h3 class="order-card__title">Lucía</h3>
+      <p class="order-card__meta">lucia@ejemplo.es</p>
+      <p class="order-card__meta">Nacimiento: 12/12/1999</p>
+      <p class="order-card__meta">Alergias: ninguna</p>
+    </div>
+    <div class="order-card__corner"><button type="button" class="button button--secondary button--small" aria-label="Editar a Lucía">Editar</button></div>
+    <button type="button" class="close-button order-card__close" aria-label="Borrar a Lucía">✕</button>
+  </article></li>
+</ul>
+<a href="registro.html" class="button button--primary">Registrar nuevo usuario</a>
+</div>
+</section>
+<section class="showcase stack" data-theme="dark" aria-label="user-grid, modo oscuro">
+<p class="showcase__mode">Modo oscuro</p>
+<div class="user-grid">
+<ul class="grid user-grid__list">
+  <li class="user-grid__item"><article class="order-card order-card--text-only">
+    <div class="order-card__body">
+      <h3 class="order-card__title">Ana</h3>
+      <p class="order-card__meta">ana@ejemplo.es</p>
+      <p class="order-card__meta">Nacimiento: 12/12/1999</p>
+      <p class="order-card__meta">Alergias: ninguna</p>
+    </div>
+    <div class="order-card__corner"><button type="button" class="button button--secondary button--small" aria-label="Editar a Ana">Editar</button></div>
+    <button type="button" class="close-button order-card__close" aria-label="Borrar a Ana">✕</button>
+  </article></li>
+  <li class="user-grid__item"><article class="order-card order-card--text-only" data-state="hover">
+    <div class="order-card__body">
+      <h3 class="order-card__title">Pepe</h3>
+      <p class="order-card__meta">pepe@pepe.pepe</p>
+      <p class="order-card__meta">Nacimiento: 12/12/1999</p>
+      <p class="order-card__meta">Alergias: ninguna</p>
+    </div>
+    <div class="order-card__corner"><button type="button" class="button button--secondary button--small" aria-label="Editar a Pepe">Editar</button></div>
+    <button type="button" class="close-button order-card__close" aria-label="Borrar a Pepe">✕</button>
+  </article></li>
+  <li class="user-grid__item"><article class="order-card order-card--text-only">
+    <div class="order-card__body">
+      <h3 class="order-card__title">Lexinad</h3>
+      <p class="order-card__meta">lexinad@ejemplo.es</p>
+      <p class="order-card__meta">Nacimiento: 12/12/1999</p>
+      <p class="order-card__meta">Alergias: ninguna</p>
+    </div>
+    <div class="order-card__corner"><button type="button" class="button button--secondary button--small" aria-label="Editar a Lexinad">Editar</button></div>
+    <button type="button" class="close-button order-card__close" aria-label="Borrar a Lexinad">✕</button>
+  </article></li>
+  <li class="user-grid__item"><article class="order-card order-card--text-only">
+    <div class="order-card__body">
+      <h3 class="order-card__title">Lucía</h3>
+      <p class="order-card__meta">lucia@ejemplo.es</p>
+      <p class="order-card__meta">Nacimiento: 12/12/1999</p>
+      <p class="order-card__meta">Alergias: ninguna</p>
+    </div>
+    <div class="order-card__corner"><button type="button" class="button button--secondary button--small" aria-label="Editar a Lucía">Editar</button></div>
+    <button type="button" class="close-button order-card__close" aria-label="Borrar a Lucía">✕</button>
+  </article></li>
+</ul>
+<a href="registro.html" class="button button--primary">Registrar nuevo usuario</a>
+</div>
+</section>
+  </div>
+</section>
+
 <section class="stack" aria-labelledby="c-order-layout">
-  <h2 id="c-order-layout"><code>order-layout</code></h2>
+  <h2 id="c-order-layout">order-layout</h2>
   <p>Plantilla de dos columnas de Decidir comida y Organizar pedido (<code>__main</code> y <code>__aside</code>). Por debajo de 60rem (container query) la columna de comensales baja.</p>
   <div class="stack">
 <section class="showcase stack" data-theme="light" aria-label="order-layout, modo claro">
@@ -2331,6 +2539,10 @@ Usa los filtros para buscar por nombre o tipo.</pre>
 </footer>
 
 <script type="module" src="js/main.js"></script>
+
+<a class="back-to-top" href="#top" aria-label="Volver arriba">
+  <svg class="back-to-top__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</a>
 
 </body>
 </html>

@@ -25,7 +25,8 @@
 }
 
 .filter__input {
-  inline-size: var(--size-56);
+  // 224px, o menos si la columna es más estrecha (móvil con letra grande)
+  inline-size: min(100%, var(--size-56));
   min-block-size: var(--size-target);
   padding-inline: var(--space-4);
   border: var(--border-width-2) solid transparent;

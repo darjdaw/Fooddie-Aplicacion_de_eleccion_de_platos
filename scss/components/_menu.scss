@@ -18,6 +18,10 @@
   inset-inline-end: 0;
   z-index: var(--menu-z);
   inline-size: var(--size-dropdown);
+  // Nunca más ancho que la pantalla menos sus márgenes: con la letra al
+  // 200 % en un móvil, 224px no caben. Se ancla al borde derecho de
+  // .header__user, que siempre está a la derecha de la cabecera.
+  max-inline-size: calc(100vw - 2 * var(--grid-margin));
   padding-block: var(--space-2);
   background-color: var(--menu-bg);
   color: var(--menu-fg);

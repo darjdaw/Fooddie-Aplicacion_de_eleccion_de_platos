@@ -99,7 +99,7 @@
   text-transform: uppercase;
   // Con la letra al 200 % en móvil, una palabra larga se parte con guion
   hyphens: auto;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   text-shadow: var(--action-card-title-shadow-offset) var(--action-card-title-shadow-offset) 0 var(--color-shadow);
 }
 

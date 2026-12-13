@@ -38,6 +38,9 @@
 
 // Un ejemplo con su pie (<figure> + <figcaption>)
 .showcase__specimen {
+  // Nunca más ancho que el panel (móvil con la letra al 200 %)
+  min-inline-size: 0;
+  max-inline-size: 100%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -62,6 +65,13 @@
   min-block-size: var(--showcase-frame-min);
 }
 
+// Marco alineado a la derecha, como .header__user en la cabecera: el menú
+// abierto se despliega hacia la izquierda y así no se sale del panel.
+.showcase__frame--end {
+  display: flex;
+  justify-content: flex-end;
+}
+
 // Marco estrecho para ver la variante de la container query
 .showcase__frame--narrow {
   min-block-size: auto;
@@ -70,7 +80,9 @@
 
 // Caja de relleno para enseñar los objetos (que no tienen color propio)
 .showcase__box {
-  padding: var(--space-2);
+  // Sin relleno lateral: en móvil una columna de 12 mide unos 7px
+  padding-block: var(--space-2);
+  overflow-wrap: anywhere;
   background-color: var(--showcase-box-bg);
   color: var(--showcase-box-fg);
   font-size: var(--font-size-notification);

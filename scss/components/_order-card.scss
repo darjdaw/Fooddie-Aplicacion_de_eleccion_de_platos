@@ -26,7 +26,11 @@
 
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  // Foto y texto lado a lado mientras cada mitad mida al menos 8rem; si no
+  // (móvil estrecho o letra al 200 %) la foto pasa encima, sin media query.
+  --order-card-column-min: calc(var(--size-16) * 2);
+
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--order-card-column-min)), 1fr));
   gap: var(--order-card-inset);
   padding: var(--order-card-inset);
   border: var(--order-card-border-width) solid var(--order-card-border);
@@ -49,7 +53,14 @@
   }
 
   // El título ocupa al menos el alto del ✕: los datos empiezan debajo
-  .order-card__title {
+  // Con align-items: flex-start cada hijo mide lo que su contenido; con
+// max-inline-size nunca pasa del cuerpo y una palabra demasiado larga (letra
+// al 200 % en un móvil) se parte (overflow-wrap del body) en vez de salirse.
+.order-card__body > * {
+  max-inline-size: 100%;
+}
+
+.order-card__title {
     min-block-size: var(--size-target);
     padding-inline-end: var(--size-target);
   }
@@ -115,8 +126,11 @@
   inset-block-end: var(--order-card-inset);
   inset-inline-end: var(--order-card-inset);
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: var(--space-2);
+  max-inline-size: calc(100% - 2 * var(--order-card-inset));
 }
 
 .order-card__quantity {

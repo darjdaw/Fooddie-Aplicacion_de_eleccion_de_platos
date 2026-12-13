@@ -322,28 +322,6 @@
     },
     {
       "plato": {
-        "id": "plato_005",
-        "nombre": "Smash Burger Doble Bacon",
-        "descripcion": "Doble carne de vaca madurada a la plancha, cheddar fundido, bacon crujiente y salsa house.",
-        "imagenUrl": "img/fotos/5.jpg",
-        "precio": 12.8,
-        "tipo": "Americana",
-        "sitio": "Burger Queen",
-        "etiquetas": [
-          "hamburguesa",
-          "bacon",
-          "rapida",
-          "novedad"
-        ]
-      },
-      "cantidad": 1,
-      "usuarioId": 2,
-      "nombreUsuario": "Pepe",
-      "esCompartido": false,
-      "id": 7
-    },
-    {
-      "plato": {
         "id": "plato_007",
         "nombre": "Tacos al Pastor (3 uds)",
         "descripcion": "Tortillas de maíz con cerdo adobado en axiote, piña asada, cilantro y cebolla.",
@@ -384,50 +362,6 @@
       "nombreUsuario": "Pepe",
       "esCompartido": false,
       "id": 9
-    },
-    {
-      "plato": {
-        "id": "plato_003",
-        "nombre": "Pizza Trufa y Champiñones",
-        "descripcion": "Masa fermentada 48h con base de mozzarella fior di latte, crema de trufa y portobello.",
-        "imagenUrl": "img/fotos/7.jpg",
-        "precio": 14,
-        "tipo": "Italiana",
-        "sitio": "La Trattoria",
-        "etiquetas": [
-          "pizza",
-          "trufa",
-          "vegetariana",
-          "compartir"
-        ]
-      },
-      "cantidad": 1,
-      "usuarioId": 2,
-      "nombreUsuario": "Pepe",
-      "esCompartido": false,
-      "id": 10
-    },
-    {
-      "plato": {
-        "id": "plato_003",
-        "nombre": "Pizza Trufa y Champiñones",
-        "descripcion": "Masa fermentada 48h con base de mozzarella fior di latte, crema de trufa y portobello.",
-        "imagenUrl": "img/fotos/7.jpg",
-        "precio": 14,
-        "tipo": "Italiana",
-        "sitio": "La Trattoria",
-        "etiquetas": [
-          "pizza",
-          "trufa",
-          "vegetariana",
-          "compartir"
-        ]
-      },
-      "cantidad": 1,
-      "usuarioId": 2,
-      "nombreUsuario": "Pepe",
-      "esCompartido": false,
-      "id": 11
     }
   ],
   "ideas": [

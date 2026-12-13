@@ -3,6 +3,29 @@
 //   Mixins de Sass. No generan CSS hasta que se usan con @include.
 // ==========================================================================
 
+// Los componentes que hacen @use de tools ven también las variables $bp-…
+@forward "../settings/breakpoints";
+@use "../settings/breakpoints" as *;
+
+// --------------------------------------------------------------------------
+// Responsive mobile-first: from($bp) aplica el bloque desde ese ancho hacia
+// arriba. Con $container responde al ancho de ese contenedor
+// (container query) en lugar del de la ventana (media query).
+//   @include from($bp-lg) { … }               → @media (width >= 60rem)
+//   @include from($bp-lg, auth) { … }         → @container auth (width >= 60rem)
+// --------------------------------------------------------------------------
+@mixin from($bp, $container: null) {
+  @if $container {
+    @container #{$container} (width >= #{$bp}) {
+      @content;
+    }
+  } @else {
+    @media (width >= #{$bp}) {
+      @content;
+    }
+  }
+}
+
 // Anillo de foco visible y con el mismo aspecto en todos los componentes
 @mixin focus-ring {
   outline: var(--focus-ring-width) solid var(--color-focus);

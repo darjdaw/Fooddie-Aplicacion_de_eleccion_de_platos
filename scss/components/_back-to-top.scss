@@ -1,0 +1,68 @@
+// ==========================================================================
+//   COMPONENTS — _back-to-top.scss
+//   Botón fijo para volver arriba, solo en móvil (por debajo de $bp-sm).
+//   Es un enlace a #top: no necesita JS y el desplazamiento suave ya lo da
+//   html { scroll-behavior: smooth } del reset, que solo se aplica con
+//   prefers-reduced-motion: no-preference. Lleva aria-label y la flecha es
+//   un SVG en línea (aria-hidden) pintado con currentColor.
+//   Mismo círculo rojo que .search-toggle. Estados: hover, active y foco.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.back-to-top {
+  // Tokens de componente
+  --back-to-top-bg: var(--color-primary);
+  --back-to-top-fg: var(--color-on-primary);
+  --back-to-top-bg-hover: var(--color-tertiary);
+  --back-to-top-fg-hover: var(--color-on-tertiary);
+  --back-to-top-size: var(--size-target);
+  --back-to-top-offset: var(--space-4);
+  --back-to-top-shadow: var(--elevation-card);
+
+  position: fixed;
+  inset-block-end: var(--back-to-top-offset);
+  inset-inline-end: var(--back-to-top-offset);
+  z-index: var(--z-dropdown);
+  display: grid;
+  place-items: center;
+  inline-size: var(--back-to-top-size);
+  block-size: var(--back-to-top-size);
+  border-radius: var(--radius-full);
+  background-color: var(--back-to-top-bg);
+  color: var(--back-to-top-fg);
+  box-shadow: var(--back-to-top-shadow);
+
+  @include hover {
+    --back-to-top-bg: var(--back-to-top-bg-hover);
+    --back-to-top-fg: var(--back-to-top-fg-hover);
+  }
+
+  // Al pulsar se "hunde": sin sombra
+  @include active {
+    --back-to-top-shadow: none;
+  }
+
+  @include focus-visible {
+    @include focus-ring;
+  }
+
+  // Desde tablet no hace falta: se oculta
+  @include from($bp-sm) {
+    display: none;
+  }
+}
+
+.back-to-top__icon {
+  inline-size: var(--size-6);
+  block-size: var(--size-6);
+}
+
+// Ejemplo de componentes.html: en su sitio y visible a cualquier ancho
+.back-to-top--demo {
+  position: static;
+
+  @include from($bp-sm) {
+    display: grid;
+  }
+}

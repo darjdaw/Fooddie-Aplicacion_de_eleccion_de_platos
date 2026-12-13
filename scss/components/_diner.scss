@@ -19,6 +19,8 @@
 }
 
 .diner__data {
+  // Puede estrecharse para dejar sitio al ✕ (nombres largos, letra grande)
+  min-inline-size: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);

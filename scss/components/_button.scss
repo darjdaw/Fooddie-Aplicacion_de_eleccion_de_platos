@@ -24,6 +24,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  // Nunca más ancho que su contenedor: si no cabe, el texto pasa a dos líneas
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
   min-block-size: var(--button-min-size);
   padding-inline: var(--button-padding-inline);
   border: var(--border-width-2) solid var(--button-border);

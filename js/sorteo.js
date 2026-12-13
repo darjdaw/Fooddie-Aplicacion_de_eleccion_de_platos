@@ -27,7 +27,6 @@ const TEXTOS_SORTEO = {
 };
 
 let ideas = [];
-// Comensales de la columna lateral: llegan de comensales.js.
 let comensales = [];
 
 function pintarIdeas() {
@@ -36,7 +35,6 @@ function pintarIdeas() {
       comensales,
       alAsignar: asignarPlato
    });
-   // comensales.js recalcula platos y precios de cada comensal y del grupo.
    document.dispatchEvent(new CustomEvent("platos-cambiados", { detail: ideas }));
 }
 
@@ -122,8 +120,6 @@ async function asignarPlato(elemento, destino) {
 
    mostrarEstado(estado, "");
    pintarIdeas();
-   // La tarjeta se ha vuelto a pintar: el foco vuelve a su píldora, que
-   // ya anuncia el comensal nuevo.
    const pildora = document.querySelector('[aria-controls="comensal-plato-' + elemento.id + '"]');
    if (pildora !== null) {
       pildora.focus();

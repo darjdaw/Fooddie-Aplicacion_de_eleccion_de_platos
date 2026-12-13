@@ -16,10 +16,38 @@ body {
    // ya lo hacían con su propia rejilla, que manda por estar en Components.
    display: flex;
    flex-direction: column;
+   // Una palabra o un correo más ancho que su caja (Monoton a 64px, o con la
+   // letra al 200 % en un móvil) se parte en vez de provocar scroll horizontal.
+   // Se hereda en toda la página.
+   overflow-wrap: break-word;
+}
+
+// Patrón del fondo: una capa fija detrás de todo el contenido con el SVG
+// en mosaico y casi transparente. Va como imagen de fondo y no como
+// máscara porque las máscaras no cargan al abrir la página con file://.
+// El SVG ya es del rosa de la marca (--red-350), que es el mismo en los
+// dos modos. No se mueve.
+body::before {
+   content: "";
+   position: fixed;
+   inset: 0;
+   z-index: var(--z-behind);
+   pointer-events: none;
+   background: url("../img/pattern.svg") repeat 0 0 / var(--size-pattern);
+   opacity: var(--opacity-pattern);
 }
 
 main {
    flex-grow: 1;
+}
+
+// Los controles de formulario (sobre todo el de fecha) tienen un ancho
+// mínimo propio que puede pasar del de la pantalla con la letra grande
+input,
+select,
+textarea {
+   min-inline-size: 0;
+   max-inline-size: 100%;
 }
 
 h1 {

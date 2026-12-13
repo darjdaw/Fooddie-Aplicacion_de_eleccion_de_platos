@@ -21,7 +21,8 @@
 
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto;
+  // minmax(0, …): el título puede estrecharse y partirse en vez de salirse
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: 1fr auto;
   align-items: end;
   gap: var(--space-control-gap);
@@ -73,6 +74,7 @@
 }
 
 .collection-card__tags {
+  overflow-wrap: anywhere;
   font-size: var(--font-size-notification);
   font-weight: var(--font-weight-strong);
   line-height: var(--line-height-notification);

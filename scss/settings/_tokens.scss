@@ -89,10 +89,12 @@
 
   // --- Tamaños de elementos (iconos, avatares, anchos de panel) --------
   --size-6: 1.5rem; // 24px
+  --size-8: 2rem; // 32px
   --size-10: 2.5rem; // 40px
   --size-11: 2.75rem; // 44px
   --size-12: 3rem; // 48px
   --size-16: 4rem; // 64px
+  --size-20: 5rem; // 80px
   --size-56: 14rem; // 224px
   --size-72: 18rem; // 288px
   --size-80: 20rem; // 320px
@@ -109,11 +111,13 @@
   --border-width-2: 0.125rem; // 2px
 
   // --- Opacidades ------------------------------------------------------
+  --opacity-6: 0.06;
   --opacity-50: 0.5;
   --opacity-75: 0.75;
   --opacity-100: 1;
 
   // --- Capas (z-index) ---------------------------------------------------
+  --z-index-minus-1: -1;
   --z-index-1: 1;
   --z-index-10: 10;
   --z-index-100: 100;
@@ -278,7 +282,9 @@
 
   // Retícula de 12 columnas que ocupa todo el ancho
   --grid-columns: 12;
-  --grid-gutter: var(--space-6); // 24px
+  // 24px, pero nunca más del 6 % de la pantalla: con la letra al 200 % en
+  // un móvil, 11 huecos de 48px no caben y la retícula se salía por la derecha.
+  --grid-gutter: min(var(--space-6), 6vw);
   --grid-margin: clamp(var(--space-4), 2.5vw, var(--space-10)); // 16 → 40px
 
   // ========================================================================
@@ -315,7 +321,14 @@
   --opacity-placeholder: var(--opacity-75);
   --opacity-opaque: var(--opacity-100);
 
+  // Patrón del fondo de la página: formas rosas (--red-350, dentro del
+  // SVG) casi transparentes, en mosaico. Con un 6 % apenas cambia el color
+  // del fondo, así que no resta contraste a los textos.
+  --opacity-pattern: var(--opacity-6);
+  --size-pattern: var(--size-96); // lado de cada baldosa del mosaico
+
   // Capas: por encima de la capa de color de una tarjeta, menú y diálogo
+  --z-behind: var(--z-index-minus-1); // patrón del fondo, detrás de todo
   --z-raised: var(--z-index-1);
   --z-dropdown: var(--z-index-10);
   --z-modal: var(--z-index-100);

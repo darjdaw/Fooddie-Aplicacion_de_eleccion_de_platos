@@ -1,15 +1,6 @@
-// ==========================================================================
-//   tema.js
-//   Botón de modo oscuro de la cabecera (.icon-button--theme).
-//   El color sale de light-dark() en los tokens: aquí solo se cambia
-//   data-theme en <html>, que fija color-scheme (ver _tokens.scss).
-//   aria-pressed="true" quiere decir «modo oscuro activado».
-// ==========================================================================
-
 const CLAVE = "fooddie-tema";
 const sistemaOscuro = window.matchMedia("(prefers-color-scheme: dark)");
 
-// Tema que se ve ahora: el elegido o, si no hay, el del sistema
 function temaActual() {
    const elegido = document.documentElement.dataset.theme;
 
@@ -29,7 +20,7 @@ function guardarTema(tema) {
    try {
       localStorage.setItem(CLAVE, tema);
    } catch (error) {
-      // Sin almacenamiento el cambio dura hasta recargar
+
    }
 }
 
@@ -49,6 +40,5 @@ export function iniciarTema() {
       pintarBotonTema(boton);
    });
 
-   // Si la persona no ha elegido y cambia el tema del sistema, el botón lo sigue
    sistemaOscuro.addEventListener("change", () => pintarBotonTema(boton));
 }

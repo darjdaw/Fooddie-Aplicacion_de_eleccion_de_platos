@@ -4,6 +4,8 @@
 //   sobre la retícula de 12. Ocupa todo el ancho del contenedor.
 // ==========================================================================
 
+@use "../tools/mixins" as *;
+
 .order-layout {
   container: order-layout / inline-size;
   display: grid;
@@ -11,19 +13,19 @@
   gap: var(--space-group-gap) var(--grid-gutter);
 }
 
-.order-layout__main {
-  grid-column: 1 / span 9;
-}
-
+// Móvil primero: platos y comensales uno debajo del otro (12 columnas).
+.order-layout__main,
 .order-layout__aside {
-  grid-column: 10 / -1;
+  grid-column: 1 / -1;
 }
 
-// Cuando el bloque mide menos de 60rem (960px), comensales baja debajo de platos.
-// Pendiente de justificar con el ancho de tus personas en el ORBITA3.md.
-@container order-layout (width < 60rem) {
-  .order-layout__main,
+// Desde 60rem (960px) de bloque: platos en 9 columnas y comensales en 3.
+@include from($bp-lg, order-layout) {
+  .order-layout__main {
+    grid-column: 1 / span 9;
+  }
+
   .order-layout__aside {
-    grid-column: 1 / -1;
+    grid-column: 10 / -1;
   }
 }

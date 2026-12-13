@@ -7,6 +7,8 @@
 //   (container query), no al de la ventana.
 // ==========================================================================
 
+@use "../tools/mixins" as *;
+
 .user-grid {
   // Tokens de componente
   --user-grid-span: 2;
@@ -23,13 +25,9 @@
   inline-size: 100%;
 }
 
+// Móvil primero: una tarjeta por fila
 .user-grid__item {
-  grid-column: span var(--user-grid-span);
-
-  // La primera de cada fila empieza en la columna 4: así nunca hay más de 3
-  &:nth-child(3n + 1) {
-    grid-column: var(--user-grid-start) / span var(--user-grid-span);
-  }
+  grid-column: 1 / -1;
 }
 
 // Aviso de lista vacía: ocupa toda la fila
@@ -38,25 +36,28 @@
   text-align: center;
 }
 
-// Más estrecho: las 12 columnas no dan para span 2. Siguen siendo 3 por fila
-// (span 4), luego 2 (span 6) y en móvil 1.
-@container user-grid (width < 72rem) {
-  .user-grid__item,
-  .user-grid__item:nth-child(3n + 1) {
-    grid-column: span 4;
-  }
-}
-
-@container user-grid (width < 48rem) {
-  .user-grid__item,
-  .user-grid__item:nth-child(3n + 1) {
+// Desde 30rem: 2 por fila (span 6)
+@include from($bp-xs, user-grid) {
+  .user-grid__item {
     grid-column: span 6;
   }
 }
 
-@container user-grid (width < 30rem) {
-  .user-grid__item,
-  .user-grid__item:nth-child(3n + 1) {
-    grid-column: 1 / -1;
+// Desde 48rem: 3 por fila (span 4)
+@include from($bp-md, user-grid) {
+  .user-grid__item {
+    grid-column: span 4;
+  }
+}
+
+// Desde 72rem: 3 por fila en span 2. La primera de cada fila empieza en la
+// columna 4: así nunca hay más de 3 y quedan centradas (columnas 4 a 9).
+@include from($bp-xl, user-grid) {
+  .user-grid__item {
+    grid-column: span var(--user-grid-span);
+
+    &:nth-child(3n + 1) {
+      grid-column: var(--user-grid-start) / span var(--user-grid-span);
+    }
   }
 }
