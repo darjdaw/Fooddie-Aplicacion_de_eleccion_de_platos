@@ -20,7 +20,7 @@ function guardarTema(tema) {
    try {
       localStorage.setItem(CLAVE, tema);
    } catch (error) {
-
+      // Navegador sin almacenamiento: se ignora y se usa el tema del sistema
    }
 }
 

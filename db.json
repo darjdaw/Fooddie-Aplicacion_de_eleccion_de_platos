@@ -169,13 +169,31 @@
       "id": 2
     },
     {
-      "usuario": "Lexinad",
-      "email": "pepaclaus@ajaj.xd",
-      "fechaNacimiento": "1994-04-10",
+      "usuario": "Test",
+      "email": "test@test.test",
+      "fechaNacimiento": "1111-11-11",
       "condiciones": true,
       "tieneAlergias": false,
       "alergias": "",
-      "id": 3
+      "id": 4
+    },
+    {
+      "usuario": "Timeout",
+      "email": "timeout@time.out",
+      "fechaNacimiento": "1111-11-11",
+      "condiciones": true,
+      "tieneAlergias": false,
+      "alergias": "",
+      "id": 5
+    },
+    {
+      "usuario": "test",
+      "email": "test@test.test",
+      "fechaNacimiento": "1111-11-11",
+      "condiciones": true,
+      "tieneAlergias": false,
+      "alergias": "",
+      "id": 6
     }
   ],
   "mensajes": [
@@ -410,28 +428,6 @@
     },
     {
       "plato": {
-        "id": "plato_005",
-        "nombre": "Smash Burger Doble Bacon",
-        "descripcion": "Doble carne de vaca madurada a la plancha, cheddar fundido, bacon crujiente y salsa house.",
-        "imagenUrl": "img/fotos/5.jpg",
-        "precio": 12.8,
-        "tipo": "Americana",
-        "sitio": "Burger Queen",
-        "etiquetas": [
-          "hamburguesa",
-          "bacon",
-          "rapida",
-          "novedad"
-        ]
-      },
-      "cantidad": 1,
-      "usuarioId": 3,
-      "nombreUsuario": "Lexinad",
-      "esCompartido": false,
-      "id": 3
-    },
-    {
-      "plato": {
         "id": "plato_002",
         "nombre": "Gyozas a la Plancha (6 uds)",
         "descripcion": "Empanadillas japonesas rellenas de cerdo y verduras con salsa de soja y jengibre.",
@@ -450,6 +446,72 @@
       "nombreUsuario": "Pepe",
       "esCompartido": true,
       "id": 4
+    },
+    {
+      "plato": {
+        "id": "plato_006",
+        "nombre": "Patatas Gajo con Queso y Jalapeños",
+        "descripcion": "Patatas rústicas crujientes cubiertas de salsa de queso cheddar, jalapeños y cebollino.",
+        "imagenUrl": "img/fotos/17.jpg",
+        "precio": 5.9,
+        "tipo": "Acompañamiento",
+        "sitio": "Burger Queen",
+        "etiquetas": [
+          "patatas",
+          "picante",
+          "compartir",
+          "entrante"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 5
+    },
+    {
+      "plato": {
+        "id": "plato_003",
+        "nombre": "Pizza Trufa y Champiñones",
+        "descripcion": "Masa fermentada 48h con base de mozzarella fior di latte, crema de trufa y portobello.",
+        "imagenUrl": "img/fotos/7.jpg",
+        "precio": 14,
+        "tipo": "Italiana",
+        "sitio": "La Trattoria",
+        "etiquetas": [
+          "pizza",
+          "trufa",
+          "vegetariana",
+          "compartir"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 6
+    },
+    {
+      "plato": {
+        "id": "plato_004",
+        "nombre": "Burrata con Tomate Seco",
+        "descripcion": "Queso burrata fresco acompañado de tomates cherry confitados, albahaca y aceite de oliva.",
+        "imagenUrl": "img/fotos/10.jpg",
+        "precio": 9.5,
+        "tipo": "Entrante",
+        "sitio": "La Trattoria",
+        "etiquetas": [
+          "entrante",
+          "queso",
+          "vegetariana",
+          "compartir"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 2,
+      "nombreUsuario": "Pepe",
+      "esCompartido": false,
+      "id": 7
     }
   ],
   "comensales": [
@@ -466,8 +528,8 @@
       "id": 2
     },
     {
-      "usuarioId": 3,
-      "usuario": "Lexinad",
+      "usuarioId": 4,
+      "usuario": "Test",
       "lista": "sorteo",
       "id": 3
     }

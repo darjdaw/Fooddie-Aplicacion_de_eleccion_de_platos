@@ -10,19 +10,30 @@
 }
 
 .dish-selector__item {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-control-gap);
   padding-block: var(--space-2);
   padding-inline: var(--space-4);
   background-color: var(--color-surface-raised);
   color: var(--color-on-surface-raised);
+  min-height: calc(3 * var(--line-height-notification));
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+.dish-selector__item:hover {
+  background-color: var(--color-tertiary);
+  color: var(--color-on-tertiary);
 }
 
 .dish-selector__name {
   font-size: var(--font-size-notification);
   font-weight: var(--font-weight-strong);
   line-height: var(--line-height-notification);
+  grid-column: 1;
+}
+
+.dish-selector__item .button {
+  grid-column: 2;
+  justify-self: end;
 }

@@ -1423,6 +1423,11 @@
     padding-inline: var(--space-4);
     background-color: var(--color-surface-raised);
     color: var(--color-on-surface-raised);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+  .dish-selector__item:hover {
+    background-color: var(--color-tertiary);
+    color: var(--color-on-tertiary);
   }
   .dish-selector__name {
     font-size: var(--font-size-notification);

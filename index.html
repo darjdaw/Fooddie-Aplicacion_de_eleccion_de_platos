@@ -15,7 +15,7 @@
 
 <header class="header">
   <div class="header__inner">
-    <a href="index.html" class="header__logo">
+    <a href="/" class="header__logo">
       <img src="img/fooddie.svg" alt="fooddie" class="header__logo-img">
     </a>
 
@@ -48,13 +48,13 @@
 
       <nav id="menu-hamburguesa" class="menu" aria-label="Menú principal" hidden>
         <ul class="menu__list">
-          <li class="menu__item"><a class="menu__link" href="index.html" aria-current="page">Inicio</a></li>
-          <li class="menu__item"><a class="menu__link" href="decidir-comida.html">Decidir comida</a></li>
-          <li class="menu__item"><a class="menu__link" href="organizar-pedido.html">Organizar pedido</a></li>
-          <li class="menu__item"><a class="menu__link" href="mis-colecciones.html">Mis colecciones</a></li>
-          <li class="menu__item"><a class="menu__link" href="usuarios.html">Usuarios</a></li>
-          <li class="menu__item"><a class="menu__link" href="mensajes.html">Mensajes enviados</a></li>
-          <li class="menu__item"><a class="menu__link" href="contacto.html">Contacto</a></li>
+          <li class="menu__item"><a class="menu__link" href="/" aria-current="page">Inicio</a></li>
+          <li class="menu__item"><a class="menu__link" href="/sorteo">Decidir comida</a></li>
+          <li class="menu__item"><a class="menu__link" href="/pedido">Organizar pedido</a></li>
+          <li class="menu__item"><a class="menu__link" href="/colecciones">Mis colecciones</a></li>
+          <li class="menu__item"><a class="menu__link" href="/usuarios">Usuarios</a></li>
+          <li class="menu__item"><a class="menu__link" href="/mensajes">Mensajes enviados</a></li>
+          <li class="menu__item"><a class="menu__link" href="/contacto">Contacto</a></li>
         </ul>
       </nav>
 
@@ -62,121 +62,7 @@
   </div>
 </header>
 
-<main class="page-main container stack stack--page">
-
-  <h1 class="visually-hidden">Fooddie: decidid qué comer en grupo</h1>
-
-  <section class="section section--discovery">
-    <h2 class="section__title">Descubre lo nuevo en comida</h2>
-      
-      <div class="card-grid">
-        <article class="food-card">
-          <img class="food-card__media" src="img/fotos/11.jpg" alt="" loading="lazy">
-          <div class="food-card__body">
-            <h3 class="food-card__title">Ramen Tonkotsu Especial</h3>
-            <p class="food-card__text">Ramen Ramon estrena caldo de cerdo cocinado a fuego lento, con fideos artesanales, huevo marinado y chashu.</p>
-          </div>
-        </article>
-
-        <article class="food-card">
-          <img class="food-card__media" src="img/fotos/5.jpg" alt="" loading="lazy">
-          <div class="food-card__body">
-            <h3 class="food-card__title">Smash Burger Doble Bacon</h3>
-            <p class="food-card__text">Lo nuevo de Burger Queen: doble carne madurada a la plancha, cheddar fundido y bacon crujiente.</p>
-          </div>
-        </article>
-
-        <article class="food-card">
-          <img class="food-card__media" src="img/fotos/6.jpg" alt="" loading="lazy">
-          <div class="food-card__body">
-            <h3 class="food-card__title">Tacos al Pastor</h3>
-            <p class="food-card__text">Tres tortillas de maíz de Cantina Norte con cerdo adobado, piña asada, cilantro y cebolla.</p>
-          </div>
-        </article>
-
-        <article class="food-card">
-          <img class="food-card__media" src="img/fotos/3.jpg" alt="" loading="lazy">
-          <div class="food-card__body">
-            <h3 class="food-card__title">Poke Bowl de Salmón y Mango</h3>
-            <p class="food-card__text">Aloha Bowl suma a su carta un bowl de arroz de sushi con salmón marinado, aguacate, mango y sésamo.</p>
-          </div>
-        </article>
-      </div>
-    
-  </section>
-   
-  <section class="section section--actions" aria-labelledby="titulo-acciones">
-    <h2 id="titulo-acciones" class="visually-hidden">¿Qué queréis hacer?</h2>
-    <div class="action-grid">
-      <!-- Tarjeta 1 -->
-      <a href="organizar-pedido.html" class="action-card">
-        <div class="action-card__media">
-          <img class="action-card__img" src="img/fotos/14.jpg" alt="">
-          <h3 class="action-card__title">ORGANIZAR<br>PEDIDO</h3>
-        </div>
-        <span class="action-card__caption">Repartid la cuenta sin hacer cuentas</span>
-      </a>
-
-      <!-- Tarjeta 2 -->
-      <a href="decidir-comida.html" class="action-card">
-        <div class="action-card__media">
-          <img class="action-card__img" src="img/fotos/17.jpg" alt="">
-          <h3 class="action-card__title">DECIDIR<br>COMIDA</h3>
-        </div>
-        <span class="action-card__caption">Que el dado decida por el grupo</span>
-      </a>
-
-      <!-- Tarjeta 3 -->
-      <a href="mis-colecciones.html" class="action-card">
-        <div class="action-card__media">
-          <img class="action-card__img" src="img/fotos/15.jpg" alt="">
-          <h3 class="action-card__title">MIS<br>COLECCIONES</h3>
-        </div>
-        <span class="action-card__caption">Tus platos y sitios favoritos</span>
-      </a>
-    </div>
-  </section>
-  
-  <section class="section section--collections">
-      <h2 class="section__title">Colecciones destacadas de la comunidad</h2>
-      
-      <div class="card-grid">
-      <article class="food-card">
-        <img class="food-card__media" src="img/fotos/13.jpg" alt="" loading="lazy">
-        <div class="food-card__body">
-          <h3 class="food-card__title">Noche de pizza</h3>
-          <p class="food-card__text">Las pizzas y entrantes italianos que más se repiten cuando quedamos en casa. 12 platos de 3 sitios.</p>
-        </div>
-      </article>
-
-      <article class="food-card">
-        <img class="food-card__media" src="img/fotos/4.jpg" alt="" loading="lazy">
-        <div class="food-card__body">
-          <h3 class="food-card__title">Cena ligera</h3>
-          <p class="food-card__text">Pokes, ensaladas y bowls para quien no quiere acabar la noche pesado. 9 platos de 4 sitios.</p>
-        </div>
-      </article>
-
-      <article class="food-card">
-        <img class="food-card__media" src="img/fotos/16.jpg" alt="" loading="lazy">
-        <div class="food-card__body">
-          <h3 class="food-card__title">Picoteo para compartir</h3>
-          <p class="food-card__text">Brochetas, nachos, gyozas y salsas: todo lo que va al centro de la mesa. 15 platos de 5 sitios.</p>
-        </div>
-      </article>
-
-      <article class="food-card">
-        <img class="food-card__media" src="img/fotos/9.jpg" alt="" loading="lazy">
-        <div class="food-card__body">
-          <h3 class="food-card__title">Brunch de domingo</h3>
-          <p class="food-card__text">Tostadas, huevos y zumos para las mañanas en grupo después de una noche larga. 10 platos de 3 sitios.</p>
-        </div>
-      </article>
-    </div>
-    
-  </section>
-
-</main>
+<main id="app" class="page-main container stack stack--page"></main>
 
 <footer class="footer">
   <div class="footer__inner">
@@ -185,6 +71,7 @@
   </div>
 </footer>
 
+<script type="module" src="js/router.js"></script>
 <script type="module" src="js/main.js"></script>
 
 <a class="back-to-top" href="#top" aria-label="Volver arriba">
