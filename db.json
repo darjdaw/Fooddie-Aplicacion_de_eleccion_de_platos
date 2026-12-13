@@ -339,7 +339,7 @@
       "usuarioId": 2,
       "nombreUsuario": "Pepe",
       "esCompartido": false,
-      "id": 8
+      "id": 7
     },
     {
       "plato": {
@@ -361,7 +361,7 @@
       "usuarioId": 2,
       "nombreUsuario": "Pepe",
       "esCompartido": false,
-      "id": 9
+      "id": 8
     }
   ],
   "ideas": [
