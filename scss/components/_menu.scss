@@ -1,0 +1,69 @@
+// ==========================================================================
+//   COMPONENTS — _menu.scss
+//   Menú desplegable del botón hamburguesa. Se abre y cierra con el
+//   atributo hidden desde ui.js (alternarMenu), sin clases de estado.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.menu {
+  // Tokens de componente
+  --menu-bg: var(--color-menu);
+  --menu-fg: var(--color-on-menu);
+  --menu-shadow: var(--elevation-menu);
+  --menu-z: var(--z-dropdown);
+
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-2));
+  inset-inline-end: 0;
+  z-index: var(--menu-z);
+  inline-size: var(--size-dropdown);
+  // Nunca más ancho que la pantalla menos sus márgenes: con la letra al
+  // 200 % en un móvil, 224px no caben. Se ancla al borde derecho de
+  // .header__user, que siempre está a la derecha de la cabecera.
+  max-inline-size: calc(100vw - 2 * var(--grid-margin));
+  padding-block: var(--space-2);
+  background-color: var(--menu-bg);
+  color: var(--menu-fg);
+  box-shadow: var(--menu-shadow);
+}
+
+.menu__link {
+  // Tokens del enlace (en el elemento, para poder enseñarlo suelto en componentes.html)
+  // Hover: mostaza (tertiary) en los dos modos. navy-800 sobre mustard-500:
+  // 8.19:1. Además del fondo, el texto se subraya.
+  --menu-link-bg-hover: var(--color-tertiary);
+  --menu-link-fg-hover: var(--color-on-tertiary);
+  --menu-link-bg-focus: var(--color-menu-focus);
+  --menu-link-fg-focus: var(--color-on-menu-focus);
+  // Página actual (aria-current="page"): mismo color que la sombra paralela
+  // del menú, como si el enlace ya estuviera pulsado y hundido a su nivel.
+  --menu-link-bg-active: var(--color-menu-shadow);
+  --menu-link-fg-active: var(--color-on-menu-shadow);
+
+  display: block;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-menu);
+
+  // Va antes de hover y foco para que, con la misma especificidad, esos ganen
+  &[aria-current="page"] {
+    background-color: var(--menu-link-bg-active);
+    color: var(--menu-link-fg-active);
+  }
+
+  @include hover {
+    background-color: var(--menu-link-bg-hover);
+    color: var(--menu-link-fg-hover);
+    text-decoration: underline;
+  }
+
+  // Foco con teclado: fondo propio además del anillo
+  @include focus-visible {
+    @include focus-ring;
+    background-color: var(--menu-link-bg-focus);
+    color: var(--menu-link-fg-focus);
+  }
+}

@@ -1,0 +1,33 @@
+// ==========================================================================
+//   COMPONENTS — _close-button.scss
+//   Botón cuadrado con una ✕ para quitar algo: un comensal del pedido
+//   (.diner) o un plato (.order-card). El texto accesible va en aria-label.
+//   Estados: hover (mostaza) y foco. Antes era .diner__remove.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.close-button {
+  // Tokens de componente
+  --close-button-border: currentColor;
+  --close-button-border-width: var(--border-width-2);
+  --close-button-bg-hover: var(--color-tertiary);
+  --close-button-fg-hover: var(--color-on-tertiary);
+  --close-button-size: var(--size-target);
+
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--close-button-size);
+  min-block-size: var(--close-button-size);
+  border: var(--close-button-border-width) solid var(--close-button-border);
+  color: inherit;
+
+  @include hover {
+    background-color: var(--close-button-bg-hover);
+    color: var(--close-button-fg-hover);
+  }
+
+  @include focus-visible {
+    @include focus-ring;
+  }
+}

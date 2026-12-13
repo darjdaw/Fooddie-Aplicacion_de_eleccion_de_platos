@@ -1,0 +1,224 @@
+// ==========================================================================
+//   COMPONENTS — _header.scss
+//   Cabecera común a todas las pantallas: logo, buscador, acciones y usuario.
+//   Ocupa todo el ancho de la retícula (margen lateral --grid-margin).
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.header {
+  // Tokens de componente
+  --header-bg: var(--color-header);
+  --header-fg: var(--color-on-header);
+  --header-session-underline-hover: var(--border-width-2);
+  --header-inset-block: var(--space-2);
+  // Más aire a los lados: con los extremos redondos, 24px dejaba el logo y
+  // el menú pegados a la curva. 40px los saca de ella.
+  --header-inset-inline: var(--space-10);
+  --header-radius: var(--radius-full);
+  // Cabecera estrecha (tres filas): una píldora tan alta se comería las
+  // esquinas, así que se queda con un radio de tarjeta y el relleno normal.
+  --header-radius-narrow: var(--radius-16);
+  --header-inset-inline-narrow: var(--space-2);
+  // Separación con el borde superior de la pantalla
+  --header-offset-top: var(--space-12);
+
+  container: header / inline-size;
+  margin-block-start: var(--header-offset-top);
+  margin-inline: var(--grid-margin);
+  color: var(--header-fg);
+}
+
+.header__inner {
+  // Tamaños que cambian con el ancho. Van aquí y no en .header porque
+  // .header es el contenedor de la container query y no puede cambiarse.
+  // Móvil: controles de 32px (más de los 24px mínimos de WCAG 2.5.8) y
+  // huecos de 4px para que todo quepa en una línea.
+  --header-control-size: var(--size-8);
+  --header-avatar-size: var(--size-8);
+  --header-gap: var(--space-1);
+  --header-group-gap: var(--space-1);
+  // El logo encoge con el hueco que queda, sin bajar de 80px de ancho
+  --header-logo-min: var(--size-20);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-control-gap) var(--header-group-gap);
+  padding-block: var(--header-inset-block);
+  // Móvil primero: relleno y radio de la cabecera estrecha (ver from() al final)
+  padding-inline: var(--header-inset-inline-narrow);
+  // El fondo y el radio van aquí y no en .header: .header es el contenedor
+  // de la container query y una regla @container no puede cambiarse a sí mismo.
+  border-radius: var(--header-radius-narrow);
+  background-color: var(--header-bg);
+}
+
+.header__logo {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-inline-size: var(--header-logo-min);
+
+  @include focus-visible {
+    @include focus-ring;
+  }
+}
+
+// Móvil: ocupa el ancho que le deja el resto de la línea (como mucho 40px
+// de alto), alineado a la izquierda
+.header__logo-img {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: var(--size-logo);
+  object-fit: contain;
+  object-position: left center;
+}
+
+// Móvil primero: todo en una línea (logo, lupa, tema, sesión, avatar y
+// menú) y el buscador, al abrirlo, debajo. Si no cabe (pantallas de menos
+// de unos 370px o letra grande), el bloque de usuario pasa a la línea
+// siguiente, a la derecha.
+.header__actions {
+  order: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--header-gap);
+}
+
+.header__user {
+  order: 2;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--header-gap);
+  margin-inline-start: auto;
+}
+
+// Botones de icono y lupa al tamaño de la cabecera (32px en móvil).
+// Con el padre delante para ganar a .icon-button y .search-toggle.
+.header__actions > .icon-button,
+.header__user > .icon-button {
+  min-inline-size: var(--header-control-size);
+  min-block-size: var(--header-control-size);
+}
+
+.header__actions > .header__search-toggle {
+  --search-toggle-size: var(--header-control-size);
+}
+
+// Móvil: solo el botón de la lupa y el de tema. Compartir, historial y
+// avisos aparecen con la cabecera ancha. (Con .header__actions delante para
+// ganar a .icon-button, que se carga después en la misma capa.)
+.header__actions > .header__extra-action {
+  display: none;
+}
+
+// Móvil: el buscador está plegado y se abre con la lupa
+// (.header__search-toggle, que js/main.js cambia a aria-expanded="true").
+.header__inner:has(.header__search-toggle[aria-expanded="false"]) .header__search {
+  display: none;
+}
+
+// El saludo solo se ve con la cabecera ancha
+.header__welcome {
+  display: none;
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-menu);
+  white-space: nowrap;
+}
+
+// Hueco del buscador dentro de la cabecera (mezcla BEM: <div class="search header__search">).
+// La cabecera decide dónde va y cuánto mide; el aspecto lo pone .search.
+.header__search {
+  order: 3;
+  flex: 1 1 100%;
+}
+
+// Enlace y botón de sesión que crea ui.js (pintarSesion)
+.header__session {
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-menu);
+  text-decoration: underline;
+  color: inherit;
+
+  @include hover {
+    text-decoration-thickness: var(--header-session-underline-hover);
+  }
+
+  @include focus-visible {
+    @include focus-ring;
+  }
+}
+
+.header__avatar {
+  inline-size: var(--header-avatar-size);
+  block-size: var(--header-avatar-size);
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+  background-color: var(--color-avatar);
+  // contain: el icono SVG es más alto que ancho; se ve entero y centrado
+  object-fit: contain;
+}
+
+// Desde 40rem (640px) de cabecera: todo en una fila (logo, buscador,
+// iconos y usuario), con el saludo visible.
+@include from($bp-sm, header) {
+  .header__inner {
+    --header-control-size: var(--size-target);
+    --header-avatar-size: var(--size-avatar);
+    --header-gap: var(--space-inline);
+    --header-group-gap: var(--space-group-gap);
+
+    padding-inline: var(--header-inset-inline);
+    border-radius: var(--header-radius);
+  }
+
+  .header__logo {
+    flex: none;
+  }
+
+  .header__logo-img {
+    inline-size: auto;
+    block-size: var(--size-logo);
+  }
+
+  .header__welcome {
+    display: block;
+  }
+
+  // Con sitio de sobra: iconos visibles, buscador siempre abierto y sin lupa
+  .header__actions > .header__extra-action {
+    display: inline-grid;
+  }
+
+  .header__actions > .header__search-toggle {
+    display: none;
+  }
+
+  .header__inner:has(.header__search-toggle[aria-expanded="false"]) .header__search {
+    display: block;
+  }
+
+  .header__user {
+    order: 0;
+    gap: var(--space-control-gap);
+    margin-inline-start: 0;
+  }
+
+  .header__actions {
+    order: 0;
+    margin-inline-start: auto;
+  }
+
+  .header__search {
+    order: 0;
+    flex-basis: var(--size-search);
+    max-inline-size: var(--size-search);
+  }
+}

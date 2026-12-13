@@ -1,0 +1,26 @@
+// ==========================================================================
+//   COMPONENTS — _help-panel.scss
+//   Texto de ayuda que se carga de ayuda.txt.
+// ==========================================================================
+
+.help-panel {
+  // Tokens de componente
+  // Rojo principal. El blanco sobre red-500 da 4.17:1 (en oscuro, navy-800
+  // sobre red-350, 5.98:1): no llega a 4.5:1 con texto pequeño, así que el
+  // texto va a 20px en negrita, que cuenta como texto grande (mínimo 3:1).
+  --help-panel-bg: var(--color-primary);
+  --help-panel-fg: var(--color-on-primary);
+  --help-panel-font-size: var(--font-size-element-name);
+  --help-panel-font-weight: var(--font-weight-strong);
+  --help-panel-line-height: var(--line-height-element-name);
+  --help-panel-inset: var(--space-card-inset);
+
+  padding: var(--help-panel-inset);
+  background-color: var(--help-panel-bg);
+  color: var(--help-panel-fg);
+  font-family: var(--font-family-base);
+  font-size: var(--help-panel-font-size);
+  font-weight: var(--help-panel-font-weight);
+  line-height: var(--help-panel-line-height);
+  white-space: pre-wrap;
+}

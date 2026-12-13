@@ -1,0 +1,12 @@
+// ==========================================================================
+//   COMPONENTS — _collection-grid.scss
+//   Rejilla de «Tus colecciones»: 3 por fila en escritorio, 1 en móvil.
+// ==========================================================================
+
+.collection-grid {
+  --collection-grid-min: var(--size-80);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--collection-grid-min)), 1fr));
+  gap: var(--space-card-inset);
+}

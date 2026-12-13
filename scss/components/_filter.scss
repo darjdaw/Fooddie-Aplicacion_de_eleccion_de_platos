@@ -1,0 +1,50 @@
+// ==========================================================================
+//   COMPONENTS — _filter.scss
+//   Etiqueta + buscador en píldora para filtrar la comunidad.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.filter {
+  // Tokens de componente
+  --filter-bg: var(--color-search);
+  --filter-fg: var(--color-on-search);
+  --filter-placeholder-opacity: var(--opacity-opaque);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-control-gap);
+}
+
+.filter__label {
+  color: var(--color-primary);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-heading);
+}
+
+.filter__input {
+  // 224px, o menos si la columna es más estrecha (móvil con letra grande)
+  inline-size: min(100%, var(--size-56));
+  min-block-size: var(--size-target);
+  padding-inline: var(--space-4);
+  border: var(--border-width-2) solid transparent;
+  border-radius: var(--radius-control);
+  background-color: var(--filter-bg);
+  color: var(--filter-fg);
+  font-size: var(--font-size-menu);
+
+  &::placeholder {
+    color: var(--filter-fg);
+    opacity: var(--filter-placeholder-opacity);
+  }
+
+  @include hover {
+    border-color: var(--filter-fg);
+  }
+
+  @include focus-visible {
+    @include focus-ring;
+  }
+}

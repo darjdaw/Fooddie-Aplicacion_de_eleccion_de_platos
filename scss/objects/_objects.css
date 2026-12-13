@@ -1,35 +1,33 @@
 /* ==========================================================================
-   OBJECTS — _objects.scss - Esto no lo entiendo, es copia pega de IA - Por favor explicamelo en clase.
+   OBJECTS — _objects.scss
+   Solo deciden dónde van las cosas y cuánto espacio hay entre ellas:
+   sin color, bordes ni tipografía.
    ========================================================================== */
 
-/* Contenedor: centra y limita el ancho máximo con margen lateral */
-
-.o-container {
-  width: min(100% - (var(--space-card-inset) * 2), 75rem);
-  margin-inline: auto;
+/* Contenedor: ocupa todo el ancho con el margen lateral de la retícula */
+.container {
+  width: 100%;
+  padding-inline: var(--grid-margin);
 }
 
-/* Pila (Stack): apila elementos en vertical con separación uniforme */
-.o-stack {
+/* Pila: apila elementos en vertical con la misma separación */
+.stack {
   display: flex;
   flex-direction: column;
   gap: var(--stack-gap, var(--space-group-gap));
 }
 
-.o-stack--tight {
+.stack--tight {
   --stack-gap: var(--space-control-gap);
 }
 
-.o-stack--loose {
+.stack--loose {
   --stack-gap: var(--space-section-gap);
 }
 
-/* Cuadrícula (Grid): distribuye elementos en columnas responsivas */
-.o-grid {
+/* Cuadrícula: la retícula de 12 columnas de Figma */
+.grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, var(--grid-min, 16rem)), 1fr)
-  );
-  gap: var(--grid-gap, var(--space-group-gap));
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gutter);
 }

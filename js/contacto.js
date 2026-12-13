@@ -40,7 +40,6 @@ mensaje.addEventListener("input", actualizarContador);
 
 actualizarContador();
 
-// Validación
 const campos = [
    { campo: nombre, validar: () => validarNombre(nombre.value) },
    { campo: email, validar: () => validarEmail(email.value) },

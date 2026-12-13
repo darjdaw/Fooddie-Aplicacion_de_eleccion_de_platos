@@ -1,0 +1,12 @@
+// ==========================================================================
+//   COMPONENTS — _order-grid.scss
+//   Listado de tarjetas del pedido: dos por fila en escritorio, una en móvil.
+// ==========================================================================
+
+.order-grid {
+  --order-grid-min: var(--size-96);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--order-grid-min)), 1fr));
+  gap: var(--space-card-inset);
+}

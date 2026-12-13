@@ -1,0 +1,91 @@
+/*
+   ELEMENTS — _elements.scss
+   Estilos de las etiquetas, solo con tokens semánticos.
+*/
+
+body {
+   font-family: var(--font-family-base);
+   font-weight: var(--font-weight-body);
+   font-size: var(--font-size-body);
+   line-height: var(--line-height-body);
+   color: var(--color-on-surface);
+   background-color: var(--color-background);
+   // Pie siempre abajo: el body (min-height: 100dvh en el reset) es una
+   // columna flex y el <main> crece para llenar el hueco. Si la página es
+   // más alta que la pantalla, no cambia nada. Login y registro (.auth)
+   // ya lo hacían con su propia rejilla, que manda por estar en Components.
+   display: flex;
+   flex-direction: column;
+   // Una palabra o un correo más ancho que su caja (Monoton a 64px, o con la
+   // letra al 200 % en un móvil) se parte en vez de provocar scroll horizontal.
+   // Se hereda en toda la página.
+   overflow-wrap: break-word;
+}
+
+// Patrón del fondo: una capa fija detrás de todo el contenido con el SVG
+// en mosaico y casi transparente. Va como imagen de fondo y no como
+// máscara porque las máscaras no cargan al abrir la página con file://.
+// El SVG ya es del rosa de la marca (--red-350), que es el mismo en los
+// dos modos. No se mueve.
+body::before {
+   content: "";
+   position: fixed;
+   inset: 0;
+   z-index: var(--z-behind);
+   pointer-events: none;
+   background: url("../img/pattern.svg") repeat 0 0 / var(--size-pattern);
+   opacity: var(--opacity-pattern);
+}
+
+main {
+   flex-grow: 1;
+}
+
+// Los controles de formulario (sobre todo el de fecha) tienen un ancho
+// mínimo propio que puede pasar del de la pantalla con la letra grande
+input,
+select,
+textarea {
+   min-inline-size: 0;
+   max-inline-size: 100%;
+}
+
+h1 {
+   font-family: var(--font-family-display);
+   font-weight: var(--font-weight-display);
+   font-size: var(--font-size-display);
+   line-height: var(--line-height-display);
+   color: var(--color-primary);
+}
+
+h2 {
+   font-family: var(--font-family-base);
+   font-weight: var(--font-weight-heading);
+   font-size: var(--font-size-title);
+   line-height: var(--line-height-title);
+   color: var(--color-primary);
+}
+
+h3 {
+   font-family: var(--font-family-base);
+   font-weight: var(--font-weight-strong);
+   font-size: var(--font-size-element-name);
+   line-height: var(--line-height-element-name);
+}
+
+p {
+   max-width: var(--size-measure);
+}
+
+button {
+   cursor: pointer;
+   background: none;
+   border: none;
+}
+
+/* Control marcado como no válido por la validación de JavaScript */
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+   border-color: var(--color-error);
+}

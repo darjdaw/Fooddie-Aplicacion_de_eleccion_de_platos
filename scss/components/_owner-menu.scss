@@ -1,0 +1,99 @@
+// ==========================================================================
+//   COMPONENTS — _owner-menu.scss
+//   Píldora con el comensal al que está asignado un plato (o "Grupo") y su
+//   desplegable para cambiarlo. Patrón de divulgación: un <button> con
+//   aria-expanded y aria-controls que muestra u oculta una lista (<ul>) de
+//   botones. La opción elegida lleva aria-current="true".
+//   La crea ui.js (pintarComandas) en la esquina inferior derecha de .order-card.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.owner-menu {
+  // Tokens de componente
+  --owner-menu-border: currentColor;
+  --owner-menu-bg-hover: var(--color-tertiary);
+  --owner-menu-fg-hover: var(--color-on-tertiary);
+  --owner-menu-list-bg: var(--color-surface-raised);
+  --owner-menu-list-fg: var(--color-on-surface-raised);
+  --owner-menu-gap: var(--space-1);
+
+  position: relative;
+}
+
+.owner-menu__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--owner-menu-gap);
+  min-block-size: var(--size-target);
+  padding-inline: var(--space-4);
+  border: var(--border-width-2) solid var(--owner-menu-border);
+  border-radius: var(--radius-control);
+  color: inherit;
+  font-size: var(--font-size-notification);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-notification);
+
+  @include hover {
+    background-color: var(--owner-menu-bg-hover);
+    color: var(--owner-menu-fg-hover);
+  }
+
+  // Abierto: se queda con el color de hover
+  &[aria-expanded="true"] {
+    background-color: var(--owner-menu-bg-hover);
+    color: var(--owner-menu-fg-hover);
+  }
+
+  @include focus-visible {
+    @include focus-ring;
+  }
+}
+
+// Se abre hacia arriba: la píldora está en el borde inferior de la tarjeta
+.owner-menu__list {
+  position: absolute;
+  inset-block-end: calc(100% + var(--owner-menu-gap));
+  inset-inline-end: 0;
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: var(--owner-menu-gap);
+  min-inline-size: 100%;
+  padding: var(--owner-menu-gap);
+  border-radius: var(--radius-card);
+  background-color: var(--owner-menu-list-bg);
+  color: var(--owner-menu-list-fg);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.owner-menu__option {
+  inline-size: 100%;
+  min-block-size: var(--size-target);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-card);
+  color: inherit;
+  font-size: var(--font-size-notification);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-notification);
+  text-align: start;
+  white-space: nowrap;
+
+  @include hover {
+    background-color: var(--owner-menu-bg-hover);
+    color: var(--owner-menu-fg-hover);
+  }
+
+  @include focus-visible {
+    @include focus-ring;
+  }
+
+  // La elegida: marca visual; el lector de pantalla oye aria-current
+  &[aria-current="true"] {
+    text-decoration: underline;
+    text-decoration-thickness: var(--border-width-2);
+  }
+}

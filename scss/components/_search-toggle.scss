@@ -1,0 +1,50 @@
+// ==========================================================================
+//   COMPONENTS — _search-toggle.scss
+//   Botón redondo con lupa que muestra u oculta un buscador. Mismo aspecto
+//   que .field__icon (el círculo rojo de los campos de login y registro),
+//   pero es un <button>: lleva aria-expanded, aria-controls y aria-label.
+//   Estados: hover (mostaza), abierto (mostaza) y foco.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.search-toggle {
+  // Tokens de componente
+  --search-toggle-bg: var(--color-primary);
+  --search-toggle-fg: var(--color-on-primary);
+  --search-toggle-bg-hover: var(--color-tertiary);
+  --search-toggle-fg-hover: var(--color-on-tertiary);
+  --search-toggle-size: var(--size-target);
+
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--search-toggle-size);
+  block-size: var(--search-toggle-size);
+  border-radius: var(--radius-full);
+  background-color: var(--search-toggle-bg);
+  color: var(--search-toggle-fg);
+
+  // La lupa se pinta con el color del texto (máscara), como en .field__icon
+  &::before {
+    content: "";
+    inline-size: var(--size-6);
+    block-size: var(--size-6);
+    background-color: currentColor;
+    mask: url("../img/icon-search.svg") center / contain no-repeat;
+  }
+
+  @include hover {
+    --search-toggle-bg: var(--search-toggle-bg-hover);
+    --search-toggle-fg: var(--search-toggle-fg-hover);
+  }
+
+  &[aria-expanded="true"] {
+    --search-toggle-bg: var(--search-toggle-bg-hover);
+    --search-toggle-fg: var(--search-toggle-fg-hover);
+  }
+
+  @include focus-visible {
+    @include focus-ring;
+  }
+}

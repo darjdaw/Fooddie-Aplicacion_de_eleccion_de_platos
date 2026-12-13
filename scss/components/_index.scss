@@ -1,0 +1,46 @@
+// ==========================================================================
+//   COMPONENTS — _index.scss
+//   Un parcial por componente. Se cargan en la capa components de main.scss.
+// ==========================================================================
+
+@forward "header";
+@forward "search";
+@forward "search-toggle";
+@forward "back-to-top";
+@forward "icon-button";
+@forward "menu";
+@forward "footer";
+@forward "page-main";
+@forward "section";
+@forward "card-grid";
+@forward "food-card";
+@forward "action-grid";
+@forward "action-card";
+@forward "add-button";
+@forward "button";
+@forward "field";
+@forward "filter-bar";
+@forward "status";
+@forward "help-panel";
+@forward "order-layout";
+@forward "order-grid";
+@forward "order-card";
+@forward "owner-menu";
+@forward "user-grid";
+@forward "dish-selector";
+@forward "diners";
+@forward "diner";
+@forward "diner-picker";
+@forward "close-button";
+@forward "modal";
+@forward "dish-detail";
+@forward "chip";
+@forward "collection-grid";
+@forward "collection-card";
+@forward "add-card";
+@forward "chip-list";
+@forward "filter";
+@forward "auth";
+@forward "auth-card";
+@forward "form";
+@forward "showcase";

@@ -1,0 +1,92 @@
+// ==========================================================================
+//   COMPONENTS — _showcase.scss
+//   Muestrario de la página de componentes (componentes.html). No se usa en
+//   las pantallas de la aplicación: solo enmarca cada ejemplo.
+//   Cada .showcase lleva data-theme="light" o "dark": como los tokens de
+//   color usan light-dark(), fijar color-scheme en el panel pinta todo lo
+//   que hay dentro en ese modo, sea cual sea el tema de la página.
+// ==========================================================================
+
+.showcase {
+  // Tokens de componente
+  --showcase-bg: var(--color-background);
+  --showcase-fg: var(--color-on-surface);
+  --showcase-border: var(--color-on-surface);
+  --showcase-inset: var(--space-card-inset);
+  --showcase-radius: var(--radius-16);
+  --showcase-frame-min: var(--size-120);
+  --showcase-frame-narrow: var(--size-96);
+  --showcase-box-bg: var(--color-surface-raised);
+  --showcase-box-fg: var(--color-on-surface-raised);
+
+  // El color se vuelve a declarar aquí: el heredado de <body> ya viene
+  // resuelto en el modo de la página y no cambiaría con data-theme.
+  padding: var(--showcase-inset);
+  border: var(--border-width-1) solid var(--showcase-border);
+  border-radius: var(--showcase-radius);
+  background-color: var(--showcase-bg);
+  color: var(--showcase-fg);
+}
+
+// Nombre del modo («Modo claro», «Modo oscuro»)
+.showcase__mode {
+  font-size: var(--font-size-notification);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-notification);
+  text-transform: uppercase;
+}
+
+// Un ejemplo con su pie (<figure> + <figcaption>)
+.showcase__specimen {
+  // Nunca más ancho que el panel (móvil con la letra al 200 %)
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.showcase__specimen--wide {
+  align-items: stretch;
+  inline-size: 100%;
+}
+
+.showcase__label {
+  font-size: var(--font-size-notification);
+  line-height: var(--line-height-notification);
+}
+
+// Marco para el menú desplegable, que va con position: absolute y no
+// ocupa sitio: el marco le deja el alto que necesita.
+.showcase__frame {
+  position: relative;
+  inline-size: 100%;
+  min-block-size: var(--showcase-frame-min);
+}
+
+// Marco alineado a la derecha, como .header__user en la cabecera: el menú
+// abierto se despliega hacia la izquierda y así no se sale del panel.
+.showcase__frame--end {
+  display: flex;
+  justify-content: flex-end;
+}
+
+// Marco estrecho para ver la variante de la container query
+.showcase__frame--narrow {
+  min-block-size: auto;
+  max-inline-size: var(--showcase-frame-narrow);
+}
+
+// Caja de relleno para enseñar los objetos (que no tienen color propio)
+.showcase__box {
+  // Sin relleno lateral: en móvil una columna de 12 mide unos 7px
+  padding-block: var(--space-2);
+  overflow-wrap: anywhere;
+  background-color: var(--showcase-box-bg);
+  color: var(--showcase-box-fg);
+  font-size: var(--font-size-notification);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-notification);
+  text-align: center;
+}

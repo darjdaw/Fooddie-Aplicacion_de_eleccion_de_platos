@@ -1,0 +1,87 @@
+// ==========================================================================
+//   COMPONENTS — _button.scss
+//   Botón de texto. Sin modificador es el botón principal (turquesa);
+//   variantes: --primary (rojo de la marca), --secondary (borde) y --small. Estados: hover, foco, pulsado y desactivado.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.button {
+  // Tokens de componente. Los valores por defecto son los del botón
+  // principal; cada variante solo cambia estos tokens.
+  --button-bg: var(--color-secondary);
+  --button-fg: var(--color-on-secondary);
+  --button-border: transparent;
+  --button-bg-hover: var(--color-tertiary);
+  --button-fg-hover: var(--color-on-tertiary);
+  --button-bg-active: var(--color-surface-raised);
+  --button-padding-inline: var(--space-6);
+  --button-font-size: var(--font-size-menu);
+  --button-line-height: var(--line-height-menu);
+  --button-min-size: var(--size-target);
+  --button-opacity-disabled: var(--opacity-disabled);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  // Nunca más ancho que su contenedor: si no cabe, el texto pasa a dos líneas
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+  min-block-size: var(--button-min-size);
+  padding-inline: var(--button-padding-inline);
+  border: var(--border-width-2) solid var(--button-border);
+  border-radius: var(--radius-control);
+  background-color: var(--button-bg);
+  color: var(--button-fg);
+  font-size: var(--button-font-size);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--button-line-height);
+  text-transform: uppercase;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+
+  @include hover {
+    background-color: var(--button-bg-hover);
+    color: var(--button-fg-hover);
+  }
+
+  @include focus-visible {
+    @include focus-ring;
+  }
+
+  @include active {
+    background-color: var(--button-bg-active);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: var(--button-opacity-disabled);
+    background-color: var(--button-bg);
+    color: var(--button-fg);
+  }
+}
+
+// Rojo primario. El blanco sobre red-500 da 4.17:1 en claro (en oscuro,
+// navy-800 sobre red-350, 5.98:1): no llega a 4.5:1 con texto de 14px, así que
+// la etiqueta sube a 20px en negrita, que es texto grande (mínimo 3:1).
+// Hover y pulsado en --color-primary-hover con el mismo texto:
+// 13.14:1 en claro y 9.52:1 en oscuro.
+.button--primary {
+  --button-bg: var(--color-primary);
+  --button-fg: var(--color-on-primary);
+  --button-bg-hover: var(--color-primary-hover);
+  --button-fg-hover: var(--color-on-primary);
+  --button-bg-active: var(--color-primary-hover);
+  --button-font-size: var(--font-size-element-name);
+  --button-line-height: var(--line-height-element-name);
+}
+
+.button--secondary {
+  --button-bg: transparent;
+  --button-fg: var(--color-on-surface);
+  --button-border: currentColor;
+}
+
+.button--small {
+  --button-padding-inline: var(--space-4);
+}

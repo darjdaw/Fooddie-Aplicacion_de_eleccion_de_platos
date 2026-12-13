@@ -1,0 +1,31 @@
+// ==========================================================================
+//   COMPONENTS — _order-layout.scss
+//   Pantallas de pedido: platos (9 columnas) y comensales (3 columnas)
+//   sobre la retícula de 12. Ocupa todo el ancho del contenedor.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.order-layout {
+  container: order-layout / inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--space-group-gap) var(--grid-gutter);
+}
+
+// Móvil primero: platos y comensales uno debajo del otro (12 columnas).
+.order-layout__main,
+.order-layout__aside {
+  grid-column: 1 / -1;
+}
+
+// Desde 60rem (960px) de bloque: platos en 9 columnas y comensales en 3.
+@include from($bp-lg, order-layout) {
+  .order-layout__main {
+    grid-column: 1 / span 9;
+  }
+
+  .order-layout__aside {
+    grid-column: 10 / -1;
+  }
+}

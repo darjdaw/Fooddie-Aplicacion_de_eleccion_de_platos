@@ -1,0 +1,111 @@
+// ==========================================================================
+//   COMPONENTS — _action-card.scss
+//   Tarjeta-enlace con fotografía y título encima (sin capa roja en reposo).
+//   Estados: reposo, hover, foco y pulsado, todos con tokens de componente.
+//   En hover la tarjeta no se mueve: solo la sombra cambia a mostaza.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.action-card {
+  // Tokens de componente
+  --action-card-shadow: var(--elevation-card);
+  --action-card-shadow-hover: var(--elevation-card-hover);
+  // Sin capa: la foto se ve tal cual. Solo al pulsar se tiñe de rojo.
+  --action-card-overlay: transparent;
+  --action-card-media-bg: var(--color-primary);
+  --action-card-title-fg: var(--color-on-image);
+  // Título: 600, un paso por debajo de strong, y 40px de aire arriba
+  // (antes 24px, el mismo relleno que los lados)
+  --action-card-title-weight: var(--font-weight-heading);
+  --action-card-title-inset: var(--space-card-inset);
+  --action-card-title-inset-top: var(--space-10);
+  --action-card-title-z: var(--z-raised);
+  // Sombra paralela del título: 4px (antes 2px) para que destaque sobre la
+  // foto, que ya no lleva capa roja
+  --action-card-title-shadow-offset: var(--shadow-offset-4);
+  // Título: el tamaño display (40 → 64px), pero sin pasar del 11,5 % del ancho
+  // de la tarjeta (container query). «COLECCIONES» mide 7,5 veces el tamaño
+  // de letra: con tres columnas (tarjeta de 384px a 1280px) solo caben ~44px.
+  // max() con 2rem: si la persona sube la letra, el título también crece.
+  --action-card-title-size: min(var(--font-size-action-title), max(11.5cqi, 2rem));
+  --action-card-title-line-height: var(--line-height-action-title);
+  // Texto bajo la foto: mismo color que los títulos de sección (blanco en
+  // oscuro, azul noche en claro, donde el fondo es blanco), peso 500 y 16px
+  // de separación con la foto (antes 8px)
+  --action-card-caption-fg: var(--color-title);
+  --action-card-caption-weight: var(--font-weight-body);
+  --action-card-caption-gap: var(--space-4);
+  // Texto descriptivo: mismo estilo que el título de .collection-card (32px)
+  --action-card-caption-size: var(--font-size-card-title);
+  --action-card-caption-line-height: var(--line-height-card-title);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--action-card-caption-gap);
+  text-decoration: none;
+
+  @include hover {
+    --action-card-shadow: var(--action-card-shadow-hover);
+  }
+
+  @include focus-visible {
+    @include focus-ring;
+  }
+
+  @include active {
+    --action-card-overlay: var(--action-card-media-bg);
+  }
+}
+
+.action-card__media {
+  position: relative;
+  display: grid;
+  // Proporción mínima: sin overflow: hidden, si el título no cabe (letra al
+  // 200 %) la tarjeta crece en vez de cortarlo
+  aspect-ratio: 16 / 11;
+  container: action-card / inline-size;
+  background-color: var(--action-card-media-bg);
+  box-shadow: var(--action-card-shadow);
+  transition: box-shadow var(--transition-fast);
+
+  // Capa encima de la foto (transparente salvo al pulsar)
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--action-card-overlay);
+  }
+}
+
+.action-card__img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.action-card__title {
+  position: relative;
+  z-index: var(--action-card-title-z);
+  align-self: start;
+  padding: var(--action-card-title-inset);
+  padding-block-start: var(--action-card-title-inset-top);
+  color: var(--action-card-title-fg);
+  font-size: var(--action-card-title-size);
+  font-weight: var(--action-card-title-weight);
+  line-height: var(--action-card-title-line-height);
+  text-transform: uppercase;
+  // Con la letra al 200 % en móvil, una palabra larga se parte con guion
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  text-shadow: var(--action-card-title-shadow-offset) var(--action-card-title-shadow-offset) 0 var(--color-shadow);
+}
+
+.action-card__caption {
+  color: var(--action-card-caption-fg);
+  font-size: var(--action-card-caption-size);
+  font-weight: var(--action-card-caption-weight);
+  line-height: var(--action-card-caption-line-height);
+}

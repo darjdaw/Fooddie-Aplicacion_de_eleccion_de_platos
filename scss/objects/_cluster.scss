@@ -1,0 +1,27 @@
+// ==========================================================================
+//   OBJECTS — _cluster.scss
+//   Pone elementos en fila y los deja bajar a la siguiente línea cuando no
+//   caben, con la misma separación en las dos direcciones.
+//   Solo coloca: sin color, bordes ni tipografía.
+// ==========================================================================
+
+.cluster {
+  // Valores por defecto en el propio bloque para que no se hereden de un
+  // .cluster que lo contenga.
+  --cluster-align: center;
+  --cluster-gap: var(--space-group-gap);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: var(--cluster-align);
+  gap: var(--cluster-gap);
+}
+
+// Elementos alineados arriba (tarjetas o muestras de distinta altura)
+.cluster--start {
+  --cluster-align: flex-start;
+}
+
+.cluster--tight {
+  --cluster-gap: var(--space-control-gap);
+}

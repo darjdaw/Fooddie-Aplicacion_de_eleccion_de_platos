@@ -1,0 +1,63 @@
+// ==========================================================================
+//   TOOLS — _mixins.scss
+//   Mixins de Sass. No generan CSS hasta que se usan con @include.
+// ==========================================================================
+
+// Los componentes que hacen @use de tools ven también las variables $bp-…
+@forward "../settings/breakpoints";
+@use "../settings/breakpoints" as *;
+
+// --------------------------------------------------------------------------
+// Responsive mobile-first: from($bp) aplica el bloque desde ese ancho hacia
+// arriba. Con $container responde al ancho de ese contenedor
+// (container query) en lugar del de la ventana (media query).
+//   @include from($bp-lg) { … }               → @media (width >= 60rem)
+//   @include from($bp-lg, auth) { … }         → @container auth (width >= 60rem)
+// --------------------------------------------------------------------------
+@mixin from($bp, $container: null) {
+  @if $container {
+    @container #{$container} (width >= #{$bp}) {
+      @content;
+    }
+  } @else {
+    @media (width >= #{$bp}) {
+      @content;
+    }
+  }
+}
+
+// Anillo de foco visible y con el mismo aspecto en todos los componentes
+@mixin focus-ring {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+// --------------------------------------------------------------------------
+// Estados interactivos
+// Cada mixin escribe el estado real (:hover, :focus-visible, :active) y,
+// con la misma regla, el atributo data-state que usa componentes.html para
+// enseñar el estado fijo sin tener que pasar el ratón o tabular.
+// Así el estado de muestra nunca se separa del real: es el mismo bloque.
+// El atributo tiene la misma especificidad que la pseudoclase (0,1,0).
+// --------------------------------------------------------------------------
+
+@mixin hover {
+  &:hover,
+  &[data-state~="hover"] {
+    @content;
+  }
+}
+
+@mixin focus-visible {
+  &:focus-visible,
+  &[data-state~="focus"] {
+    @content;
+  }
+}
+
+@mixin active {
+  &:active,
+  &[data-state~="active"] {
+    @content;
+  }
+}

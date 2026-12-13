@@ -1,0 +1,64 @@
+// ==========================================================================
+//   COMPONENTS — _section.scss
+//   Cada bloque de contenido de una pantalla, con su título.
+//   El color y la tipografía del h2 vienen de la capa Elements.
+// ==========================================================================
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-heading-gap);
+}
+
+.section__title {
+  // Tokens de componente
+  --section-title-fg: var(--color-title);
+  --section-title-weight: var(--font-weight-title);
+  --section-title-size: var(--font-size-display);
+  --section-title-line-height: var(--line-height-display);
+
+  font-family: var(--font-family-base);
+  // Tamaño display (fluido: 36px en móvil → 56px en escritorio), en Montserrat
+  font-size: var(--section-title-size);
+  font-weight: var(--section-title-weight);
+  line-height: var(--section-title-line-height);
+  color: var(--section-title-fg);
+  text-align: center;
+  text-transform: uppercase;
+  // Con la letra al 200 % en móvil, «COLECCIONES» no cabe en una línea:
+  // se parte con guion (lang="es") y, si no, se corta la palabra
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.section__title--left {
+  text-align: start;
+}
+
+// Un paso por debajo: tamaño de título (28 → 40px) en vez de display.
+// Para títulos de columnas estrechas, como «Comensales» en Organizar pedido.
+// A este tamaño el peso 300 se veía muy fino: sube a 500.
+.section__title--small {
+  --section-title-size: var(--font-size-title);
+  --section-title-line-height: var(--line-height-title);
+  --section-title-weight: var(--font-weight-body);
+}
+
+.section__subtitle {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-control-gap) var(--space-group-gap);
+}
+
+.section__heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-control-gap);
+}

@@ -1,0 +1,10 @@
+// ==========================================================================
+//   OBJECTS — _container.scss
+//   Ocupa todo el ancho con el margen lateral de la retícula.
+//   Solo coloca: sin color, bordes ni tipografía.
+// ==========================================================================
+
+.container {
+  width: 100%;
+  padding-inline: var(--grid-margin);
+}

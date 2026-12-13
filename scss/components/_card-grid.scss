@@ -1,0 +1,15 @@
+// ==========================================================================
+//   COMPONENTS — _card-grid.scss
+//   Listado de tarjetas: cabe una columna nueva cada --card-grid-min de ancho,
+//   así que pasa de 4 columnas a 1 sin media queries.
+// ==========================================================================
+
+.card-grid {
+  // Tokens de componente
+  --card-grid-min: var(--size-56);
+  --card-grid-gap: var(--space-card-inset);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-grid-min)), 1fr));
+  gap: var(--card-grid-gap);
+}

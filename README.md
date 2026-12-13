@@ -1,5 +1,7 @@
 # Fooddie - Aplicación de gestión de platos y reparto de costes.
 
+## [GitHub Pages de Fooddie](https://darjdaw.github.io/Fooddie-Aplicacion_de_eleccion_de_platos/)
+
 Decidir dónde comer en grupo y dividir la cuenta al final suelen ser los dos momentos más tediosos de cualquier reunión. **Fooddie** soluciona ambos problemas mediante colecciones personalizables de platos/lugares y dos dinámicas colaborativas diseñadas para grupos de comensales.
 
 Esta es una herramienta de gestión, organización y cálculo; no realiza venta directa.

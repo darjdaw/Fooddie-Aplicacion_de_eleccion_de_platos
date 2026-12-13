@@ -1,0 +1,137 @@
+// ==========================================================================
+//   COMPONENTS — _auth-card.scss
+//   Formulario de login y registro, sin panel de fondo. En la página ocupa 6 de
+//   las 12 columnas de la retícula (.grid en .auth__main), centrado.
+//   Variantes: --narrow (registro), 4 columnas centradas; --split (login),
+//   6 columnas con el texto en 3 y el formulario en otras 3.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.auth-card {
+  // Tokens de componente
+  // Sin panel: el texto va directamente sobre el fondo de la página.
+  // on-surface sobre background: 15.23:1 en oscuro.
+  --auth-card-fg: var(--color-on-surface);
+  // navy-800 sobre blanco · mustard-500 sobre navy-800: 8.19:1
+  --auth-card-muted: var(--color-on-panel-muted);
+  --auth-card-link-underline-hover: var(--border-width-2);
+  // Monoton trae un espacio entre palabras muy estrecho: en mayúsculas
+  // «A FOODDIE» se leía junto. 16px extra separan las palabras.
+  --auth-card-title-word-spacing: var(--space-4);
+  --auth-card-title-size: var(--font-size-display);
+
+  // Móvil primero: las 12 columnas (todo el ancho). Desde 60rem, 6 centradas.
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-group-gap);
+  color: var(--auth-card-fg);
+}
+
+// Registro: 4 columnas centradas (5 a 8). El título sigue en
+// display: en pantallas anchas «BIENVENIDO» mide algo más que las 4
+// columnas y sobresale por la derecha (no hay panel, así que no se nota).
+// (La colocación va en los from() del final.)
+
+// Login: 6 columnas (4 a 9) partidas en dos mitades de 3, con el mismo
+// hueco que la retícula, así cada mitad cae justo sobre 3 columnas.
+// Texto (título y descripción) a la izquierda y formulario a la derecha.
+.auth-card--split {
+  // «BIENVENIDO» mide unas 7,5 veces el tamaño de letra: en 3 columnas
+  // (unos 320px) el display de 64px no cabe. El título sigue en display,
+  // pero sin pasar del 13 % del ancho de su mitad (container query) ni
+  // bajar de 2rem, como el título de .action-card.
+  --auth-card-title-size: min(var(--font-size-display), max(13cqi, 2rem));
+
+  // Móvil primero: el texto encima del formulario, en una sola columna
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--grid-gutter);
+  row-gap: var(--space-group-gap);
+}
+
+.auth-card__intro,
+.auth-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-group-gap);
+}
+
+// Contenedor del título: 13cqi se mide sobre esta mitad
+.auth-card__intro {
+  container-type: inline-size;
+}
+
+.auth-card__title {
+  font-family: var(--font-family-display);
+  font-size: var(--auth-card-title-size);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-display);
+  color: var(--color-primary);
+  // Todo en mayúsculas, como .section__title. En el HTML el texto sigue en
+  // minúsculas para que el lector de pantalla no lo deletree.
+  text-transform: uppercase;
+  word-spacing: var(--auth-card-title-word-spacing);
+  // Solo se parte una palabra si no cabe en toda la pantalla (letra al 200 %
+  // en un móvil); en los demás casos el título se ve igual que antes.
+  overflow-wrap: break-word;
+}
+
+// Subtítulo rojo: 20px en negrita cuenta como texto grande (contraste 3:1)
+.auth-card__subtitle {
+  max-inline-size: none;
+  color: var(--color-primary);
+  font-size: var(--font-size-element-name);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-element-name);
+}
+
+.auth-card__link-text {
+  color: var(--auth-card-muted);
+  font-size: var(--font-size-notification);
+  line-height: var(--line-height-notification);
+}
+
+.auth-card__link {
+  color: var(--color-link);
+  font-weight: var(--font-weight-strong);
+  text-decoration: underline;
+
+  @include hover {
+    text-decoration-thickness: var(--auth-card-link-underline-hover);
+  }
+
+  @include focus-visible {
+    @include focus-ring;
+  }
+}
+
+// El contenedor «auth» es .auth__main (ver _auth.scss).
+// Desde 60rem (960px): 6 columnas centradas (4 a 9). Registro también
+// ocupa 6 porque en 4 el formulario no cabe (4 columnas < 25rem).
+// Login: 10 columnas, 5 para el texto y 5 para el formulario.
+@include from($bp-lg, auth) {
+  .auth-card {
+    grid-column: 4 / span 6;
+  }
+
+  .auth-card--split {
+    grid-column: 2 / span 10;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+  }
+}
+
+// Desde 80rem (1280px): registro en 4 columnas (5 a 8) y login en 6 (4 a 9),
+// partidas en dos mitades de 3.
+@include from($bp-2xl, auth) {
+  .auth-card--narrow {
+    grid-column: 5 / span 4;
+  }
+
+  .auth-card--split {
+    grid-column: 4 / span 6;
+  }
+}

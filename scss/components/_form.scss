@@ -1,0 +1,70 @@
+// ==========================================================================
+//   COMPONENTS — _form.scss
+//   Formulario: campos en columna (o en dos con --two-columns),
+//   mensajes de error y de estado, y el botón de envío centrado.
+// ==========================================================================
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-control-gap);
+}
+
+// Como mucho dos columnas: cada una mide al menos 14rem y al menos la mitad
+// del ancho menos el hueco, así nunca caben tres aunque sobre espacio
+// (con la letra al 200 % o la tarjeta a todo el ancho salían tres).
+.form--two-columns {
+  --form-column-gap: var(--space-card-inset);
+  --form-column-min: var(--size-56);
+
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, max(var(--form-column-min), (100% - var(--form-column-gap)) / 2)), 1fr)
+  );
+  gap: var(--space-control-gap) var(--form-column-gap);
+}
+
+// Mensaje de error: píldora rosa con texto granate, igual en los dos modos,
+// para que no dependa del fondo del panel (crema en claro, turquesa en oscuro).
+// red-900 sobre red-200: 7.41:1. Va en letra de cuerpo (16px), no de aviso (14px).
+.form__error {
+  // Tokens de componente
+  --form-error-bg: var(--color-error-container);
+  --form-error-fg: var(--color-on-error-container);
+  --form-error-inset-block: var(--space-1);
+  --form-error-inset-inline: var(--space-3);
+  --form-error-radius: var(--radius-control);
+
+  align-self: flex-start;
+  padding-block: var(--form-error-inset-block);
+  padding-inline: var(--form-error-inset-inline);
+  border-radius: var(--form-error-radius);
+  background-color: var(--form-error-bg);
+  color: var(--form-error-fg);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-body);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.form__status {
+  grid-column: 1 / -1;
+  font-size: var(--font-size-notification);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-notification);
+  text-align: center;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.form__submit {
+  grid-column: 1 / -1;
+  justify-self: center;
+  align-self: center;
+}

@@ -1,0 +1,158 @@
+// ==========================================================================
+//   COMPONENTS — _field.scss
+//   Etiqueta + control de formulario (input, select, textarea).
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.field {
+  // Tokens de componente
+  --field-bg: var(--color-background);
+  --field-fg: var(--color-on-surface);
+  --field-border: var(--color-on-surface);
+  --field-border-hover: var(--color-secondary);
+  --field-border-error: var(--color-error);
+  --field-opacity-disabled: 0.5;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  // Sin esto, display: flex ganaría al atributo hidden (campo de alergias)
+  &[hidden] {
+    display: none;
+  }
+}
+
+.field__label {
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-menu);
+}
+
+.field__input {
+  inline-size: 100%;
+  min-block-size: var(--size-target);
+  padding-inline: var(--space-3);
+  border: var(--border-width-2) solid var(--field-border);
+  border-radius: var(--radius-control);
+  background-color: var(--field-bg);
+  color: var(--field-fg);
+
+  &::placeholder {
+    color: var(--field-fg);
+    opacity: 0.75;
+  }
+
+  &:hover {
+    border-color: var(--field-border-hover);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--field-border-error);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: var(--field-opacity-disabled);
+  }
+}
+
+// Campo que ocupa toda la fila en un formulario de dos columnas
+.field--wide {
+  grid-column: 1 / -1;
+}
+
+// Campo centrado: ocupa las dos columnas (1 / -1, no «span 2», que en
+// móvil, con una sola columna, crearía una columna de más) pero solo mide
+// lo que una de ellas, sin bajar de 14rem, y queda en el centro.
+// Es el campo de alergias del registro.
+.field--centered {
+  --field-centered-size: 50%;
+  --field-centered-min: var(--size-56);
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  inline-size: min(100%, max(var(--field-centered-size), var(--field-centered-min)));
+}
+
+// Control con icono: círculo rojo con el icono + caja del texto
+.field__control {
+  display: flex;
+  align-items: center;
+}
+
+.field__icon {
+  --field-icon: url("../img/icon-user.svg");
+
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--size-target);
+  block-size: var(--size-target);
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+
+  // El icono se pinta con el color del texto gracias a la máscara
+  &::before {
+    content: "";
+    inline-size: var(--size-6);
+    block-size: var(--size-6);
+    background-color: currentColor;
+    mask: var(--field-icon) center / contain no-repeat;
+  }
+}
+
+.field__icon--user {
+  --field-icon: url("../img/icon-user.svg");
+}
+
+.field__icon--email {
+  --field-icon: url("../img/icon-email.svg");
+}
+
+.field__icon--lock {
+  --field-icon: url("../img/icon-lock.svg");
+}
+
+.field__icon--repeat {
+  --field-icon: url("../img/icon-repeat.svg");
+}
+
+.field__icon--calendar {
+  --field-icon: url("../img/icon-calendar.svg");
+}
+
+.field__checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-menu);
+  line-height: var(--line-height-menu);
+}
+
+// Variante píldora turquesa (login y registro): el icono se monta encima del borde.
+// turquoise-200 en los dos modos (como el avatar): en oscuro el panel es
+// turquoise-900 y un fondo que cambiase con light-dark() desaparecería.
+// navy-800 sobre turquoise-200: 12.11:1
+.field--pill {
+  --field-bg: var(--color-field-pill);
+  --field-fg: var(--color-on-field-pill);
+  --field-border: transparent;
+  --field-border-hover: var(--color-primary);
+  // El campo es turquoise-200 en los dos modos: el borde de error tampoco
+  // cambia (red-200 en oscuro daba 1.27:1 y no se veía). red-900: 9.43:1
+  --field-border-error: var(--color-error-fixed);
+}
+
+.field__input--pill {
+  margin-inline-start: calc(var(--size-target) / -2);
+  padding-inline-start: calc(var(--size-target) / 2 + var(--space-3));
+}

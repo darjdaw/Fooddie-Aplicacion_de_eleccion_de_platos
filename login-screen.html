@@ -4,65 +4,67 @@
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1">
    <title>Iniciar Sesión - Fooddie</title>
-   <link rel="stylesheet" href="css/style.css">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&amp;family=Montserrat:wght@300;500;600;700&amp;display=swap">
+   <script src="js/tema-inicial.js"></script>
+   <link rel="stylesheet" href="css/main.css">
 </head>
 
-<body class="login-page">
+<body class="auth">
 
-  <main class="login-container">
-    <div class="login-card">
-      
-      <div class="login-form-side">
-        <h1 class="login-title">BIENVENIDO<br>A FOODDIE</h1>
-        <p class="login-subtitle">Tu web para organizar pedidos de comida. Descubre nuevos platos y compártelos con tus amigos.</p>
-
-      <form id="form-login" class="form-group" novalidate>
-        <div class="input-wrapper">
-          <span class="input-icon"></span>
-          <input type="text" id="usuario" class="login-input" placeholder="Nombre de usuario"
-                aria-label="Nombre de usuario" autocomplete="username"
-                aria-describedby="error-usuario">
-        </div>
-        <span id="error-usuario" class="error-mensaje" aria-live="polite"></span>
-
-        <div class="input-wrapper">
-          <span class="input-icon"></span>
-          <input type="email" id="email" class="login-input" placeholder="Correo electrónico"
-                aria-label="Correo electrónico" autocomplete="email"
-                aria-describedby="error-email">
-        </div>
-        <span id="error-email" class="error-mensaje" aria-live="polite"></span>
-
-        <p id="estado-login" class="error-mensaje" role="alert"></p>
-
-        <button type="submit" class="btn-acceder">ACCEDER</button>
-      </form>
-
-        <div class="login-social-boxes">
-          <div class="social-box red"></div>
-          <div class="social-box blue"></div>
-          <div class="social-box orange"></div>
-        </div>
-
-        <p class="register-text">¿No tienes cuenta? <a href="registro.html">Regístrate</a></p>
+  <main class="auth__main container grid">
+    <div class="auth-card auth-card--split">
+      <div class="auth-card__intro">
+        <h1 class="auth-card__title">Bienvenido<br>a Fooddie</h1>
+        <p class="auth-card__subtitle">Organizad el pedido del grupo, sortead qué comer y repartid la cuenta sin discusiones.</p>
       </div>
 
-      <div class="login-badge-side">
-        <div class="decorative-badge"></div>
-      </div>
+      <div class="auth-card__body">
+        <form id="form-login" class="form" novalidate>
+          <div class="field field--pill">
+            <label for="usuario" class="visually-hidden">Nombre de usuario</label>
+            <div class="field__control">
+              <span class="field__icon field__icon--user" aria-hidden="true"></span>
+              <input type="text" id="usuario" class="field__input field__input--pill" placeholder="Nombre de usuario"
+                     autocomplete="username" aria-describedby="error-usuario">
+            </div>
+            <span id="error-usuario" class="form__error" aria-live="polite"></span>
+          </div>
 
+          <div class="field field--pill">
+            <label for="email" class="visually-hidden">Correo electrónico</label>
+            <div class="field__control">
+              <span class="field__icon field__icon--email" aria-hidden="true"></span>
+              <input type="email" id="email" class="field__input field__input--pill" placeholder="Correo electrónico"
+                     autocomplete="email" aria-describedby="error-email">
+            </div>
+            <span id="error-email" class="form__error" aria-live="polite"></span>
+          </div>
+
+          <p id="estado-login" class="form__error" role="alert"></p>
+
+          <button type="submit" class="button button--primary form__submit">Acceder</button>
+        </form>
+
+        <p class="auth-card__link-text">¿No tienes cuenta? <a href="registro.html" class="auth-card__link">Regístrate</a></p>
+      </div>
     </div>
   </main>
-  
-  <footer class="footer login-footer">
-    <div class="footer-container">
-      <a href="#" class="cookie-policy">Política de cookies</a>
-      <p class="copyright">© 2026 Cádiz</p>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__text">Política de cookies</p>
+      <p class="footer__text">© 2026 Cádiz</p>
     </div>
   </footer>
 
   <script type="module" src="js/login.js"></script>
   <script type="module" src="js/main.js"></script>
+
+<a class="back-to-top" href="#top" aria-label="Volver arriba">
+  <svg class="back-to-top__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</a>
 
 </body>
 </html>

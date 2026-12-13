@@ -1,0 +1,19 @@
+// ==========================================================================
+//   OBJECTS — _grid.scss
+//   La retícula de 12 columnas de Figma.
+//   Variante --auto: tantas columnas como quepan con un ancho mínimo, sin
+//   breakpoints (por ejemplo, modo claro y oscuro lado a lado en
+//   componentes.html, que se apilan cuando no caben).
+// ==========================================================================
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gutter);
+}
+
+.grid--auto {
+  --grid-auto-min: var(--size-120);
+
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-auto-min)), 1fr));
+}

@@ -1,0 +1,52 @@
+// ==========================================================================
+//   COMPONENTS — _icon-button.scss
+//   Botón que solo lleva un icono (compartir, historial, avisos, modo, menú).
+//   El texto accesible va en el alt del icono.
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.icon-button {
+  // Tokens de componente
+  --icon-button-bg: transparent;
+  --icon-button-bg-hover: var(--color-secondary);
+  --icon-button-bg-active: var(--color-tertiary);
+  --icon-button-bg-pressed: var(--color-toggle-active);
+  --icon-button-bg-expanded: var(--color-secondary);
+  --icon-button-radius: var(--radius-control);
+
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--size-target);
+  min-block-size: var(--size-target);
+  border-radius: var(--icon-button-radius);
+  background-color: var(--icon-button-bg);
+
+  @include hover {
+    background-color: var(--icon-button-bg-hover);
+  }
+
+  @include focus-visible {
+    @include focus-ring;
+  }
+
+  @include active {
+    background-color: var(--icon-button-bg-active);
+  }
+}
+
+.icon-button__icon {
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+}
+
+// Botón del menú: queda marcado mientras el menú está abierto
+.icon-button--menu[aria-expanded="true"] {
+  --icon-button-bg: var(--icon-button-bg-expanded);
+}
+
+// Botón de modo oscuro: queda marcado mientras el modo oscuro está activo.
+// --color-toggle-active es mostaza en oscuro (icono gray-950 encima: 8.28:1)
+.icon-button--theme[aria-pressed="true"] {
+  --icon-button-bg: var(--icon-button-bg-pressed);
+}

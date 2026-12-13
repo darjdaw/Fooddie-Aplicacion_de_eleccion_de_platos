@@ -1,0 +1,14 @@
+// ==========================================================================
+//   COMPONENTS — _action-grid.scss
+//   Las tres tarjetas grandes de la pantalla principal.
+// ==========================================================================
+
+.action-grid {
+  // Tokens de componente
+  --action-grid-min: var(--size-72);
+  --action-grid-gap: var(--space-group-gap);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--action-grid-min)), 1fr));
+  gap: var(--action-grid-gap);
+}
