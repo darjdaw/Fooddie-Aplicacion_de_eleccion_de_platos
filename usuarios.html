@@ -62,11 +62,16 @@
 </header>
 
 <main class="page-main container stack stack--page">
-   <h1>Usuarios</h1>
-   <p><a href="registro.html">Registrar nuevo usuario</a></p>
+  <section class="section" aria-labelledby="titulo-usuarios">
+    <h1 id="titulo-usuarios" class="section__title section__title--left">Usuarios</h1>
 
-   <p id="estado-lista" role="status" aria-live="polite"></p>
-   <ul id="lista-usuarios"></ul>
+    <p id="estado-lista" class="status" role="status" aria-live="polite"></p>
+
+    <div class="user-grid">
+      <ul id="lista-usuarios" class="grid user-grid__list"></ul>
+      <a href="registro.html" class="button button--primary">Registrar nuevo usuario</a>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">

@@ -433,18 +433,17 @@
   "ideas": [
     {
       "plato": {
-        "id": "plato_001",
-        "nombre": "Ramen Tonkotsu Especial",
-        "descripcion": "Caldo de cerdo cocinado a fuego lento con fideos artesanales, huevo marinado y chashu.",
-        "imagenUrl": "img/fotos/11.jpg",
-        "precio": 13.5,
-        "tipo": "Japonesa",
+        "id": "plato_002",
+        "nombre": "Gyozas a la Plancha (6 uds)",
+        "descripcion": "Empanadillas japonesas rellenas de cerdo y verduras con salsa de soja y jengibre.",
+        "imagenUrl": "img/fotos/15.jpg",
+        "precio": 6.52331232321,
+        "tipo": "Entrante",
         "sitio": "Ramen Ramon",
         "etiquetas": [
-          "ramen",
-          "noodles",
-          "caliente",
-          "novedad"
+          "entrante",
+          "compartir",
+          "japonesa"
         ]
       },
       "cantidad": 1,
@@ -452,6 +451,50 @@
       "nombreUsuario": "Pepe",
       "esCompartido": false,
       "id": 1
+    },
+    {
+      "plato": {
+        "id": "plato_004",
+        "nombre": "Burrata con Tomate Seco",
+        "descripcion": "Queso burrata fresco acompañado de tomates cherry confitados, albahaca y aceite de oliva.",
+        "imagenUrl": "img/fotos/10.jpg",
+        "precio": 9.5,
+        "tipo": "Entrante",
+        "sitio": "La Trattoria",
+        "etiquetas": [
+          "entrante",
+          "queso",
+          "vegetariana",
+          "compartir"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 1,
+      "nombreUsuario": "Ana",
+      "esCompartido": false,
+      "id": 2
+    },
+    {
+      "plato": {
+        "id": "plato_005",
+        "nombre": "Smash Burger Doble Bacon",
+        "descripcion": "Doble carne de vaca madurada a la plancha, cheddar fundido, bacon crujiente y salsa house.",
+        "imagenUrl": "img/fotos/5.jpg",
+        "precio": 12.8,
+        "tipo": "Americana",
+        "sitio": "Burger Queen",
+        "etiquetas": [
+          "hamburguesa",
+          "bacon",
+          "rapida",
+          "novedad"
+        ]
+      },
+      "cantidad": 1,
+      "usuarioId": 3,
+      "nombreUsuario": "Lexinad",
+      "esCompartido": false,
+      "id": 3
     },
     {
       "plato": {
@@ -472,7 +515,7 @@
       "usuarioId": 2,
       "nombreUsuario": "Pepe",
       "esCompartido": true,
-      "id": 2
+      "id": 4
     }
   ],
   "comensales": [

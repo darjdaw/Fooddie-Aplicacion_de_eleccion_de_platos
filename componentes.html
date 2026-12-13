@@ -1333,7 +1333,7 @@ Usa los filtros para buscar por nombre o tipo.</pre>
 
 <section class="stack" aria-labelledby="c-order-card">
   <h2 id="c-order-card"><code>order-card</code></h2>
-  <p>Tarjeta de plato en <code>order-grid</code> (la misma que crea <code>js/ui.js</code> en Organizar pedido y en Decidir comida). Partes: <code>__media</code>, <code>__img</code>, <code>__body</code>, <code>__title</code>, <code>__meta</code>, <code>__toggle</code>, <code>__quantity</code> y <code>__corner</code>, la esquina inferior derecha con la cantidad y la píldora del comensal (<code>owner-menu</code>). El botón ✕ de arriba es el componente <code>close-button</code> colocado con <code>__close</code>. Sin fondo: en hover aparece un borde mostaza de 2px. En Decidir comida no se enseña la cantidad.</p>
+  <p>Tarjeta de plato en <code>order-grid</code> (la misma que crea <code>js/ui.js</code> en Organizar pedido y en Decidir comida). Partes: <code>__media</code>, <code>__img</code>, <code>__body</code>, <code>__title</code>, <code>__meta</code>, <code>__toggle</code>, <code>__quantity</code> y <code>__corner</code>, la esquina inferior derecha con la cantidad y la píldora del comensal (<code>owner-menu</code>). El botón ✕ de arriba es el componente <code>close-button</code> colocado con <code>__close</code>. Sin fondo: en hover aparece un borde mostaza de 2px. En Decidir comida no se enseña la cantidad. La variante <code>--text-only</code> quita la imagen y deja una sola columna: es la tarjeta de cada usuario en Usuarios, con Editar en <code>__corner</code> y el ✕ para borrar.</p>
   <div class="grid grid--auto">
 <section class="showcase stack" data-theme="light" aria-label="order-card, modo claro">
 <p class="showcase__mode">Modo claro</p>
@@ -1469,6 +1469,36 @@ Usa los filtros para buscar por nombre o tipo.</pre>
 </div>
 <figcaption class="showcase__label">Estado vacío (Decidir comida)</figcaption>
 </figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<ul class="order-grid"><li><article class="order-card order-card--text-only">
+  <div class="order-card__body">
+    <h3 class="order-card__title">Ana</h3>
+    <p class="order-card__meta">ana@ejemplo.es</p>
+    <p class="order-card__meta">Nacimiento: 12/12/1999</p>
+    <p class="order-card__meta">Alergias: ninguna</p>
+  </div>
+  <div class="order-card__corner">
+    <button type="button" class="button button--secondary button--small" aria-label="Editar a Ana">Editar</button>
+  </div>
+  <button type="button" class="close-button order-card__close" aria-label="Borrar a Ana">✕</button>
+</article></li></ul>
+<figcaption class="showcase__label">order-card--text-only (Usuarios): sin imagen, Editar en la esquina y ✕ para borrar</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<ul class="order-grid"><li><article class="order-card order-card--text-only" data-state="hover">
+  <div class="order-card__body">
+    <h3 class="order-card__title">Pepe</h3>
+    <p class="order-card__meta">pepe@pepe.pepe</p>
+    <p class="order-card__meta">Nacimiento: 12/12/1999</p>
+    <p class="order-card__meta">Alergias: ninguna</p>
+  </div>
+  <div class="order-card__corner">
+    <button type="button" class="button button--secondary button--small" aria-label="Editar a Pepe">Editar</button>
+  </div>
+  <button type="button" class="close-button order-card__close" aria-label="Borrar a Pepe">✕</button>
+</article></li></ul>
+<figcaption class="showcase__label">order-card--text-only: hover</figcaption>
+</figure>
 </section>
 <section class="showcase stack" data-theme="dark" aria-label="order-card, modo oscuro">
 <p class="showcase__mode">Modo oscuro</p>
@@ -1603,6 +1633,36 @@ Usa los filtros para buscar por nombre o tipo.</pre>
   <p>Todavía no hay ideas en el sorteo. Añade la primera con el botón +.</p>
 </div>
 <figcaption class="showcase__label">Estado vacío (Decidir comida)</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<ul class="order-grid"><li><article class="order-card order-card--text-only">
+  <div class="order-card__body">
+    <h3 class="order-card__title">Ana</h3>
+    <p class="order-card__meta">ana@ejemplo.es</p>
+    <p class="order-card__meta">Nacimiento: 12/12/1999</p>
+    <p class="order-card__meta">Alergias: ninguna</p>
+  </div>
+  <div class="order-card__corner">
+    <button type="button" class="button button--secondary button--small" aria-label="Editar a Ana">Editar</button>
+  </div>
+  <button type="button" class="close-button order-card__close" aria-label="Borrar a Ana">✕</button>
+</article></li></ul>
+<figcaption class="showcase__label">order-card--text-only (Usuarios): sin imagen, Editar en la esquina y ✕ para borrar</figcaption>
+</figure>
+<figure class="showcase__specimen showcase__specimen--wide">
+<ul class="order-grid"><li><article class="order-card order-card--text-only" data-state="hover">
+  <div class="order-card__body">
+    <h3 class="order-card__title">Pepe</h3>
+    <p class="order-card__meta">pepe@pepe.pepe</p>
+    <p class="order-card__meta">Nacimiento: 12/12/1999</p>
+    <p class="order-card__meta">Alergias: ninguna</p>
+  </div>
+  <div class="order-card__corner">
+    <button type="button" class="button button--secondary button--small" aria-label="Editar a Pepe">Editar</button>
+  </div>
+  <button type="button" class="close-button order-card__close" aria-label="Borrar a Pepe">✕</button>
+</article></li></ul>
+<figcaption class="showcase__label">order-card--text-only: hover</figcaption>
 </figure>
 </section>
   </div>

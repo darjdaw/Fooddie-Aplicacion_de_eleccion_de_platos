@@ -266,6 +266,11 @@
     line-height: var(--line-height-body);
     color: var(--color-on-surface);
     background-color: var(--color-background);
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    flex-grow: 1;
   }
   h1 {
     font-family: var(--font-family-display);
@@ -1049,6 +1054,20 @@
   .order-card:hover, .order-card[data-state~=hover] {
     --order-card-border: var(--order-card-border-hover);
   }
+  .order-card--text-only {
+    grid-template-columns: minmax(0, 1fr);
+    block-size: 100%;
+  }
+  .order-card--text-only .order-card__body {
+    padding-inline-end: 0;
+  }
+  .order-card--text-only .order-card__title {
+    min-block-size: var(--size-target);
+    padding-inline-end: var(--size-target);
+  }
+  .order-card--text-only .order-card__meta {
+    overflow-wrap: anywhere;
+  }
   .order-card__media {
     aspect-ratio: 4/3;
     overflow: hidden;
@@ -1185,6 +1204,46 @@
   .owner-menu__option[aria-current=true] {
     text-decoration: underline;
     text-decoration-thickness: var(--border-width-2);
+  }
+  .user-grid {
+    --user-grid-span: 2;
+    --user-grid-start: 4;
+    container: user-grid/inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-group-gap);
+  }
+  .user-grid__list {
+    inline-size: 100%;
+  }
+  .user-grid__item {
+    grid-column: span var(--user-grid-span);
+  }
+  .user-grid__item:nth-child(3n+1) {
+    grid-column: var(--user-grid-start)/span var(--user-grid-span);
+  }
+  .user-grid__empty {
+    grid-column: 1/-1;
+    text-align: center;
+  }
+  @container user-grid (width < 72rem) {
+    .user-grid__item,
+    .user-grid__item:nth-child(3n+1) {
+      grid-column: span 4;
+    }
+  }
+  @container user-grid (width < 48rem) {
+    .user-grid__item,
+    .user-grid__item:nth-child(3n+1) {
+      grid-column: span 6;
+    }
+  }
+  @container user-grid (width < 30rem) {
+    .user-grid__item,
+    .user-grid__item:nth-child(3n+1) {
+      grid-column: 1/-1;
+    }
   }
   .dish-selector__list {
     display: grid;

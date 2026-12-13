@@ -10,6 +10,16 @@ body {
    line-height: var(--line-height-body);
    color: var(--color-on-surface);
    background-color: var(--color-background);
+   // Pie siempre abajo: el body (min-height: 100dvh en el reset) es una
+   // columna flex y el <main> crece para llenar el hueco. Si la página es
+   // más alta que la pantalla, no cambia nada. Login y registro (.auth)
+   // ya lo hacían con su propia rejilla, que manda por estar en Components.
+   display: flex;
+   flex-direction: column;
+}
+
+main {
+   flex-grow: 1;
 }
 
 h1 {

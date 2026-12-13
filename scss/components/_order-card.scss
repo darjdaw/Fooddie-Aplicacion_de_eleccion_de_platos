@@ -1,6 +1,7 @@
 // ==========================================================================
 //   COMPONENTS — _order-card.scss
 //   Tarjeta de un plato del pedido. La crea ui.js (pintarComandas).
+//   Variante --text-only (sin imagen) para los usuarios (pintarUsuarios).
 //   Sin fondo ni sombra: en hover aparece un borde mostaza de 2px, como el
 //   del resto de controles, con las esquinas un poco redondeadas.
 // ==========================================================================
@@ -35,6 +36,26 @@
 
   @include hover {
     --order-card-border: var(--order-card-border-hover);
+  }
+}
+
+// Sin imagen: una sola columna (p. ej. cada usuario en Usuarios)
+.order-card--text-only {
+  grid-template-columns: minmax(0, 1fr);
+  block-size: 100%;
+  // Tarjeta estrecha: solo el título deja hueco al ✕; el resto usa todo el ancho
+  .order-card__body {
+    padding-inline-end: 0;
+  }
+
+  // El título ocupa al menos el alto del ✕: los datos empiezan debajo
+  .order-card__title {
+    min-block-size: var(--size-target);
+    padding-inline-end: var(--size-target);
+  }
+
+  .order-card__meta {
+    overflow-wrap: anywhere;
   }
 }
 

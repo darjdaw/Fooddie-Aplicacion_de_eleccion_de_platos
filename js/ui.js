@@ -61,20 +61,40 @@ export function activarModoEdicion(titulo, botonGuardar) {
 
 // ---------- Usuarios ----------
 
-function crearBoton(texto, accion, id) {
+function crearBoton(texto, accion, id, clase) {
    const boton = document.createElement("button");
    boton.type = "button";
    boton.textContent = texto;
+   if (clase) {
+      boton.className = clase;
+   }
    boton.dataset.accion = accion;
    boton.dataset.id = id;
    return boton;
 }
 
+// "1999-12-12" → "12/12/1999"
+function fechaLegible(iso) {
+   const [anio, mes, dia] = String(iso || "").split("-");
+   return dia && mes && anio ? dia + "/" + mes + "/" + anio : "Sin fecha";
+}
+
+function crearDato(texto) {
+   const dato = document.createElement("p");
+   dato.className = "order-card__meta";
+   dato.textContent = texto;
+   return dato;
+}
+
+// Cada usuario es una order-card sin imagen (order-card--text-only):
+// nombre, correo, fecha y alergias; Editar en la esquina inferior y el ✕
+// (close-button) arriba para borrar, como en los platos.
 export function pintarUsuarios(lista, usuarios) {
    vaciar(lista);
 
    if (usuarios.length === 0) {
       const vacio = document.createElement("li");
+      vacio.className = "user-grid__empty";
       vacio.textContent = "Todavía no hay usuarios registrados.";
       lista.appendChild(vacio);
       return;
@@ -82,13 +102,35 @@ export function pintarUsuarios(lista, usuarios) {
 
    usuarios.forEach((usuario) => {
       const fila = document.createElement("li");
+      fila.className = "user-grid__item";
+      const tarjeta = document.createElement("article");
+      tarjeta.className = "order-card order-card--text-only";
 
-      const datos = document.createElement("span");
-      datos.textContent = usuario.usuario + " · " + usuario.email + " · " + usuario.fechaNacimiento;
+      const cuerpo = document.createElement("div");
+      cuerpo.className = "order-card__body";
 
-      fila.appendChild(datos);
-      fila.appendChild(crearBoton("Editar", "editar", usuario.id));
-      fila.appendChild(crearBoton("Borrar", "borrar", usuario.id));
+      const nombre = document.createElement("h2");
+      nombre.className = "order-card__title";
+      nombre.textContent = usuario.usuario;
+
+      cuerpo.appendChild(nombre);
+      cuerpo.appendChild(crearDato(usuario.email));
+      cuerpo.appendChild(crearDato("Nacimiento: " + fechaLegible(usuario.fechaNacimiento)));
+      cuerpo.appendChild(crearDato("Alergias: " + (usuario.tieneAlergias && usuario.alergias ? usuario.alergias : "ninguna")));
+
+      const esquina = document.createElement("div");
+      esquina.className = "order-card__corner";
+      const editar = crearBoton("Editar", "editar", usuario.id, "button button--secondary button--small");
+      editar.setAttribute("aria-label", "Editar a " + usuario.usuario);
+      esquina.appendChild(editar);
+
+      const borrar = crearBoton("✕", "borrar", usuario.id, "close-button order-card__close");
+      borrar.setAttribute("aria-label", "Borrar a " + usuario.usuario);
+
+      tarjeta.appendChild(cuerpo);
+      tarjeta.appendChild(esquina);
+      tarjeta.appendChild(borrar);
+      fila.appendChild(tarjeta);
       lista.appendChild(fila);
    });
 }
