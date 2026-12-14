@@ -373,21 +373,29 @@ export function pintarMenuPlatos(selector, platos, alAnadir, puedeAnadir) {
    platos.forEach((plato) => {
       const item = document.createElement("li");
       item.className = "dish-selector__item";
+      item.setAttribute("role", "button");
+      item.setAttribute("tabindex", "0");
+      item.title = puedeAnadir ? "" : "Inicia sesión para añadir platos";
 
       const nombre = document.createElement("span");
       nombre.className = "dish-selector__name";
       nombre.textContent = plato.nombre;
 
-      const botonSeleccionar = document.createElement("button");
-      botonSeleccionar.type = "button";
-      botonSeleccionar.className = "button button--small";
-      botonSeleccionar.textContent = "Añadir";
-      botonSeleccionar.disabled = !puedeAnadir;
-      botonSeleccionar.title = puedeAnadir ? "" : "Inicia sesión para añadir platos";
-      botonSeleccionar.addEventListener("click", () => alAnadir(plato));
+      function seleccionarPlato() {
+         if (puedeAnadir) {
+            alAnadir(plato);
+         }
+      }
+
+      item.addEventListener("click", seleccionarPlato);
+      item.addEventListener("keydown", (evento) => {
+         if (evento.key === "Enter" || evento.key === " ") {
+            evento.preventDefault();
+            seleccionarPlato();
+         }
+      });
 
       item.appendChild(nombre);
-      item.appendChild(botonSeleccionar);
       lista.appendChild(item);
    });
 
@@ -631,7 +639,7 @@ export function pintarSesion(sesion) {
          enlaceEntrar = document.createElement("a");
          enlaceEntrar.id = "enlace-iniciar-sesion";
          enlaceEntrar.className = "header__session";
-         enlaceEntrar.href = "login-screen.html";
+         enlaceEntrar.href = "/login";
          enlaceEntrar.textContent = "Iniciar sesión";
          texto.after(enlaceEntrar);
       }

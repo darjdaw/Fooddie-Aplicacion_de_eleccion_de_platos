@@ -93,11 +93,11 @@ El proyecto está construido sobre el stack **MERN** (**M**ongoDB, **E**xpress.j
 | Como comensal, quiero que el precio de los platos y el total a pagar por cada persona se actualice automáticamente. | Muy Alta | Pendiente |
 | Como usuario, quiero poder crear una "sesión" (orden de comida) indicando si es a domicilio o en establecimiento, para iniciar un pedido grupal. | Alta | Pendiente |
 | Como creador de la sesión, quiero poder añadir comensales a la orden de comida para organizar el pedido de forma colaborativa. | Alta | Pendiente |
-| Como usuario, quiero consultar, editar y borrar usuarios registrados. | Alta | En desarrollo |
+| Como usuario, quiero consultar, editar y borrar usuarios registrados. | Alta | Hecho |
 | Como usuario, quiero enviar consultas, sugerencias o incidencias mediante un formulario de contacto. | Alta | Hecho |
-| Como usuario, quiero poder crear una cuenta e iniciar sesión para acceder a mis pedidos y guardar mi información. | Alta | Pendiente |
+| Como usuario, quiero poder crear una cuenta e iniciar sesión para acceder a mis pedidos y guardar mi información. | Alta | Hecho |
 | Como comensal, quiero poder usar etiquetas para proponer restaurantes o temáticas de comida dentro de la sesión. | Media | Pendiente |
-| Como comensal, quiero poder realizar un sorteo aleatorio entre las opciones propuestas para decidir dónde o qué pedir. | Media | Pendiente |
+| Como comensal, quiero poder realizar un sorteo aleatorio entre las opciones propuestas para decidir dónde o qué pedir. | Media | Hecho |
 | Como usuario, quiero poder crear mis propias colecciones de platos (listas de deseados o favoritos) para agilizar futuros pedidos. | Baja | Pendiente |
 | Como usuario, quiero poder explorar y navegar por colecciones de platos creadas por otros usuarios para descubrir nuevas opciones. | Baja | Pendiente |
 | Como usuario, poder indicar mis alergias y que queden reflejadas en mi perfil para evitar problemas al hacer pedidos | Baja | Hecho |
@@ -311,3 +311,32 @@ mostrarAyuda(panelAyuda, await respuesta.text());
 - Revisiones del proyecto: varias pasadas con distintos zips para buscar y corregir errores.
 - Preguntas de concepto y te explicó Promise, await, CORS, PUT y PATCH, sessionStorage y delegación de eventos.
 - Diseñó pasar todo el pintado a ui.js, crear pedido.js (que sustituye a features/), mover el menú a main.js y eliminar datos.js, menu.js.
+
+## Hito 4 - Conversión a Single Page Application (SPA)
+
+La aplicación se ha convertido de una estructura multipágina (varios archivos `.html`) a una **Single Page Application** con un único `index.html` que actúa como shell. La navegación entre vistas no recarga la página; la URL acompaña al cambio de ruta y, si se recarga o se pega la dirección, se sigue en la misma vista.
+
+### Qué hace ahora la app como SPA
+
+- Un único `index.html` con `<header>` y `<footer>` fijos, y un `<main id="app">` donde se inyecta cada vista dinámicamente.
+- Enrutador propio con History API (`pushState`/`popstate`) sin dependencias nuevas (`js/router.js`).
+- Estado en memoria: la sesión, el tema y los datos cargados se mantienen al navegar entre vistas.
+- Las vistas que requieren sesión (`/pedido`, `/sorteo`, `/usuarios`, `/mensajes`, `/contacto`) redirigen a `/login` si no hay sesión válida y vuelven a la vista de origen tras iniciar sesión.
+- Todas las vistas se montan con `document.createElement` y exponen `init(contenedor)` / `destroy(contenedor)`.
+- Se conserva el CSS existente de `scss/` y `css/main.css` y se mantiene `json-server` como backend durante el desarrollo.
+
+### Mapa de rutas
+
+| Ruta | Vista | ¿Pide sesión? |
+|---|---|---|
+| `/` | Inicio | No |
+| `/login` | Iniciar sesión | No |
+| `/registro` | Crear cuenta | No |
+| `/pedido` | Organizar pedido | Sí |
+| `/sorteo` | Decidir comida / sorteo | Sí |
+| `/usuarios` | Listado de usuarios | Sí |
+| `/mensajes` | Mensajes enviados | Sí |
+| `/contacto` | Formulario de contacto | Sí |
+| `/colecciones` | Mis colecciones | No |
+
+Nota: `componentes.html` se mantiene como vitrina de diseño CSS aislada, fuera del flujo principal de la SPA.

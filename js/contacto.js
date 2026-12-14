@@ -1,76 +1,84 @@
+// ---------- Vista: Formulario de contacto ----------
+// Se monta desde js/views/contacto.js pasando el contenedor DOM.
+
 import {
-   validarNombre,
-   validarEmail,
-   validarMotivo,
-   validarMensaje
+  validarNombre,
+  validarEmail,
+  validarMotivo,
+  validarMensaje
 } from "./validacion.js";
 import { activarValidacion, validarTodos, limpiarFormulario } from "./formularios.js";
 import { mostrarEstado, mostrarContador } from "./ui.js";
 import { crear } from "./almacen.js";
 import { escribirCookie, leerCookie } from "./cookies.js";
 
-const formulario = document.getElementById("form-contacto");
-const nombre = document.getElementById("nombre");
-const email = document.getElementById("email");
-const motivo = document.getElementById("motivo");
-const mensaje = document.getElementById("mensaje");
-const contador = document.getElementById("contador-mensaje");
-const estado = document.getElementById("estado-formulario");
+export function montar(contenedor) {
+  const formulario = contenedor.querySelector("#form-contacto");
+  const nombre = contenedor.querySelector("#nombre");
+  const email = contenedor.querySelector("#email");
+  const motivo = contenedor.querySelector("#motivo");
+  const mensaje = contenedor.querySelector("#mensaje");
+  const contador = contenedor.querySelector("#contador-mensaje");
+  const estado = contenedor.querySelector("#estado-formulario");
 
-const minimo = mensaje.minLength;
-const maximo = mensaje.maxLength;
+  if (!formulario || !nombre || !email || !motivo || !mensaje || !contador || !estado) {
+    return;
+  }
 
-// Cookie: nombre y correo del ultimo envio.
-const nombreGuardado = leerCookie("contacto_nombre");
-const emailGuardado = leerCookie("contacto_email");
+  const minimo = mensaje.minLength;
+  const maximo = mensaje.maxLength;
 
-if (nombreGuardado !== null) {
-   nombre.value = nombreGuardado;
-}
+  // Cookie: nombre y correo del ultimo envio.
+  const nombreGuardado = leerCookie("contacto_nombre");
+  const emailGuardado = leerCookie("contacto_email");
 
-if (emailGuardado !== null) {
-   email.value = emailGuardado;
-}
+  if (nombreGuardado !== null) {
+    nombre.value = nombreGuardado;
+  }
 
-function actualizarContador() {
-   mostrarContador(contador, mensaje.value.length, minimo, maximo);
-}
+  if (emailGuardado !== null) {
+    email.value = emailGuardado;
+  }
 
-mensaje.addEventListener("input", actualizarContador);
+  function actualizarContador() {
+    mostrarContador(contador, mensaje.value.length, minimo, maximo);
+  }
 
-actualizarContador();
+  mensaje.addEventListener("input", actualizarContador);
 
-const campos = [
-   { campo: nombre, validar: () => validarNombre(nombre.value) },
-   { campo: email, validar: () => validarEmail(email.value) },
-   { campo: motivo, validar: () => validarMotivo(motivo.value) },
-   { campo: mensaje, validar: () => validarMensaje(mensaje.value, minimo, maximo) }
-];
+  actualizarContador();
 
-for (let i = 0; i < campos.length; i++) {
-   activarValidacion(campos[i].campo, campos[i].validar);
-}
+  const campos = [
+    { campo: nombre, validar: () => validarNombre(nombre.value) },
+    { campo: email, validar: () => validarEmail(email.value) },
+    { campo: motivo, validar: () => validarMotivo(motivo.value) },
+    { campo: mensaje, validar: () => validarMensaje(mensaje.value, minimo, maximo) }
+  ];
 
-formulario.addEventListener("submit", async (evento) => {
-   evento.preventDefault();
+  for (let i = 0; i < campos.length; i++) {
+    activarValidacion(campos[i].campo, campos[i].validar);
+  }
 
-   const primerError = validarTodos(campos);
+  formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
 
-   if (primerError !== null) {
+    const primerError = validarTodos(campos);
+
+    if (primerError !== null) {
       primerError.focus();
       return;
-   }
+    }
 
-   // Fecha de envío en formato ISO (AAAA-MM-DD).
-   const fechaEnvio = new Date().toISOString().slice(0, 10);
+    // Fecha de envío en formato ISO (AAAA-MM-DD).
+    const fechaEnvio = new Date().toISOString().slice(0, 10);
 
-   try {
+    try {
       await crear("mensajes", {
-         nombre: nombre.value,
-         email: email.value,
-         motivo: motivo.value,
-         mensaje: mensaje.value,
-         fechaEnvio: fechaEnvio
+        nombre: nombre.value,
+        email: email.value,
+        motivo: motivo.value,
+        mensaje: mensaje.value,
+        fechaEnvio: fechaEnvio
       });
 
       // Recordamos nombre y correo durante 30 días.
@@ -80,11 +88,17 @@ formulario.addEventListener("submit", async (evento) => {
       limpiarFormulario(formulario, campos);
       actualizarContador();
       mostrarEstado(estado, "Mensaje enviado correctamente.");
-   } catch (error) {
+    } catch (error) {
       mostrarEstado(estado, "No se pudo enviar el mensaje. Inténtalo de nuevo.");
-   }
-});
+    }
+  });
 
-formulario.addEventListener("input", () => {
-   mostrarEstado(estado, "");
-});
+  formulario.addEventListener("input", () => {
+    mostrarEstado(estado, "");
+  });
+}
+
+export function desmontar() {
+  // Los listeners asociados a elementos dentro del contenedor se liberan
+  // automáticamente cuando la vista vacía el contenedor al destruirla.
+}

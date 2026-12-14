@@ -4,51 +4,69 @@ import { obtenerTodos } from "./almacen.js";
 import { mostrarEstado } from "./ui.js";
 import { guardarSesion } from "./sesion.js";
 
-const formulario = document.getElementById("form-login");
-const usuario = document.getElementById("usuario");
-const email = document.getElementById("email");
-const estado = document.getElementById("estado-login");
+export function montar(contenedor, onExito) {
+  const formulario = contenedor.querySelector("#form-login");
+  const usuario = contenedor.querySelector("#usuario");
+  const email = contenedor.querySelector("#email");
+  const estado = contenedor.querySelector("#estado-login");
 
-const campos = [
-   { campo: usuario, validar: () => validarNomUsuario(usuario.value) },
-   { campo: email, validar: () => validarEmail(email.value) }
-];
+  if (!formulario || !usuario || !email || !estado) {
+    return;
+  }
 
-for (let i = 0; i < campos.length; i++) {
-   activarValidacion(campos[i].campo, campos[i].validar);
-}
+  const campos = [
+    { campo: usuario, validar: () => validarNomUsuario(usuario.value) },
+    { campo: email, validar: () => validarEmail(email.value) }
+  ];
 
-formulario.addEventListener("submit", async (evento) => {
-   evento.preventDefault();
+  for (let i = 0; i < campos.length; i++) {
+    activarValidacion(campos[i].campo, campos[i].validar);
+  }
 
-   const primerError = validarTodos(campos);
+  formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
 
-   if (primerError !== null) {
+    const primerError = validarTodos(campos);
+
+    if (primerError !== null) {
       primerError.focus();
       return;
-   }
+    }
 
-   const parametros = new URLSearchParams();
-   parametros.set("usuario", usuario.value.trim());
-   parametros.set("email", email.value.trim());
+    const parametros = new URLSearchParams();
+    parametros.set("usuario", usuario.value.trim());
+    parametros.set("email", email.value.trim());
 
-   mostrarEstado(estado, "Comprobando acceso...");
+    mostrarEstado(estado, "Comprobando acceso...");
 
-   try {
+    try {
       const coincidencias = await obtenerTodos("usuarios", parametros);
 
       if (coincidencias.length === 0) {
-         mostrarEstado(estado, "Usuario o correo incorrectos.");
-         return;
+        mostrarEstado(estado, "Usuario o correo incorrectos.");
+        return;
       }
 
       guardarSesion(coincidencias[0]);
-      window.location.href = "index.html";
-   } catch (error) {
-      mostrarEstado(estado, "No se pudo comprobar el acceso. Comprueba que el servidor está en marcha.");
-   }
-});
+      mostrarEstado(estado, "Sesión iniciada correctamente.");
 
-formulario.addEventListener("input", () => {
-   mostrarEstado(estado, "");
-});
+      if (typeof onExito === "function") {
+        onExito();
+      } else {
+        history.pushState(null, "", "/");
+        document.dispatchEvent(new CustomEvent("sesion-cambiada"));
+      }
+    } catch (error) {
+      mostrarEstado(estado, "No se pudo comprobar el acceso. Comprueba que el servidor está en marcha.");
+    }
+  });
+
+  formulario.addEventListener("input", () => {
+    mostrarEstado(estado, "");
+  });
+}
+
+export function desmontar() {
+  // Los listeners asociados a elementos dentro del contenedor se liberan
+  // automáticamente cuando la vista vacía el contenedor al destruirla.
+}
